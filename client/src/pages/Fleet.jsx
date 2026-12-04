@@ -1,9 +1,7 @@
 import VideoPlayer from "../component/common/VideoPlayer";
 import React, { useState, useEffect, useRef } from "react";
 import { motion, useAnimation, useInView } from "framer-motion";
-import "../CSS/Fleet.css";
-import { Helmet } from "react-helmet";
-import { Link } from "react-router-dom";
+import Seo from "../component/common/Seo";
 import f1 from "../assets/f1.webp";
 import f2 from "../assets/f2.webp";
 import f3 from "../assets/f3.webp";
@@ -17,7 +15,6 @@ import f10 from "../assets/f10.webp";
 import f11 from "../assets/f11.webp";
 import f12 from "../assets/f12.webp";
 import "../CSS/Landing.css";
-// kuiefbuib
 const Fleet = () => {
   const [isMobile, setIsMobile] = useState(false);
 
@@ -113,18 +110,11 @@ const Fleet = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Our Fleet | Excavation & Infrastructure Machinery | SVB Infra Projects</title>
-        <meta
-          name="description"
-          content="SVB Infra Projects operates a modern fleet of excavation and infrastructure machinery supporting soil and rock excavation projects across Bengaluru and Andhra Pradesh."
-        />
-        <link
-          rel="canonical"
-          href="https://www.svbinfraprojects.com/our-fleet-2
-        "
-        />
-      </Helmet>
+      <Seo
+        title="Our Fleet | Excavation & Infrastructure Machinery | SVB Infra Projects"
+        description="SVB Infra Projects operates a modern fleet of excavation and infrastructure machinery supporting soil and rock excavation projects across Bengaluru and Andhra Pradesh."
+        path="/our-fleet-2"
+      />
       <div className="">
         {/* ===== Fleet Banner ===== */}
         <div className="relative w-full h-[45vh] md:h-[65vh] lg:h-[95vh] overflow-hidden flex place-items-center">
@@ -146,7 +136,7 @@ const Fleet = () => {
               viewport={{ once: true, amount: 0.4 }}
             >
               <p className="px-2.5 md:px-0 lg:px-0 xl:px-0 fontMon text-white font-bold text-[1.5rem] md:text-[3rem]  lg:text-[3.5rem]   xl:text-[4rem] leading-tight z-100">
-                Powering <span className="text-[#FDC000]">Progress</span> with{" "}
+                Powering <span className="text-primary">Progress</span> with{" "}
                 <br /> Modern Machinery
               </p>
 
@@ -181,15 +171,15 @@ const Fleet = () => {
               ].map(([title, value], i) => (
                 <React.Fragment key={i}>
                   <div className="flex flex-col  gap-[3px] md:gap-5 lg:gap-[20px] text-center">
-                    <p className="popins-noweight [@media(min-width:300px)_and_(max-width:410px)]:text-[0.5rem] text-[0.6rem] md:text-[0.8rem] lg:text-[1.3rem] xl:text-[1.1rem] font-semibold text-[#333333]">
+                    <p className="popins-noweight [@media(min-width:300px)_and_(max-width:410px)]:text-[0.5rem] text-[0.6rem] md:text-[0.8rem] lg:text-[1.3rem] xl:text-[1.1rem] font-semibold text-ink">
                       {title}
                     </p>
-                    <p className="popins-noweight text-[0.4rem] md:text-[0.6rem] lg:text-[1rem] xl:text-[0.9rem] font-normal text-[#333333]">
+                    <p className="popins-noweight text-[0.4rem] md:text-[0.6rem] lg:text-[1rem] xl:text-[0.9rem] font-normal text-ink">
                       {value}
                     </p>
                   </div>
                   {i < 3 && (
-                    <div className="w-[1px] h-[40px] lg:h-[70px] bg-[#333333]" />
+                    <div className="w-[1px] h-[40px] lg:h-[70px] bg-ink" />
                   )}
                 </React.Fragment>
               ))}
@@ -212,22 +202,22 @@ const Fleet = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: "easeOut" }}
           >
-            <p className="text-[#333333] text-[1.4rem] md:text-[1.4rem] lg:text-[1.6rem] font-semibold underline decoration-[#FDC000] underline-offset-8 mb-6">
+            <p className="text-ink text-[1.4rem] md:text-[1.4rem] lg:text-[1.6rem] font-semibold underline decoration-primary underline-offset-8 mb-6">
               Our Powerful Machines
             </p>
 
             <div>
               <p className="popins-bold text-[1.6rem] md:text-[3rem] lg:text-[4rem] md:leading-14 lg:leading-[69px]">
                 Power, Precision and <br /> Performance -{" "}
-                <span className="text-[#FCD000]">All in One Fleet.</span>
+                <span className="text-primary">All in One Fleet.</span>
               </p>
               {isMobile ? (
-                <p className="text-[#333333] text-[0.8rem]">
+                <p className="text-ink text-[0.8rem]">
                   A fleet engineered for strength, accuracy, and <br />{" "}
                   unmatched efficiency. Fleet deployed as per project scale and execution requirement
                 </p>
               ) : (
-                <p className="text-[#333333] md:text-[1.4rem] lg:text-[1rem]">
+                <p className="text-ink md:text-[1.4rem] lg:text-[1rem]">
                   A fleet engineered for strength, accuracy, and unmatched
                   efficiency. Fleet deployed as per project scale and execution requirement
                 </p>
@@ -237,7 +227,6 @@ const Fleet = () => {
 
           {/* Cards */}
           <motion.div 
-          // className="flex gap-x-8 gap-y-10 w-[85vw] md:w-[77vw] xl:w-[85vw] 2xl:w-[78vw] justify-between flex-wrap  mb-20"
           //
           className="  mx-auto
         px-3 sm:px-5 xl:px-30  gap-y-10 flex flex-wrap w-full justify-evenly md:justify-between lg:justify-evenly xl:justify-between"
@@ -245,7 +234,6 @@ const Fleet = () => {
             {cardDetails.map((item, index) => (
               <motion.div
                 key={index}
-                // className="w-[85vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[100vh]   h-[50vh] md:h-[45vh] lg:w-[24vw] xl:w-[26vw] 2xl:w-[24vw] 2xl:h-[50vh] lg:h-[50vh] xl:h-[53vh] flex flex-col gap-2 lg:gap-5 xl:gap-3 2xl:gap-5 px-4 py-4 rounded-2xl shadow-[0_0_20px_rgba(0,0,0,0.3)]"
                 className="shadow-[0_0_20px_rgba(0,0,0,0.3)] rounded-lg flex flex-col gap-3 md:gap-6 lg:gap-4  md:w-85 p-3 w-full md:min-h-90 lg:p-5 lg:w-100 lg:h-100 xl:w-80 xl:h-85 2xl:gap-4 2xl:p-5 2xl:w-95 2xl:h-93"
                 initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -260,13 +248,12 @@ const Fleet = () => {
                   loading="lazy"
                   decoding="async"
                   alt={item.title}
-                  // className="h-[30vh] [@media(min-width:650px)_and_(max-width:1200px)]:h-[60vh] w-[80vw] lg:w-[22vw] lg:h-[30vh] xl:w-[24vw] xl:h-[33vh] 2xl:w-[22vw] 2xl:h-[30vh]"
                   className="w-full h-[70%] md:w-full md:h-[70%] lg:h-55 lg:w-90 xl:w-85 xl:h-56.5"
                   whileHover={{ scale: 1.03 }}
                   transition={{ duration: 0.3 }}
                 />
                 <div className="flex flex-col gap-2 xl:gap-1 2xl:gap-2">
-                  <p className="text-[#333333] text-[1.5rem] md:text-[1.5rem] lg:text-[1.5rem] xl:text-[1.3rem] 2xl:text-[1.5rem] font-semibold fontMon">
+                  <p className="text-ink text-[1.5rem] md:text-[1.5rem] lg:text-[1.5rem] xl:text-[1.3rem] 2xl:text-[1.5rem] font-semibold fontMon">
                     {item.title}
                   </p>
                   <p className="text-[1rem] text-[#4D4D4D] md:text-[1rem] lg:text-[1rem] xl:text-[0.8rem] 2xl:text-[1rem] popins">

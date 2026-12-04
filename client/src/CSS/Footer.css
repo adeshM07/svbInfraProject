@@ -14,8 +14,6 @@
   z-index: -2;
 }
 
-
-
 #footer::after {
   content: "";
   position: absolute;

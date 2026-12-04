@@ -7,7 +7,6 @@ import icon4 from "../assets/aboutIcon4.png";
 import icon5 from "../assets/aboutIcon5.png";
 import "../CSS/About.css";
 import midIMG from "../assets/aboutMidIMG.webp";
-import { useState } from "react";
 
 // Animation variants
 const fadeUp = {
@@ -25,17 +24,6 @@ const scaleIn = {
 };
 
 const AboutHighlights = () => {
-  const [isMobile, setIsMobile] = useState(false);
-
-  const handleResize = () => {
-    const width = window.innerWidth;
-
-    if (width < 740) {
-      setIsMobile(true);
-    } else {
-      setIsMobile(false);
-    }
-  };
   return (
     <div className="flex flex-col   gap-[80px]">
       <motion.div
@@ -50,17 +38,16 @@ const AboutHighlights = () => {
 
         <div className="flex flex-col gap-4">
           <p
-            // className="popins-bold text-[1.6rem] md:text-[3rem] lg:text-[4rem] md:leading-14 lg:leading-19"
-            className="text-[#333333] xl:text-6xl lg:text-6xl md:text-5xl sm:text-4xl text-3xl font-bold leading-tight"
+            className="text-ink xl:text-6xl lg:text-6xl md:text-5xl sm:text-4xl text-3xl font-bold leading-tight"
           >
             Trusted
-            <span className="text-[#FCD000] ml-2 mr-2 sm:mr-4">
+            <span className="text-primary ml-2 mr-2 sm:mr-4">
               Infrastructure  Execution
             </span>
             Partner
           </p>
 
-          <p className="xl:text-xl lg:text-xl md:text-lg text-sm  leading-relaxed text-[#333333]">
+          <p className="xl:text-xl lg:text-xl md:text-lg text-sm  leading-relaxed text-ink">
             Backed by strong technical expertise and hands-on site knowledge,
             SVB Infra Projects delivers dependable excavation and site
             development solutions under complex ground conditions and tight
@@ -93,10 +80,11 @@ const AboutHighlights = () => {
             >
               <img
                 src={icon1}
+                alt=""
                 className="w-[7vw] sm:w-[4vw] md:w-[2vw] lg:w-[2vw]  2xl:w-[2vw] h-auto"
               />
             </motion.div>
-            <p className="font-semibold text-[1.4rem] sm:text-[1.8rem] md:text-[1.2rem] lg:text-[1.5rem] xl:text-[1.5rem] 2xl:text-[2rem] fontMon text-[#333333]">
+            <p className="font-semibold text-[1.4rem] sm:text-[1.8rem] md:text-[1.2rem] lg:text-[1.5rem] xl:text-[1.5rem] 2xl:text-[2rem] fontMon text-ink">
               Upgraded Fleet
             </p>
             <p className="text-[#4D4D4D] text-[0.9rem] sm:text-[1.1rem] md:text-[0.8rem] lg:text-[1rem] xl:text-[1rem] 2xl:text-[1.3rem] popins">
@@ -133,10 +121,11 @@ const AboutHighlights = () => {
             >
               <img
                 src={icon2}
+                alt=""
                 className="w-[7vw] sm:w-[4vw] md:w-[2vw] h-auto"
               />
             </motion.div>
-            <p className="font-semibold text-[1.4rem] sm:text-[1.8rem] md:text-[1.2rem] lg:text-[1.5rem] xl:text-[1.5rem] 2xl:text-[2rem] fontMon text-[#333333]">
+            <p className="font-semibold text-[1.4rem] sm:text-[1.8rem] md:text-[1.2rem] lg:text-[1.5rem] xl:text-[1.5rem] 2xl:text-[2rem] fontMon text-ink">
               Qualified Team
             </p>
             <p className="text-[#4D4D4D] text-[0.9rem] sm:text-[1.1rem] md:text-[0.8rem] lg:text-[1rem] xl:text-[1rem] 2xl:text-[1.3rem] popins">
@@ -163,7 +152,7 @@ const AboutHighlights = () => {
                 className="w-[7vw] sm:w-[4vw] md:w-[2vw] h-auto"
               />
             </motion.div>
-            <p className="font-semibold text-[1.4rem] sm:text-[1.8rem] md:text-[1.2rem] lg:text-[1.5rem] xl:text-[1.5rem] 2xl:text-[2rem] fontMon text-[#333333]">
+            <p className="font-semibold text-[1.4rem] sm:text-[1.8rem] md:text-[1.2rem] lg:text-[1.5rem] xl:text-[1.5rem] 2xl:text-[2rem] fontMon text-ink">
               Reliable Results
             </p>
             <p className="text-[#4D4D4D] text-[0.9rem] sm:text-[1.1rem] md:text-[0.8rem] lg:text-[1rem] xl:text-[1rem] 2xl:text-[1.3rem] popins">
@@ -186,7 +175,7 @@ const AboutHighlights = () => {
                 className="w-[7vw] sm:w-[4vw] md:w-[2vw] h-auto"
               />
             </motion.div>
-            <p className="font-semibold text-[1.4rem] sm:text-[1.8rem] md:text-[1.2rem] lg:text-[1.5rem] xl:text-[1.5rem] 2xl:text-[2rem] fontMon text-[#333333]">
+            <p className="font-semibold text-[1.4rem] sm:text-[1.8rem] md:text-[1.2rem] lg:text-[1.5rem] xl:text-[1.5rem] 2xl:text-[2rem] fontMon text-ink">
               Safety Priority
             </p>
             <p className="text-[#4D4D4D] text-[0.9rem] sm:text-[1.1rem] md:text-[0.8rem] lg:text-[1rem] xl:text-[1rem] 2xl:text-[1.3rem] popins">
@@ -210,7 +199,7 @@ const AboutHighlights = () => {
                 className="w-[7vw] sm:w-[4vw] md:w-[2vw] h-auto"
               />
             </motion.div>
-            <p className="font-semibold text-[1.4rem] sm:text-[1.8rem] md:text-[1.2rem] lg:text-[1.5rem] xl:text-[1.5rem] 2xl:text-[2rem] fontMon text-[#333333]">
+            <p className="font-semibold text-[1.4rem] sm:text-[1.8rem] md:text-[1.2rem] lg:text-[1.5rem] xl:text-[1.5rem] 2xl:text-[2rem] fontMon text-ink">
               Clientele
             </p>
             <p

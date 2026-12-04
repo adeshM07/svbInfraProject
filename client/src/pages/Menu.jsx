@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from "react";
-import Button from "../component/common/Button";
-import NavLink from "../component/common/nav-link";
+import { useEffect, useState } from "react";
+import ButtonLink from "../component/common/ButtonLink";
+import NavItem from "../component/common/NavItem";
+import useHeaderScroll from "../hooks/useHeaderScroll";
 import { Menu, X } from "lucide-react";
 import svbLogo from "../assets/SVB_Logo.png";
 import SectionWrapper from "../component/common/SectionWrapper";
@@ -8,64 +9,10 @@ import { Link, useLocation } from "react-router-dom";
 
 const Header = () => {
   const [open, setOpen] = useState(false);
-  const [showHeader, setShowHeader] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
-  const [isAtTop, setIsAtTop] = useState(true);
 
   const location = useLocation();
   const isHome = location.pathname === "/";
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      const vh = window.innerHeight;
-
-      // ✅ ALWAYS show header at top
-      if (currentScrollY <= 5) {
-        setShowHeader(true);
-        setIsAtTop(true);
-        setLastScrollY(0);
-        return;
-      }
-
-    
-      const heroTransparentEnd = vh * 1; // 100vh
-      const heroEnd = vh * 0.9; // ~150vh
-
-      // -------------------------
-      // HOME PAGE LOGIC
-      // -------------------------
-      if (isHome) {
-        setIsAtTop(currentScrollY < heroTransparentEnd);
-
-        // Always visible inside hero
-        if (currentScrollY < heroEnd) {
-          setShowHeader(true);
-          setLastScrollY(currentScrollY);
-          return;
-        }
-      } else {
-        // -------------------------
-        // OTHER PAGES LOGIC
-        // -------------------------
-        setIsAtTop(false); // ALWAYS force background
-      }
-
-      // -------------------------
-      // DEFAULT SCROLL BEHAVIOR
-      // -------------------------
-      if (currentScrollY > lastScrollY) {
-        setShowHeader(false);
-      } else {
-        setShowHeader(true);
-      }
-
-      setLastScrollY(currentScrollY);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY, isHome]);
+  const { visible: showHeader, atTop: isAtTop } = useHeaderScroll(isHome);
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -83,7 +30,7 @@ const Header = () => {
         ${
           isHome && isAtTop && !open
             ? "bg-transparent"
-            : "bg-[#333333] shadow-lg"
+            : "bg-ink shadow-lg"
         }
       `}
     >
@@ -108,31 +55,29 @@ const Header = () => {
 
         {/* DESKTOP MENU */}
         <ul className="hidden lg:flex gap-7 font-medium text-white">
-          <NavLink className="text-lg font-semibold" to="/about-us">
+          <NavItem className="text-lg font-semibold" to="/about-us">
             About Us
-          </NavLink>
-          <NavLink className="text-lg font-semibold" to="/services">
+          </NavItem>
+          <NavItem className="text-lg font-semibold" to="/services">
             Services
-          </NavLink>
-          <NavLink className="text-lg font-semibold" to="/our-fleet-2">
+          </NavItem>
+          <NavItem className="text-lg font-semibold" to="/our-fleet-2">
             Our Fleet
-          </NavLink>
-          <NavLink className="text-lg font-semibold" to="/portfolio">
+          </NavItem>
+          <NavItem className="text-lg font-semibold" to="/portfolio">
             Portfolio
-          </NavLink>
-          <NavLink className="text-lg font-semibold" to="/gallery">
+          </NavItem>
+          <NavItem className="text-lg font-semibold" to="/gallery">
             Gallery
-          </NavLink>
-          <NavLink className="text-lg font-semibold" to="/hse">
+          </NavItem>
+          <NavItem className="text-lg font-semibold" to="/hse">
             HSE
-          </NavLink>
+          </NavItem>
         </ul>
 
         {/* ACTIONS */}
         <div className="flex  items-center gap-4">
-          <Link to="/contact">
-            <Button text="Contact Us" />
-          </Link>
+          <ButtonLink to="/contact" text="Contact Us" />
 
           <button
             onClick={() => setOpen(!open)}
@@ -148,15 +93,15 @@ const Header = () => {
       <div
         className={`lg:hidden overflow-hidden transition-all duration-300 ${
           open ? "max-h-screen" : "max-h-0"
-        } bg-[#333333]`}
+        } bg-ink`}
       >
         <ul className="flex text-white flex-col px-6 py-6 gap-5 font-medium border-t border-white/10">
-          <NavLink to="/about-us">About Us</NavLink>
-          <NavLink to="/services">Services</NavLink>
-          <NavLink to="/our-fleet-2">Our Fleet</NavLink>
-          <NavLink to="/portfolio">Portfolio</NavLink>
-          <NavLink to="/gallery">Gallery</NavLink>
-          <NavLink to="/hse">HSE</NavLink>
+          <NavItem to="/about-us">About Us</NavItem>
+          <NavItem to="/services">Services</NavItem>
+          <NavItem to="/our-fleet-2">Our Fleet</NavItem>
+          <NavItem to="/portfolio">Portfolio</NavItem>
+          <NavItem to="/gallery">Gallery</NavItem>
+          <NavItem to="/hse">HSE</NavItem>
         </ul>
       </div>
     </div>

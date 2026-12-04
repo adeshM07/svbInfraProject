@@ -1,9 +1,9 @@
+import Seo from "../component/common/Seo";
 import React from "react";
 import "../CSS/HSE.css";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router";
 import ic1 from "../assets/SRPCardIMG1.webp";
 import ic2 from "../assets/SRPCardIMG2.webp";
 import ic3 from "../assets/SRPCardIMG3.webp";
@@ -12,7 +12,6 @@ import ic5 from "../assets/SRPCardIMG5.webp";
 import ic6 from "../assets/SRPCardIMG6.webp";
 import ic7 from "../assets/SRPCardIMG7.webp";
 import ic8 from "../assets/SRPCardIMG8.webp";
-import fb from "../assets/forwardButton.png";
 
 const SRP = () => {
   const [isMobile, setIsMobile] = useState(false);
@@ -30,9 +29,13 @@ const SRP = () => {
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
-  let nav = useNavigate();
   return (
     <>
+      <Seo
+        title="Soil Retention & Stabilization Services | SVB Infra Projects"
+        description="Micro piling, sheet piling, RCC piling, soil nailing, shotcreting, grouting, weep holes and rock anchors by SVB Infra Projects."
+        path="/srp"
+      />
       <div className="px-2.5 md:px-8 lg:px-15 xl:px-30 my-15 md:my-20 flex flex-col gap-10">
         <div className="flex flex-col gap-7 lg:gap-10  ">
           <div className="flex  place-items-center gap-3">
@@ -43,14 +46,14 @@ const SRP = () => {
            
           </div>
           <div className="flex flex-col gap-2 lg:gap-4">
-            <p  className="text-[#333333] xl:text-6xl lg:text-6xl md:text-5xl sm:text-4xl text-3xl font-bold leading-tight"
+            <p  className="text-ink xl:text-6xl lg:text-6xl md:text-5xl sm:text-4xl text-3xl font-bold leading-tight"
            >
-              <span className="text-[#FDC000]">
+              <span className="text-primary">
                 Soil Retention & Stabilization
               </span>
               <br /> Services
             </p>
-            <p className="xl:text-xl lg:text-xl md:text-lg text-sm lg:max-w-[700px] md:max-w-[500px] leading-relaxed text-[#333333]">
+            <p className="xl:text-xl lg:text-xl md:text-lg text-sm lg:max-w-[700px] md:max-w-[500px] leading-relaxed text-ink">
               Soil retention ensures slope stability and structural support by
               strengthening soil,  preventing collapse, and maintaining
               long-term safety for construction sites.
@@ -70,33 +73,17 @@ const SRP = () => {
             >
               <img
                 src={ic1}
-                // className="w-[85vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[60vh] h-[30vh] md:w-[85vw] md:h-[34vh] lg:w-[40vw] xl:w-[50vw] 2xl:w-[40vw] lg:h-[52vh] xl:h-[70vh] 2xl:h-[52vh] rounded-lg"
                 className="w-full h-full rounded-lg"
                 alt="Commitment to health & safety"
               />
             </motion.div>
             <div className=" h-full w-full  md:w-[50%] md:-ml-[8%]  flex ">
               {/* Title (Spring Entry From Right + Slight Down) */}
-              {/* <motion.p
-                                             className=" text-[#FDC000] text-[1.4rem] [@media(min-width:300px)_and_(max-width:410px)]:text-[1rem] md:text-[2rem] xl:text-[1.8rem] 2xl:text-[2rem]   lg:text-[2rem] fontMon font-semibold"
-                                             initial={{ opacity: 0, x: 120, y: -30 }}
-                                             whileInView={{ opacity: 1, x: 0, y: 0 }}
-                                             transition={{
-                                               type: "spring",
-                                               stiffness: 80,
-                                               damping: 15,
-                                               duration: 0.9,
-                                             }}
-                                             viewport={{ once: true, amount: 0.4 }}
-                                           >
-                                             Commitment to health & safety
-                                           </motion.p> */}
 
               {/* List (Spring Entry With Slight Delay, Same Direction) */}
               <motion.div
                 id="HSEUL"
-                // className="text-[#333333] popins text-[14px] bg-white  lg:-ml-20 lg:text-[18px] pl-7  lg:pl-12 font-semibold flex flex-col gap-[12px] py-2 rounded-xl md:text-[15px] lg:gap-[15px] shadow-[0_0_20px_rgba(0,0,0,0.5)]"
-                className="text-[#333333] popins md:h-[65%] lg:h-[70%] bg-white rounded-xl flex flex-col p-5 gap-3 lg:gap-5  shadow-[0_0_20px_rgba(0,0,0,0.4)] w-full"
+                className="text-ink popins md:h-[65%] lg:h-[70%] bg-white rounded-xl flex flex-col p-5 gap-3 lg:gap-5  shadow-[0_0_20px_rgba(0,0,0,0.4)] w-full"
                 initial={{ opacity: 0, x: 120, y: -30 }}
                 whileInView={{ opacity: 1, x: 0, y: 0 }}
                 transition={{
@@ -107,7 +94,7 @@ const SRP = () => {
                 }}
                 viewport={{ once: true, amount: 0.4 }}
               >
-                <p className="text-[#FDC000] text-[1rem] md:text-[0.9rem] lg:text-[1.3rem] 2xl:text-[2rem] font-semibold fontMon">
+                <p className="text-primary text-[1rem] md:text-[0.9rem] lg:text-[1.3rem] 2xl:text-[2rem] font-semibold fontMon">
                   Micro Piling
                 </p>
                 <div className="flex flex-col gap-2 pl-2 marker:text-xs popins text-[0.6rem] md:text-[0.6rem] lg:text-[0.9rem] 2xl:text-[1.4rem]">
@@ -134,33 +121,17 @@ const SRP = () => {
                 height={963}
                 loading="lazy"
                 decoding="async"
-                // className="w-[85vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[60vh] h-[30vh] md:w-[85vw] md:h-[34vh] lg:w-[40vw] xl:w-[50vw] 2xl:w-[40vw] lg:h-[52vh] xl:h-[70vh] 2xl:h-[52vh] rounded-lg"
                 className="w-full h-full rounded-lg"
                 alt="Commitment to health & safety"
               />
             </motion.div>
             <div className=" h-full w-full  md:w-[50%] md:-mr-[8%]  flex ">
               {/* Title (Spring Entry From Right + Slight Down) */}
-              {/* <motion.p
-                                             className=" text-[#FDC000] text-[1.4rem] [@media(min-width:300px)_and_(max-width:410px)]:text-[1rem] md:text-[2rem] xl:text-[1.8rem] 2xl:text-[2rem]   lg:text-[2rem] fontMon font-semibold"
-                                             initial={{ opacity: 0, x: 120, y: -30 }}
-                                             whileInView={{ opacity: 1, x: 0, y: 0 }}
-                                             transition={{
-                                               type: "spring",
-                                               stiffness: 80,
-                                               damping: 15,
-                                               duration: 0.9,
-                                             }}
-                                             viewport={{ once: true, amount: 0.4 }}
-                                           >
-                                             Commitment to health & safety
-                                           </motion.p> */}
 
               {/* List (Spring Entry With Slight Delay, Same Direction) */}
               <motion.div
                 id="HSEUL"
-                // className="text-[#333333] popins text-[14px] bg-white  lg:-ml-20 lg:text-[18px] pl-7  lg:pl-12 font-semibold flex flex-col gap-[12px] py-2 rounded-xl md:text-[15px] lg:gap-[15px] shadow-[0_0_20px_rgba(0,0,0,0.5)]"
-                className="text-[#333333] z-300 popins md:h-[65%] lg:h-[70%] bg-white rounded-xl flex flex-col p-5 gap-3 lg:gap-5  shadow-[0_0_20px_rgba(0,0,0,0.4)] w-full"
+                className="text-ink z-300 popins md:h-[65%] lg:h-[70%] bg-white rounded-xl flex flex-col p-5 gap-3 lg:gap-5  shadow-[0_0_20px_rgba(0,0,0,0.4)] w-full"
                 initial={{ opacity: 0, x: -120, y: -30 }}
                 whileInView={{ opacity: 1, x: 0, y: 0 }}
                 transition={{
@@ -171,7 +142,7 @@ const SRP = () => {
                 }}
                 viewport={{ once: true, amount: 0.4 }}
               >
-                <p className="text-[#FDC000] text-[1rem] md:text-[0.9rem] lg:text-[1.3rem] 2xl:text-[2rem] font-semibold fontMon">
+                <p className="text-primary text-[1rem] md:text-[0.9rem] lg:text-[1.3rem] 2xl:text-[2rem] font-semibold fontMon">
                   Sheet Piling
                 </p>
                 <div className="flex flex-col gap-2 pl-2 marker:text-xs popins text-[0.6rem] md:text-[0.6rem] lg:text-[0.9rem] 2xl:text-[1.4rem]">
@@ -198,33 +169,17 @@ const SRP = () => {
                 height={963}
                 loading="lazy"
                 decoding="async"
-                // className="w-[85vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[60vh] h-[30vh] md:w-[85vw] md:h-[34vh] lg:w-[40vw] xl:w-[50vw] 2xl:w-[40vw] lg:h-[52vh] xl:h-[70vh] 2xl:h-[52vh] rounded-lg"
                 className="w-full h-full rounded-lg"
                 alt="Commitment to health & safety"
               />
             </motion.div>
             <div className=" h-full w-full  md:w-[50%] md:-ml-[8%]  flex ">
               {/* Title (Spring Entry From Right + Slight Down) */}
-              {/* <motion.p
-                                             className=" text-[#FDC000] text-[1.4rem] [@media(min-width:300px)_and_(max-width:410px)]:text-[1rem] md:text-[2rem] xl:text-[1.8rem] 2xl:text-[2rem]   lg:text-[2rem] fontMon font-semibold"
-                                             initial={{ opacity: 0, x: 120, y: -30 }}
-                                             whileInView={{ opacity: 1, x: 0, y: 0 }}
-                                             transition={{
-                                               type: "spring",
-                                               stiffness: 80,
-                                               damping: 15,
-                                               duration: 0.9,
-                                             }}
-                                             viewport={{ once: true, amount: 0.4 }}
-                                           >
-                                             Commitment to health & safety
-                                           </motion.p> */}
 
               {/* List (Spring Entry With Slight Delay, Same Direction) */}
               <motion.div
                 id="HSEUL"
-                // className="text-[#333333] popins text-[14px] bg-white  lg:-ml-20 lg:text-[18px] pl-7  lg:pl-12 font-semibold flex flex-col gap-[12px] py-2 rounded-xl md:text-[15px] lg:gap-[15px] shadow-[0_0_20px_rgba(0,0,0,0.5)]"
-                className="text-[#333333] popins md:h-[65%] lg:h-[70%] bg-white rounded-xl flex flex-col p-5 gap-3 lg:gap-5  shadow-[0_0_20px_rgba(0,0,0,0.4)] w-full"
+                className="text-ink popins md:h-[65%] lg:h-[70%] bg-white rounded-xl flex flex-col p-5 gap-3 lg:gap-5  shadow-[0_0_20px_rgba(0,0,0,0.4)] w-full"
                 initial={{ opacity: 0, x: 120, y: -30 }}
                 whileInView={{ opacity: 1, x: 0, y: 0 }}
                 transition={{
@@ -235,7 +190,7 @@ const SRP = () => {
                 }}
                 viewport={{ once: true, amount: 0.4 }}
               >
-                <p className="text-[#FDC000] text-[1rem] md:text-[0.9rem] lg:text-[1.3rem] 2xl:text-[2rem] font-semibold fontMon">
+                <p className="text-primary text-[1rem] md:text-[0.9rem] lg:text-[1.3rem] 2xl:text-[2rem] font-semibold fontMon">
                   RCC Piling
                 </p>
                 <div className="flex flex-col gap-2 pl-2 marker:text-xs popins text-[0.6rem] md:text-[0.6rem] lg:text-[0.9rem] 2xl:text-[1.4rem]">
@@ -264,33 +219,17 @@ const SRP = () => {
                 height={963}
                 loading="lazy"
                 decoding="async"
-                // className="w-[85vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[60vh] h-[30vh] md:w-[85vw] md:h-[34vh] lg:w-[40vw] xl:w-[50vw] 2xl:w-[40vw] lg:h-[52vh] xl:h-[70vh] 2xl:h-[52vh] rounded-lg"
                 className="w-full h-full rounded-lg"
                 alt="Commitment to health & safety"
               />
             </motion.div>
             <div className=" h-full w-full  md:w-[50%] md:-mr-[8%]  flex ">
               {/* Title (Spring Entry From Right + Slight Down) */}
-              {/* <motion.p
-                                             className=" text-[#FDC000] text-[1.4rem] [@media(min-width:300px)_and_(max-width:410px)]:text-[1rem] md:text-[2rem] xl:text-[1.8rem] 2xl:text-[2rem]   lg:text-[2rem] fontMon font-semibold"
-                                             initial={{ opacity: 0, x: 120, y: -30 }}
-                                             whileInView={{ opacity: 1, x: 0, y: 0 }}
-                                             transition={{
-                                               type: "spring",
-                                               stiffness: 80,
-                                               damping: 15,
-                                               duration: 0.9,
-                                             }}
-                                             viewport={{ once: true, amount: 0.4 }}
-                                           >
-                                             Commitment to health & safety
-                                           </motion.p> */}
 
               {/* List (Spring Entry With Slight Delay, Same Direction) */}
               <motion.div
                 id="HSEUL"
-                // className="text-[#333333] popins text-[14px] bg-white  lg:-ml-20 lg:text-[18px] pl-7  lg:pl-12 font-semibold flex flex-col gap-[12px] py-2 rounded-xl md:text-[15px] lg:gap-[15px] shadow-[0_0_20px_rgba(0,0,0,0.5)]"
-                className="text-[#333333] z-300 popins md:h-[65%] lg:h-[70%] bg-white rounded-xl flex flex-col p-5 gap-3 lg:gap-5  shadow-[0_0_20px_rgba(0,0,0,0.4)] w-full"
+                className="text-ink z-300 popins md:h-[65%] lg:h-[70%] bg-white rounded-xl flex flex-col p-5 gap-3 lg:gap-5  shadow-[0_0_20px_rgba(0,0,0,0.4)] w-full"
                 initial={{ opacity: 0, x: -120, y: -30 }}
                 whileInView={{ opacity: 1, x: 0, y: 0 }}
                 transition={{
@@ -301,7 +240,7 @@ const SRP = () => {
                 }}
                 viewport={{ once: true, amount: 0.4 }}
               >
-                <p className="text-[#FDC000] text-[1rem] md:text-[0.9rem] lg:text-[1.3rem] 2xl:text-[2rem] font-semibold fontMon">
+                <p className="text-primary text-[1rem] md:text-[0.9rem] lg:text-[1.3rem] 2xl:text-[2rem] font-semibold fontMon">
                   Soil Nailing
                 </p>
                 <div className="flex flex-col gap-2 pl-2 marker:text-xs popins text-[0.6rem] md:text-[0.6rem] lg:text-[0.9rem] 2xl:text-[1.4rem]">
@@ -328,33 +267,17 @@ const SRP = () => {
                 height={963}
                 loading="lazy"
                 decoding="async"
-                // className="w-[85vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[60vh] h-[30vh] md:w-[85vw] md:h-[34vh] lg:w-[40vw] xl:w-[50vw] 2xl:w-[40vw] lg:h-[52vh] xl:h-[70vh] 2xl:h-[52vh] rounded-lg"
                 className="w-full h-full rounded-lg"
                 alt="Commitment to health & safety"
               />
             </motion.div>
             <div className=" h-full w-full  md:w-[50%] md:-ml-[8%]  flex ">
               {/* Title (Spring Entry From Right + Slight Down) */}
-              {/* <motion.p
-                                             className=" text-[#FDC000] text-[1.4rem] [@media(min-width:300px)_and_(max-width:410px)]:text-[1rem] md:text-[2rem] xl:text-[1.8rem] 2xl:text-[2rem]   lg:text-[2rem] fontMon font-semibold"
-                                             initial={{ opacity: 0, x: 120, y: -30 }}
-                                             whileInView={{ opacity: 1, x: 0, y: 0 }}
-                                             transition={{
-                                               type: "spring",
-                                               stiffness: 80,
-                                               damping: 15,
-                                               duration: 0.9,
-                                             }}
-                                             viewport={{ once: true, amount: 0.4 }}
-                                           >
-                                             Commitment to health & safety
-                                           </motion.p> */}
 
               {/* List (Spring Entry With Slight Delay, Same Direction) */}
               <motion.div
                 id="HSEUL"
-                // className="text-[#333333] popins text-[14px] bg-white  lg:-ml-20 lg:text-[18px] pl-7  lg:pl-12 font-semibold flex flex-col gap-[12px] py-2 rounded-xl md:text-[15px] lg:gap-[15px] shadow-[0_0_20px_rgba(0,0,0,0.5)]"
-                className="text-[#333333] popins md:h-[65%] lg:h-[70%] bg-white rounded-xl flex flex-col p-5 gap-3 lg:gap-5  shadow-[0_0_20px_rgba(0,0,0,0.4)] w-full"
+                className="text-ink popins md:h-[65%] lg:h-[70%] bg-white rounded-xl flex flex-col p-5 gap-3 lg:gap-5  shadow-[0_0_20px_rgba(0,0,0,0.4)] w-full"
                 initial={{ opacity: 0, x: 120, y: -30 }}
                 whileInView={{ opacity: 1, x: 0, y: 0 }}
                 transition={{
@@ -365,7 +288,7 @@ const SRP = () => {
                 }}
                 viewport={{ once: true, amount: 0.4 }}
               >
-                <p className="text-[#FDC000] text-[1rem] md:text-[0.9rem] lg:text-[1.3rem] 2xl:text-[2rem] font-semibold fontMon">
+                <p className="text-primary text-[1rem] md:text-[0.9rem] lg:text-[1.3rem] 2xl:text-[2rem] font-semibold fontMon">
                   Shotcreting
                 </p>
                 <div className="flex flex-col gap-2 pl-2 marker:text-xs popins text-[0.6rem] md:text-[0.6rem] lg:text-[0.9rem] 2xl:text-[1.4rem]">
@@ -392,33 +315,17 @@ const SRP = () => {
                 height={963}
                 loading="lazy"
                 decoding="async"
-                // className="w-[85vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[60vh] h-[30vh] md:w-[85vw] md:h-[34vh] lg:w-[40vw] xl:w-[50vw] 2xl:w-[40vw] lg:h-[52vh] xl:h-[70vh] 2xl:h-[52vh] rounded-lg"
                 className="w-full h-full rounded-lg"
                 alt="Commitment to health & safety"
               />
             </motion.div>
             <div className=" h-full w-full  md:w-[50%] md:-mr-[8%]  flex ">
               {/* Title (Spring Entry From Right + Slight Down) */}
-              {/* <motion.p
-                                             className=" text-[#FDC000] text-[1.4rem] [@media(min-width:300px)_and_(max-width:410px)]:text-[1rem] md:text-[2rem] xl:text-[1.8rem] 2xl:text-[2rem]   lg:text-[2rem] fontMon font-semibold"
-                                             initial={{ opacity: 0, x: 120, y: -30 }}
-                                             whileInView={{ opacity: 1, x: 0, y: 0 }}
-                                             transition={{
-                                               type: "spring",
-                                               stiffness: 80,
-                                               damping: 15,
-                                               duration: 0.9,
-                                             }}
-                                             viewport={{ once: true, amount: 0.4 }}
-                                           >
-                                             Commitment to health & safety
-                                           </motion.p> */}
 
               {/* List (Spring Entry With Slight Delay, Same Direction) */}
               <motion.div
                 id="HSEUL"
-                // className="text-[#333333] popins text-[14px] bg-white  lg:-ml-20 lg:text-[18px] pl-7  lg:pl-12 font-semibold flex flex-col gap-[12px] py-2 rounded-xl md:text-[15px] lg:gap-[15px] shadow-[0_0_20px_rgba(0,0,0,0.5)]"
-                className="text-[#333333] z-300 popins md:h-[65%] lg:h-[70%] bg-white rounded-xl flex flex-col p-5 gap-3 lg:gap-5  shadow-[0_0_20px_rgba(0,0,0,0.4)] w-full"
+                className="text-ink z-300 popins md:h-[65%] lg:h-[70%] bg-white rounded-xl flex flex-col p-5 gap-3 lg:gap-5  shadow-[0_0_20px_rgba(0,0,0,0.4)] w-full"
                 initial={{ opacity: 0, x: -120, y: -30 }}
                 whileInView={{ opacity: 1, x: 0, y: 0 }}
                 transition={{
@@ -429,7 +336,7 @@ const SRP = () => {
                 }}
                 viewport={{ once: true, amount: 0.4 }}
               >
-                <p className="text-[#FDC000] text-[1rem] md:text-[0.9rem] lg:text-[1.3rem] 2xl:text-[2rem] font-semibold fontMon">
+                <p className="text-primary text-[1rem] md:text-[0.9rem] lg:text-[1.3rem] 2xl:text-[2rem] font-semibold fontMon">
                   Grouting
                 </p>
                 <div className="flex flex-col gap-2 pl-2 marker:text-xs popins text-[0.6rem] md:text-[0.6rem] lg:text-[0.9rem] 2xl:text-[1.4rem]">
@@ -456,33 +363,17 @@ const SRP = () => {
                 height={963}
                 loading="lazy"
                 decoding="async"
-                // className="w-[85vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[60vh] h-[30vh] md:w-[85vw] md:h-[34vh] lg:w-[40vw] xl:w-[50vw] 2xl:w-[40vw] lg:h-[52vh] xl:h-[70vh] 2xl:h-[52vh] rounded-lg"
                 className="w-full h-full rounded-lg"
                 alt="Commitment to health & safety"
               />
             </motion.div>
             <div className=" h-full w-full  md:w-[50%] md:-ml-[8%]  flex ">
               {/* Title (Spring Entry From Right + Slight Down) */}
-              {/* <motion.p
-                                             className=" text-[#FDC000] text-[1.4rem] [@media(min-width:300px)_and_(max-width:410px)]:text-[1rem] md:text-[2rem] xl:text-[1.8rem] 2xl:text-[2rem]   lg:text-[2rem] fontMon font-semibold"
-                                             initial={{ opacity: 0, x: 120, y: -30 }}
-                                             whileInView={{ opacity: 1, x: 0, y: 0 }}
-                                             transition={{
-                                               type: "spring",
-                                               stiffness: 80,
-                                               damping: 15,
-                                               duration: 0.9,
-                                             }}
-                                             viewport={{ once: true, amount: 0.4 }}
-                                           >
-                                             Commitment to health & safety
-                                           </motion.p> */}
 
               {/* List (Spring Entry With Slight Delay, Same Direction) */}
               <motion.div
                 id="HSEUL"
-                // className="text-[#333333] popins text-[14px] bg-white  lg:-ml-20 lg:text-[18px] pl-7  lg:pl-12 font-semibold flex flex-col gap-[12px] py-2 rounded-xl md:text-[15px] lg:gap-[15px] shadow-[0_0_20px_rgba(0,0,0,0.5)]"
-                className="text-[#333333] popins md:h-[65%] lg:h-[70%] bg-white rounded-xl flex flex-col p-5 gap-3 lg:gap-5  shadow-[0_0_20px_rgba(0,0,0,0.4)] w-full"
+                className="text-ink popins md:h-[65%] lg:h-[70%] bg-white rounded-xl flex flex-col p-5 gap-3 lg:gap-5  shadow-[0_0_20px_rgba(0,0,0,0.4)] w-full"
                 initial={{ opacity: 0, x: 120, y: -30 }}
                 whileInView={{ opacity: 1, x: 0, y: 0 }}
                 transition={{
@@ -493,7 +384,7 @@ const SRP = () => {
                 }}
                 viewport={{ once: true, amount: 0.4 }}
               >
-                <p className="text-[#FDC000] text-[1rem] md:text-[0.9rem] lg:text-[1.3rem] 2xl:text-[2rem] font-semibold fontMon">
+                <p className="text-primary text-[1rem] md:text-[0.9rem] lg:text-[1.3rem] 2xl:text-[2rem] font-semibold fontMon">
                   Weep Holes
                 </p>
                 <div className="flex flex-col gap-2 pl-2 marker:text-xs popins text-[0.6rem] md:text-[0.6rem] lg:text-[0.9rem] 2xl:text-[1.4rem]">
@@ -520,33 +411,17 @@ const SRP = () => {
                 height={963}
                 loading="lazy"
                 decoding="async"
-                // className="w-[85vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[60vh] h-[30vh] md:w-[85vw] md:h-[34vh] lg:w-[40vw] xl:w-[50vw] 2xl:w-[40vw] lg:h-[52vh] xl:h-[70vh] 2xl:h-[52vh] rounded-lg"
                 className="w-full h-full rounded-lg"
                 alt="Commitment to health & safety"
               />
             </motion.div>
             <div className=" h-full w-full  md:w-[50%] md:-mr-[8%]  flex ">
               {/* Title (Spring Entry From Right + Slight Down) */}
-              {/* <motion.p
-                                             className=" text-[#FDC000] text-[1.4rem] [@media(min-width:300px)_and_(max-width:410px)]:text-[1rem] md:text-[2rem] xl:text-[1.8rem] 2xl:text-[2rem]   lg:text-[2rem] fontMon font-semibold"
-                                             initial={{ opacity: 0, x: 120, y: -30 }}
-                                             whileInView={{ opacity: 1, x: 0, y: 0 }}
-                                             transition={{
-                                               type: "spring",
-                                               stiffness: 80,
-                                               damping: 15,
-                                               duration: 0.9,
-                                             }}
-                                             viewport={{ once: true, amount: 0.4 }}
-                                           >
-                                             Commitment to health & safety
-                                           </motion.p> */}
 
               {/* List (Spring Entry With Slight Delay, Same Direction) */}
               <motion.div
                 id="HSEUL"
-                // className="text-[#333333] popins text-[14px] bg-white  lg:-ml-20 lg:text-[18px] pl-7  lg:pl-12 font-semibold flex flex-col gap-[12px] py-2 rounded-xl md:text-[15px] lg:gap-[15px] shadow-[0_0_20px_rgba(0,0,0,0.5)]"
-                className="text-[#333333] z-300 popins md:h-[65%] lg:h-[70%] bg-white rounded-xl flex flex-col p-5 gap-3 lg:gap-5  shadow-[0_0_20px_rgba(0,0,0,0.4)] w-full"
+                className="text-ink z-300 popins md:h-[65%] lg:h-[70%] bg-white rounded-xl flex flex-col p-5 gap-3 lg:gap-5  shadow-[0_0_20px_rgba(0,0,0,0.4)] w-full"
                 initial={{ opacity: 0, x: -120, y: -30 }}
                 whileInView={{ opacity: 1, x: 0, y: 0 }}
                 transition={{
@@ -557,7 +432,7 @@ const SRP = () => {
                 }}
                 viewport={{ once: true, amount: 0.4 }}
               >
-                <p className="text-[#FDC000] text-[1rem] md:text-[0.9rem] lg:text-[1.3rem] 2xl:text-[2rem] font-semibold fontMon">
+                <p className="text-primary text-[1rem] md:text-[0.9rem] lg:text-[1.3rem] 2xl:text-[2rem] font-semibold fontMon">
                   PT & Rock Anchors
                 </p>
                 <div className="flex flex-col gap-2 pl-2 marker:text-xs popins text-[0.6rem] md:text-[0.6rem] lg:text-[0.9rem] 2xl:text-[1.4rem]">
@@ -588,7 +463,7 @@ const SRP = () => {
 
               <Link
                 to="/srp"
-                className="mx-8 md:text-[1.3rem] font-semibold text-[#FDC000]"
+                className="mx-8 md:text-[1.3rem] font-semibold text-primary"
               >
                 Soil Retention System
               </Link>
@@ -608,14 +483,14 @@ const SRP = () => {
 
               <Link
                 to="/srp"
-                className="mx-8 md:text-[1.3rem] font-semibold text-[#FDC000]"
+                className="mx-8 md:text-[1.3rem] font-semibold text-primary"
               >
                 Soil Retention System
               </Link>
             </div>
           </div>
         ) : (
-          <div className="flex w-full    md:text-[1.3rem] font-semibold justify-between mx-2 md:justify-evenly  overfow-hidden">
+          <div className="flex w-full    md:text-[1.3rem] font-semibold justify-between mx-2 md:justify-evenly ">
             <Link to="/ese" className=" hover:underline">
               Excavation Soil / Earth
             </Link>
@@ -628,7 +503,7 @@ const SRP = () => {
               Reliable Dewatering System
             </Link>
 
-            <Link to="/srp" className="text-[#FDC000] hover:underline">
+            <Link to="/srp" className="text-primary hover:underline">
               Soil Retention System
             </Link>
           </div>

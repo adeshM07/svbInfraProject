@@ -1,40 +1,22 @@
-import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import s1 from "../assets/serviceCardIMG1.webp";
 import s2 from "../assets/serviceCardIMG2.webp";
 import s3 from "../assets/serviceCardIMG3.webp";
 import s4 from "../assets/serviceCardIMG4.webp";
-import { Helmet } from "react-helmet";
+import Seo from "../component/common/Seo";
 import { Link } from "react-router-dom";
 import "../CSS/Landing.css";
 import "../CSS/Service.css";
 import "../CSS/About.css";
 
 const Service = () => {
-  const [isMobile, setIsMobile] = useState(false);
-
-  const handleResize = () => {
-    const width = window.innerWidth;
-    setIsMobile(width < 740);
-  };
-
-  useEffect(() => {
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
   return (
     <>
-      <Helmet>
-        <title>Services | SVB Infra Projects</title>
-        <meta
-          name="description"
-          content="SVB Infra Projects specializes in soil excavation, rock excavation, land
-development, soil retention systems, and dewatering works for infrastructure projects"
-        />
-        <link rel="canonical" href="https://svbinfraprojects.com/services" />
-      </Helmet>
+      <Seo
+        title="Services | SVB Infra Projects"
+        description="SVB Infra Projects specializes in soil excavation, rock excavation, land development, soil retention systems, and dewatering works for infrastructure projects"
+        path="/services"
+      />
       <div className="w-full">
         {/* ===== BANNER SECTION ===== */}
         <div
@@ -53,7 +35,7 @@ development, soil retention systems, and dewatering works for infrastructure pro
             >
               Your Trusted Partner for Excavation &{" "}
               <br className="hidden sm:block" />
-              <span className="text-[#FDC000]">Infrastructure Execution</span>
+              <span className="text-primary">Infrastructure Execution</span>
             </motion.p>
 
             {/* Subtext Animation */}
@@ -78,18 +60,10 @@ development, soil retention systems, and dewatering works for infrastructure pro
         <motion.div
           className=" mx-auto
         px-3 sm:px-5 xl:px-30  w-fit flex flex-col  gap-6 lg:gap-10 py-5 md:py-0   [@media(min-width:650px)_and_(max-width:1200px)]:-mt-[140px]  md:-mt-[150px] lg:-mt-[150px] xl:-mt-[130px] pb-20 w-full"
-          // initial={{ opacity: 0, y: 50 }}
-          // whileInView={{ opacity: 1, y: 0 }}
-          // transition={{ duration: 1, ease: "easeOut" }}
-          // viewport={{ once: true, amount: 0.3 }}
         >
           {/* Section Heading */}
           <motion.p
-            className="font-semibold text-black md:text-white text-[1rem] md:text-[1.4rem] lg:text-[1.4rem] 2xl:text-[2rem] underline decoration-[#FDC000] underline-offset-8  "
-            // initial={{ opacity: 0, y: 20 }}
-            // whileInView={{ opacity: 1, y: 0 }}
-            // transition={{ duration: 0.9, ease: "easeOut", delay: 0.2 }}
-            // viewport={{ once: true, amount: 0.4 }}
+            className="font-semibold text-black md:text-white text-[1rem] md:text-[1.4rem] lg:text-[1.4rem] 2xl:text-[2rem] underline decoration-primary underline-offset-8  "
           >
             Our Services
           </motion.p>
@@ -98,14 +72,9 @@ development, soil retention systems, and dewatering works for infrastructure pro
               <div
                 className=""
                 key={index}
-                // initial={{ opacity: 0, scale: 0.9 }}
-                // whileInView={{ opacity: 1, scale: 1 }}
-                // transition={{
                 //   duration: 0.8,
                 //   delay: index * 0.2,
                 //   ease: "easeOut",
-                // }}
-                // viewport={{ once: true, amount: 0.4 }}
               >
                 <Link
                   to={
@@ -120,8 +89,6 @@ development, soil retention systems, and dewatering works for infrastructure pro
                 >
                   <img
                     src={src}
-                    //           className="w-[90vw] h-[40vh] [@media(min-width:1400px)_and_(max-width:1500px)]:w-[17vw] [@media(min-width:1400px)_and_(max-width:1500px)]:h-[40vh] [@media(min-width:650px)_and_(max-width:1200px)]:w-[19vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[40vh]  [@media(min-width:300px)_and_(max-width:410px)]:w-[70vw] [@media(min-width:300px)_and_(max-width:410px)]:h-[50vh]  md:h-[20vh] lg:w-[20vw] xl:w-[20vw] 2xl:w-[18vw] 2xl:h-[47vh]   lg:h-[47vh] xl:h-[50vh]  object-cover
-                    //  transition-transform duration-300 hover:scale-105 cursor-pointer rounded-md [@media(min-width:2500px)]:w-[19vw]"
                     className="xl:w-67 xl:h-80 2xl:w-71 2xl:h-86 object-cover"
                     alt={`Service ${index + 1}`}
                   />

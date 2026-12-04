@@ -1,17 +1,11 @@
-import React from "react";
 import logo from "../assets/svb_logo_footer.png";
 import "../CSS/Landing.css";
-import mail from "../assets/mail_marker.png";
-import phone from "../assets/phone_marker.png";
-import address from "../assets/address-marker.png";
-import lin from "../assets/linkedin-marker.png";
-import yt from "../assets/youtube-marker.png";
-import fb from "../assets/facebook-marker.png";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import bg from "../assets/footerBG.webp";
 import { useLocation } from "react-router-dom";
 import "../CSS/Footer.css";
+import { DownloadIcon, ExternalLinkIcon } from "../component/common/icons";
+import { brochure, email, maps, phones, socials } from "../config/site";
 import { useState, useEffect } from "react";
 import { Youtube, Facebook, Copyright } from "lucide-react";
 import { Phone, Mail, MapPin } from "lucide-react";
@@ -42,12 +36,6 @@ const Footer = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const downloadResume = () => {
-    const link = document.createElement("a");
-    link.href = "/SVB_Brochure.pdf";
-    link.download = "SVB_Brochure.pdf";
-    link.click();
-  };
   return (
     <>
       <div className="bg-[#F8F8F8] w-full">
@@ -64,9 +52,7 @@ const Footer = () => {
                     loading="lazy"
                     decoding="async"
                     alt="svb-logo"
-                    fill
                     className="object-contain"
-                    priority
                   />
                 </Link>
               </div>
@@ -79,8 +65,9 @@ const Footer = () => {
                 Bengaluru, Penagunda, <br /> Sri Sathya Sai District, and Andhra
                 Pradesh.
               </p>
-              <motion.div
-                onClick={downloadResume}
+              <motion.a
+                href={brochure.href}
+                download={brochure.fileName}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 whileHover={{
@@ -90,23 +77,20 @@ const Footer = () => {
                 whileTap={{ scale: 0.95 }}
                 transition={{ duration: 0.3, ease: "easeOut" }}
                 className="font-normal hidden md:flex text-white hover:text-black  gap-2 items-center justify-center
-    bg-[#FDC000] md:bg-transparent w-[40vw]
+    bg-primary md:bg-transparent w-[40vw]
     [@media(min-width:650px)_and_(max-width:1200px)]:h-[5vh]
     h-[5vh] md:w-[15vw] lg:h-[6vh]
     rounded-md md:border 
     hover:bg-[#ffcf00] cursor-pointer text-[1rem]"
               >
                 Brochure
-                <motion.i
-                  className="fa-solid fa-download text-[1rem]"
-                  whileHover={{ y: 2 }}
-                  transition={{ duration: 0.2 }}
-                />
-              </motion.div>
+                <motion.span whileHover={{ y: 2 }} transition={{ duration: 0.2 }}>
+                <DownloadIcon className="text-[1rem]" />
+              </motion.span>
+              </motion.a>
             </div>
             <div className="flex  flex-col gap-5 lg:gap-11  w-fit lg:mx-0 place-items-start lg:place-items-start ">
-              {/* <ul className="flex lg:flex-col gap-3  text-[1rem] md:text-[1rem] lg:gap-4 lg:text-[0.9rem] text-white decoration-0"> */}
-              <p className="md:text-[17px]  lg:text-[20px] xl:text-[24px] text-[#ECECEC] font-semibold underline decoration-[#FDC000] underline-offset-8 popins">
+              <p className="md:text-[17px]  lg:text-[20px] xl:text-[24px] text-[#ECECEC] font-semibold underline decoration-primary underline-offset-8 popins">
                 Quick Links
               </p>
               <ul className="flex  flex-col gap-3  text-[1rem] md:text-[1rem] lg:gap-4 lg:text-[1rem]">
@@ -118,61 +102,62 @@ const Footer = () => {
                   { label: "Gallery", to: "/portfolio#gallery" },
                   { label: "HSE", to: "/hse" },
                 ].map((item, index) => (
+                  <li key={index} className="flex flex-col">
                   <Link
-                    key={index}
                     to={item.to}
                     className="
         text-white
         transition-all duration-300
         cursor-pointer
-        hover:text-[#FDC000]
+        hover:text-primary
         hover:translate-x-2
         inline-block
       "
                   >
                     {item.label}
                   </Link>
+                  </li>
                 ))}
               </ul>
-              {/* </ul> */}
             </div>
             {isMobile ? (
               <div className="flex flex-col gap-4 ">
-                <p className="text-[#ECECEC] hidden md:block text-[17px] text-start popins font-semibold underline decoration-[#FDC000] underline-offset-8">
+                <p className="text-[#ECECEC] hidden md:block text-[17px] text-start popins font-semibold underline decoration-primary underline-offset-8">
                   Get in Touch
                 </p>
                 <div className="flex flex-col gap-2  ">
                   <div className="flex gap-1 place-items-center">
                     <MapPin className="w-5 h-5 text-primary mt-1 shrink-0" />
                     <p className="text-white">Karnataka</p>
-                    <a href="https://maps.app.goo.gl/TkDRbzDVX1RRaXATA">
-                      <i class="fa-solid fa-arrow-up-right-from-square text-[#FDC000]"></i>
+                    <a href={maps.karnataka} aria-label="Karnataka office on Google Maps">
+                      <ExternalLinkIcon className="text-primary" />
                     </a>
                   </div>
                   <div className="flex gap-1 place-items-center">
                     <MapPin className="w-5 h-5 text-primary mt-1 shrink-0" />
                     <p className="text-white">Andhra Pradesh</p>
-                    <a href="https://maps.app.goo.gl/jQgCtc5rAtjt9jJ47">
-                      <i class="fa-solid fa-arrow-up-right-from-square text-[#FDC000]"></i>
+                    <a href={maps.andhra} aria-label="Andhra Pradesh office on Google Maps">
+                      <ExternalLinkIcon className="text-primary" />
                     </a>
                   </div>
                 </div>
                 <div className="text-white [@media(min-width:650px)_and_(max-width:1200px)]:text-start  md:text-center flex flex-col [@media(min-width:650px)_and_(max-width:1200px)]:flex-col md:flex-row gap-y-1">
-                  <a href="tel:9900641808">+91 9900641808</a>{" "}
-                  <a href="tel:9980851508">+91 9980851508</a>{" "}
+                  <a href={phones[0].tel}>+91 {phones[0].display}</a>{" "}
+                  <a href={phones[1].tel}>+91 {phones[1].display}</a>{" "}
                 </div>
-                 <div
-                onClick={downloadResume}
-                className="contactUSBannerFormButton font-normal md:hidden  text-[#333333] flex justify-evenly place-items-center text-center bg-[#FDC000] border-none md:bg-transparent w-[40vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[11vh] h-[5vh] md:w-[13vw] lg:h-[7vh] rounded-md md:border hover:border-none mx-auto lg:mx-0  transition duration-300 transform
+                 <a
+                href={brochure.href}
+                download={brochure.fileName}
+                className="contactUSBannerFormButton font-normal md:hidden  text-ink flex justify-evenly place-items-center text-center bg-primary border-none md:bg-transparent w-[40vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[11vh] h-[5vh] md:w-[13vw] lg:h-[7vh] rounded-md md:border hover:border-none mx-auto lg:mx-0  transition duration-300 transform
   hover:bg-[#ffcf00] hover:scale-105 hover:shadow-lg cursor-pointer text-[1rem] md:text-[1.5rem]"
               >
                 Brochure{" "}
-                <i class="fa-solid fa-download text-[1rem] md:text-[1.5rem]"></i>
-              </div>
+                <DownloadIcon className="text-[1rem] md:text-[1.5rem]" />
+              </a>
               </div>
             ) : (
               <div className="flex flex-col gap-11">
-                <p className="text-[#ECECEC] text-[1rem] md:text-[17px] lg:text-[1.1rem] xl:text-[24px] text-start popins font-semibold underline decoration-[#FDC000] underline-offset-8">
+                <p className="text-[#ECECEC] text-[1rem] md:text-[17px] lg:text-[1.1rem] xl:text-[24px] text-start popins font-semibold underline decoration-primary underline-offset-8">
                   Get in Touch
                 </p>
                 <div className="flex flex-col gap-6 md:gap-8 lg:gap-4 w-full">
@@ -180,7 +165,7 @@ const Footer = () => {
                   <div className="flex items-start gap-3 md:gap-4">
                     <MapPin className="w-5 h-5 text-primary mt-1 shrink-0" />
                     <div className="flex flex-col">
-                      <span className="popins text-[10px] md:text-[0.9rem] lg:text-[1rem] text-[#FDC000]">
+                      <span className="popins text-[10px] md:text-[0.9rem] lg:text-[1rem] text-primary">
                         Karnataka Office
                       </span>
                       <p className="text-[#ECECEC] popins text-[8px] md:text-[0.8rem] lg:text-[0.85rem] leading-relaxed">
@@ -195,7 +180,7 @@ const Footer = () => {
                   <div className="flex items-start gap-3 md:gap-4">
                     <MapPin className="w-5 h-5 text-primary mt-1 shrink-0" />
                     <div className="flex flex-col">
-                      <span className="popins text-[10px] md:text-[0.9rem] lg:text-[1rem] text-[#FDC000]">
+                      <span className="popins text-[10px] md:text-[0.9rem] lg:text-[1rem] text-primary">
                         Andhra / Telangana Office
                       </span>
                       <p className="text-[#ECECEC] popins text-[8px] md:text-[0.8rem] lg:text-[0.85rem] leading-relaxed">
@@ -212,12 +197,12 @@ const Footer = () => {
 
                   <div className="flex items-start gap-3 md:gap-4">
                     <a
-                      href="tel:9900641808"
+                      href={phones[0].tel}
                       className="flex gap-3 md:gap-4 place-items-center"
                     >
                       <Phone className="w-5 h-5 text-primary mt-1 shrink-0" />
                       <p className="text-[#ECECEC] popins text-[8px] md:text-[0.8rem] lg:text-[0.85rem] leading-relaxed">
-                        +91 9900641808 +91 9980851508
+                        +91 {phones[0].display} +91 {phones[1].display}
                       </p>
                     </a>
                   </div>
@@ -225,12 +210,12 @@ const Footer = () => {
                   {/* ✉️ Email */}
                   <div className="flex items-start gap-3 md:gap-4">
                     <a
-                      href="mailto:info@svbinfraprojects.com"
+                      href={email.mailto}
                       className="flex gap-3 md:gap-4 place-items-center"
                     >
                       <Mail className="w-5 h-5 text-primary mt-1 shrink-0" />
                       <p className="text-[#ECECEC] popins text-[8px] md:text-[0.8rem] lg:text-[0.85rem] leading-relaxed">
-                        info@svbinfraprojects.com
+                        {email.address}
                       </p>
                     </a>
                   </div>
@@ -242,7 +227,8 @@ const Footer = () => {
           <div className=" lg:h-fit  flex flex-col gap-1 md:gap-4 place-items-center justify-center">
             <div className="flex gap-2  lg:mt-0">
               <a
-                href="https://www.facebook.com/share/17Yn7q28DJ/"
+                href={socials.facebook}
+                aria-label="Facebook"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -250,13 +236,13 @@ const Footer = () => {
               </a>
 
               <a
-                href="https://www.youtube.com/@svbinfraprojects5316"
+                href={socials.youtube}
+                aria-label="YouTube"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <Youtube className="w-5 h-5 text-white" />
               </a>
-              {/* <img src={ins} className="h-[3vh] lg:h-[4vh]" alt="" /> */}
             </div>
             <div className="flex gap-2 mt-1  place-items-center">
               <Copyright className="w-3 h-3 text-white" />

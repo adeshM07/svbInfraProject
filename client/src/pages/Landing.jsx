@@ -1,19 +1,12 @@
 import VideoPlayer from "../component/common/VideoPlayer";
-import React from "react";
-// import LandingBanner from "./LandingBanner";
-// import ProjectVideoBanner from "./ProjectVideoBanner ";
-import constructionImg from "../assets/cap.webp";
 
 import pillarImg from "../assets/pillarsOfTrustIMG.webp";
 import { Link } from "react-router-dom";
-import { motion, useMotionValue, animate } from "framer-motion";
-import { useInView } from "react-intersection-observer";
-// import CustomShape from "./CustomShape";
-import "../CSS/ProjectVideoBanner.css";
+import { motion } from "framer-motion";
 import "../CSS/CustomShape.css";
 import "../CSS/Landing.css";
-import { Helmet } from "react-helmet";
-import { useState, useEffect } from "react";
+import Seo from "../component/common/Seo";
+import { Fragment, useState, useEffect } from "react";
 import fleet1 from "../assets/fleet-img1.webp";
 import fleet2 from "../assets/fleet-img2.webp";
 import fleet3 from "../assets/fleet-img3.webp";
@@ -24,7 +17,6 @@ import fleet7 from "../assets/fleet-img7.webp";
 import fleet8 from "../assets/fleet-img8.webp";
 import fleet9 from "../assets/fleet-img9.webp";
 import fleet10 from "../assets/fleet-img10.webp";
-import Cards from "./Cards";
 import c1 from "../assets/globalCard1.webp";
 import c2 from "../assets/globalCard2.webp";
 import c15 from "../assets/globalCard3.webp";
@@ -41,10 +33,8 @@ import c13 from "../assets/globalCard13.webp";
 import c4 from "../assets/globalCard14.webp";
 import c3 from "../assets/globalCard7.png";
 
-import SectionWrapper from "../component/common/SectionWrapper";
 import AboutSectionCard from "../component/home/about-card";
-import Button from "../component/common/Button";
-import { ChevronDown } from "lucide-react";
+import ButtonLink from "../component/common/ButtonLink";
 
 const Landing = () => {
   const cardData = [
@@ -61,12 +51,10 @@ const Landing = () => {
       label: "Operational Support",
     },
   ];
-  const [applyEffect, setApplyEffect] = useState(false);
-  let [projectVideo, setProjectVideo] = useState(
+  const [projectVideo, setProjectVideo] = useState(
     "https://res.cloudinary.com/dkuwwakct/video/upload/v1768290528/BMCVellaraJunctionProjectVideo_liplwt.mp4"
   );
   const [isMobile, setIsMobile] = useState(false);
-  const MotionLink = motion(Link);
   const handleResize = () => {
     const width = window.innerWidth;
 
@@ -78,45 +66,10 @@ const Landing = () => {
   };
 
   useEffect(() => {
-    const handleScroll = () => {
-      const banner = document.getElementById("landingBanner");
-      if (!banner) return;
-
-      if (window.scrollY > 300) {
-        banner.classList.add("bg-visible");
-      } else {
-        banner.classList.remove("bg-visible");
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
     handleResize(); // Run once when mounted
     window.addEventListener("resize", handleResize);
 
     return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const section = document.getElementById("secondSection");
-      if (!section) return;
-
-      const rect = section.getBoundingClientRect();
-
-      // When secondSection touches or crosses the top
-      if (rect.top <= 0) {
-        window.dispatchEvent(new Event("sectionReachedTop"));
-      } else {
-        window.dispatchEvent(new Event("sectionLeftTop"));
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const fleetData = [
@@ -132,45 +85,17 @@ const Landing = () => {
     fleet10,
   ];
 
-  const Counter = ({ from = 0, to, duration = 1.2 }) => {
-    const [value, setValue] = useState(from);
-    const count = useMotionValue(from);
-    const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.5 });
-
-    useEffect(() => {
-      if (inView) {
-        const controls = animate(count, to, {
-          duration,
-          ease: "linear",
-          onUpdate: (latest) => setValue(Math.floor(latest)),
-        });
-        return controls.stop;
-      }
-    }, [inView, count, to, duration]);
-
-    return <motion.span ref={ref}>{value}</motion.span>;
-  };
-
   return (
     <>
-      <Helmet>
-        <title>
-          Soil & Rock Excavation Contractors in Bengaluru & Andhra Pradesh | SVB
-          Infra Projects
-        </title>
-       <meta name="google-site-verification" content="VEgv_vVGghT7dSlFyHM9E0klcTqiZPfObuRRKGOhHbY" />
-
-        <meta
-          name="description"
-          content="SVB Infra Projects undertakes soil and rock excavation and infrastructure works in Bengaluru , Penagunda and across the Sri Sathya Sai district of Andhra Pradesh."
-        />
-        <link rel="canonical" href="https://svbinfraprojects.com" />
-      </Helmet>
+      <Seo
+        title="Soil & Rock Excavation Contractors in Bengaluru & Andhra Pradesh | SVB Infra Projects"
+        description="SVB Infra Projects undertakes soil and rock excavation and infrastructure works in Bengaluru , Penagunda and across the Sri Sathya Sai district of Andhra Pradesh."
+        path="/"
+      />
       <div className=" bg-transparent w-full ">
         <div
           className={`w-full  [@media(min-width:650px)_and_(max-width:1200px)]:h-[94vh]  h-[75vh] md:h-[45vh] lg:h-[88vh] transition-all duration-700  
-        px-3 sm:px-5 xl:px-30
-  ${applyEffect ? "banner-active" : ""}`}
+        px-3 sm:px-5 xl:px-30`}
         >
           <div
             className=" 
@@ -190,15 +115,12 @@ const Landing = () => {
                 machinery and expert execution.
               </p>
               <div className="flex">
-                <Link to="/our-fleet-2">
-                  <Button text="See Our Fleet" />
-                </Link>
+                <ButtonLink to="/our-fleet-2" text="See Our Fleet" />
               </div>
             </div>
           </div>
         </div>
 
-        {/* <ProjectVideoBanner></ProjectVideoBanner> */}
 
         <div
           id="secondSection"
@@ -206,7 +128,6 @@ const Landing = () => {
         px-3 sm:px-5 xl:px-30 w-full bg-white flex flex-col   gap-15 md:gap-25    py-10 md:py-25"
         >
           <div className="flex flex-col gap-10">
-            {/* <h2 className='text-4xl font-bold '>About our company</h2> */}
             <div
               className="
                     flex flex-col
@@ -277,9 +198,6 @@ const Landing = () => {
                   Greater <span className="text-primary">Infrastructure</span>
                 </h1>
 
-                {/* <h1 className=" lg:hidden md:block  px-2.5 py-3 bg-white rounded-bl-lg xl:text-6xl lg:text-6xl md:text-6xl sm:text-4xl text-3xl font-bold leading-tight">
-                            Great Relationships, <br />Greater <span className='text-primary'>Infrastructure</span>
-                        </h1> */}
 
                 <p
                   className=" w-full
@@ -309,13 +227,9 @@ const Landing = () => {
                   ))}
                 </div>
                 <div className="flex justify-end">
-                  <Link to="/about-us">
-                    <Button text={"Know More"} />
-                  </Link>
+                  <ButtonLink to="/about-us" text={"Know More"} />
                 </div>
 
-                {/* <PropertyCard /> */}
-                {/* <ServiceCard /> */}
               </div>
             </div>
             <div className="items-center justify-start gap-2 xl:flex 2xl:hidden  hidden lg:flex md:hidden sm:hidden flex-nowrap sm:flex-nowrap">
@@ -377,12 +291,9 @@ const Landing = () => {
                   performance and reliable support for every excavation and
                   infrastructure task.
                 </p>
-                <Link to="/our-fleet-2">
-                  <Button
-                    text="Explore All"
-                    className="mt-10 lg:block md:hidden hidden"
-                  />
-                </Link>
+                <div>
+              <ButtonLink to="/our-fleet-2" text="Explore All" className="mt-10 lg:inline-block md:hidden hidden" />
+            </div>
               </div>
 
               {/* Right Marquee */}
@@ -405,9 +316,7 @@ const Landing = () => {
                 </div>
               </div>
               <div className="flex lg:hidden md:block block">
-                <Link to="/our-fleet-2">
-                  <Button text="Explore All" className="mt-0 " />
-                </Link>
+                <ButtonLink to="/our-fleet-2" text="Explore All" className="mt-0" />
               </div>
             </div>
           </div>
@@ -442,11 +351,10 @@ const Landing = () => {
               )}
               <div
                 className="absolute overflow-hidden   -top-4 w-full  left-[65%]  md:left-[60%] md:-top-10  lg:left-[55%] lg:-top-24  xl:left-[55%] xl:-top-20"
-                // className="absolute -top-4  md:-top-10 lg:-top-24 xl:-top-20"
               >
                 <div className="flex lg:gap-x-6 gap-x-2 animate-fleet-scroll">
                   {[...Array(2)].map((_, duplicateIndex) => (
-                    <React.Fragment key={duplicateIndex}>
+                    <Fragment key={duplicateIndex}>
                       {[
                         {
                           src: c1,
@@ -533,7 +441,7 @@ const Landing = () => {
            transition-transform duration-300 hover:scale-95 cursor-pointer"
                         />
                       ))}
-                    </React.Fragment>
+                    </Fragment>
                   ))}
                 </div>
               </div>
@@ -541,18 +449,15 @@ const Landing = () => {
           </div>
           <div
             id="landing-contact"
-            // className="lg:w-[80vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[30vh] [@media(min-width:2500px)]:my-[2vh] rounded-md  w-[95vw]   text-white md:h-[23vh] lg:h-[37vh]   flex  place-items-center justify-evenly gap-4 md:gap-[4.2rem] lg:gap-70 z-200"
             className="relative flex justify-evenly  place-items-center z-200 text-white h-30  md:h-50  lg:h-70  xl:h-74 rounded-md"
           >
             <div className="">
               <p
-                // className="text-[0.8rem] [@media(min-width:300px)_and_(max-width:410px)]:text-[0.7rem] md:text-[1.7rem] lg:text-[1.5rem] popins-bold "
                 className="popins-bold text-[0.7rem] md:text-[1rem] lg:text-[1.3rem] xl:text-[2rem]"
               >
                 Let's Build Your Next Project Together
               </p>
               <p
-                // className="fontMon [@media(min-width:300px)_and_(max-width:410px)]:text-[1.3rem] font-bold text-[1.2rem] md:text-[2rem] lg:text-[3.5rem]"
                 className="fontMon font-bold md:text-[2.5rem] lg:text-[3.4rem] xl:text-[4rem]"
               >
                 Contact Us!
@@ -560,7 +465,7 @@ const Landing = () => {
             </div>
             <Link to="/contact">
               <motion.button
-                className="hover:cursor-pointer bg-[#FDC000] z-999 rounded-md popins font-semibold text-[0.6rem] h-7 w-20 md:text-[1rem] md:h-9 md:w-35 lg:text-[1rem] lg:h-10 lg:w-42 xl:text-[1.3rem] xl:h-11.5 xl:w-43.5 "
+                className="hover:cursor-pointer bg-primary z-999 rounded-md popins font-semibold text-[0.6rem] h-7 w-20 md:text-[1rem] md:h-9 md:w-35 lg:text-[1rem] lg:h-10 lg:w-42 xl:text-[1.3rem] xl:h-11.5 xl:w-43.5 "
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.9, delay: 0.3, ease: "easeOut" }}

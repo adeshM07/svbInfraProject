@@ -1,90 +1,21 @@
 import React from "react";
 import "../CSS/About.css";
 import bgIMG from "../assets/aboutCompanyIMG.webp";
-import LandingBanner from "./LandingBanner";
-import { Helmet } from "react-helmet";
+import Seo from "../component/common/Seo";
 import "../CSS/Landing.css";
-import icon1 from "../assets/aboutCardIcon1.png";
-import icon2 from "../assets/aboutCardIcon2.png";
-import icon3 from "../assets/aboutCardIcon3.png";
-import icon4 from "../assets/aboutCardIcon4.png";
-import icon5 from "../assets/aboutCardIcon5.png";
-import { motion, useMotionValue, useTransform, animate } from "framer-motion";
-import { Link } from "react-router-dom";
-import { useInView } from "react-intersection-observer";
-import AboutHighlights from "./AboutHighlights ";
-import machineIMG from "../assets/aboutMachineImg.webp";
-import { useState, useEffect } from "react";
+import AboutHighlights from "./AboutHighlights";
 
-import Button from "../component/common/Button";
-import NavLink from "../component/common/nav-link";
+import ButtonLink from "../component/common/ButtonLink";
 import aboutBanner from "../assets/aboutBannerIMG.webp";
-import SectionWrapper from "../component/common/SectionWrapper";
-import AboutSectionCard from "../component/home/about-card";
 
 const AboutPage = () => {
-  const [isMobile, setIsMobile] = useState(false);
-
-  const handleResize = () => {
-    const width = window.innerWidth;
-
-    if (width < 740) {
-      setIsMobile(true);
-    } else {
-      setIsMobile(false);
-    }
-  };
-  const cardData = [
-    {
-      number: "125+",
-      label: "Clients",
-    },
-    {
-      number: "185+",
-      label: "Successful projects",
-    },
-    {
-      number: "45+",
-      label: "Machines & Equipments",
-    },
-  ];
-  useEffect(() => {
-    handleResize(); // Run once when mounted
-    window.addEventListener("resize", handleResize);
-
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  const Counter = ({ from = 0, to, duration = 1 }) => {
-    const [displayValue, setDisplayValue] = useState(from);
-    const count = useMotionValue(from);
-    const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.5 });
-
-    useEffect(() => {
-      if (inView) {
-        const controls = animate(count, to, {
-          duration,
-          ease: "linear", // smooth continuous increase
-          onUpdate: (latest) => setDisplayValue(Math.floor(latest)),
-        });
-        return () => controls.stop();
-      }
-    }, [inView, count, to, duration]);
-
-    return <motion.span ref={ref}>{displayValue}</motion.span>;
-  };
   return (
     <>
-      <Helmet>
-        <title>About Us | Excavation , Land leveling Contractors</title>
-        <meta
-          name="description"
-          content="SVB Infra Projects is a Bengaluru-based excavation and infrastructure
-contractor specializing in soil excavation, rock excavation, and site development works."
-        />
-        <link rel="canonical" href="https://svbinfraprojects.com/about" />
-      </Helmet>
-      {/* new line  */}
+      <Seo
+        title="About Us | Excavation , Land leveling Contractors"
+        description="SVB Infra Projects is a Bengaluru-based excavation and infrastructure contractor specializing in soil excavation, rock excavation, and site development works."
+        path="/about-us"
+      />
       <div className="flex flex-col ">
         <div
           className="flex flex-col gap-5  bg-no-repeat bg-cover bg-center
@@ -106,9 +37,7 @@ contractor specializing in soil excavation, rock excavation, and site developmen
             statewide since 2003
           </p>
           <div className="px-3 sm:px-5 xl:px-30 flex">
-            <NavLink to="/contact">
-              <Button text="Contact Us" />
-            </NavLink>
+            <ButtonLink to="/contact" text="Contact Us" />
           </div>
         </div>
         <div className=" flex flex-col my-[70px] lg:my-[100px] xl:my-[120px] gap-30">
@@ -155,7 +84,7 @@ contractor specializing in soil excavation, rock excavation, and site developmen
                 </div>
                 <div className="w-full    items-center flex justify-between lg:justify-normal lg:gap-3 xl:gap-7 2xl:gap-5">
                   <div
-                    className=" text-[#333333] rounded-lg lg:w-fit  2xl:w-auto
+                    className=" text-ink rounded-lg lg:w-fit  2xl:w-auto
         xl:px-2 xl:py-3 2xl:px-4 2xl:py-3 
         flex flex-col sm:gap-2 gap-1 items-center justify-center 
         lg:px-2 md:px-2
@@ -182,9 +111,9 @@ contractor specializing in soil excavation, rock excavation, and site developmen
                       Clients
                     </p>
                   </div>
-                  <div className="lg:h-[70%] lg:w-0.5 md:min-h-18 md:w-1 w-0.5  h-12 bg-[#333333]"></div>
+                  <div className="lg:h-[70%] lg:w-0.5 md:min-h-18 md:w-1 w-0.5  h-12 bg-ink"></div>
                   <div
-                    className=" text-[#333333] rounded-lg lg:w-fit xl:w-[180px]  2xl:w-auto
+                    className=" text-ink rounded-lg lg:w-fit xl:w-[180px]  2xl:w-auto
         xl:px-2 xl:py-3 2xl:px-4 2xl:py-3 
         flex flex-col sm:gap-2 gap-1 items-center justify-center 
         lg:px-2 md:px-2
@@ -211,9 +140,9 @@ contractor specializing in soil excavation, rock excavation, and site developmen
                       Successful projects
                     </p>
                   </div>
-                  <div className="lg:h-[70%] lg:w-0.5 md:min-h-18 md:w-1 w-0.5  h-12 bg-[#333333]"></div>
+                  <div className="lg:h-[70%] lg:w-0.5 md:min-h-18 md:w-1 w-0.5  h-12 bg-ink"></div>
                   <div
-                    className=" text-[#333333] rounded-lg lg:w-fit xl:w-fit  2xl:w-auto
+                    className=" text-ink rounded-lg lg:w-fit xl:w-fit  2xl:w-auto
         xl:px-2 xl:py-3 2xl:px-4 2xl:py-3 
         flex flex-col sm:gap-2 gap-1 items-center justify-center 
         lg:px-2 md:px-2
@@ -252,66 +181,6 @@ contractor specializing in soil excavation, rock excavation, and site developmen
             <AboutHighlights></AboutHighlights>
           </div>
         </div>
-        {/* <div className='flex flex-col gap-10 w-fit my-40  '>
-                    <p className='text-black popins text-[1rem] lg:text-[1.4rem] font-semibold underline decoration-[#FDC000] underline-offset-8 pl-[30px] lg:pl-[162px] my-10'>Why Choose Us</p>
-                    <div className='flex relative  mx-2 lg:mx-45'>
-                        <div className=' flex flex-col gap-15 lg:gap-30'>
-
-                            <div>
-                                <div id='aboutCom' className=' flex flex-col gap-3 lg:gap-5'>
-                                    <p className='lg:text-[4rem] text-[1.3rem] text-[#333333] leading-7  lg:leading-16 aboutCom'>Discover why we are <br /> the preferred choice <br /> for <span className='text-[#FDC000]'>infrastructure <br /> solutions.</span> </p>
-                                    {isMobile? <p className='text-[#4D4D4D] text-[12px]  aboutCom'>SVB Infra Projects delivers reliable,<br /> efficient, and high quality <br />  infrastructure  solutions.</p>:
-                                    <p className='text-[#4D4D4D]  text-[0.9rem] aboutCom'>SVB Infra Projects delivers reliable, efficient, and high quality <br /> infrastructure solutions.</p>}
-                                    <button className=' w-[22vw] text-[12px] lg:text-[1rem] py-2  lg:w-[9vw] bg-[#FDC000] text-[#333333]  lg:py-2 rounded-md aboutCom'>Contact Now</button>
-                                </div>
-                            </div>
-                            <div className='flex flex-col gap-3 lg:gap-7'>
-                                <div className='flex gap-2 lg:gap-14'>
-                                    <div className='border lg:border-2 border-[#FDC000] lg:w-[23vw] w-[30vw] h-[10vh] lg:h-[30vh] rounded-lg lg:rounded-xl py-3 lg:py-6 pl-3 lg:pl-5 flex flex-col gap-2 lg:gap-4'>
-                                        <img src={icon1} className="w-[4vw] h-[2vh] lg:w-[4vw] lg:h-[7vh]" />
-                                        <div className='flex flex-col gap-1 lg:gap-2'>
-                                            <p className='fontMon font-semibold  text-[0.6rem] lg:text-[1.8rem]'>Modern Equipment</p>
-                                            <p className='text-[#4D4D4D] text-[7px] lg:text-[1.3rem] popins-noweight'>Advanced equipment for every <br /> project need</p>
-                                        </div>
-                                    </div>
-                                    <div className='border lg:border-2 border-[#FDC000] lg:w-[23vw] w-[30vw] h-[10vh] lg:h-[30vh] rounded-lg lg:rounded-xl py-3 lg:py-6 pl-3 lg:pl-5 flex flex-col gap-2 lg:gap-4'>
-                                        <img src={icon2} className="w-[4vw] h-[2vh] lg:w-[4vw] lg:h-[7vh]" />
-                                        <div className='flex flex-col gap-1 lg:gap-2'>
-                                            <p className='fontMon font-semibold text-[0.6rem] lg:text-[1.8rem]'>Client Priority</p>
-                                            <p className='text-[#4D4D4D] text-[7px] lg:text-[1.3rem] popins-noweight'>Building strong partnerships with tailored  client solutions</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className='flex gap-2 lg:gap-14'>
-                                    <div className='border lg:border-2 border-[#FDC000] lg:w-[23vw] w-[30vw] h-[10vh] lg:h-[30vh] rounded-lg lg:rounded-xl py-3 lg:py-6 pl-3 lg:pl-5 flex flex-col gap-2 lg:gap-4'>
-                                        <img src={icon3} className="w-[4vw] h-[2vh] lg:w-[4vw] lg:h-[7vh]" />
-                                        <div className='flex flex-col gap-1 lg:gap-2'>
-                                            <p className='fontMon font-semibold text-[0.6rem] lg:text-[1.8rem]'>Experienced Team</p>
-                                            <p className='text-[#4D4D4D] text-[7px] lg:text-[1.3rem] popins-noweight'>Expert Team Ensuring  Superior <br /> Outcomes</p>
-                                        </div>
-                                    </div>
-                                    <div className='border lg:border-2 border-[#FDC000] lg:w-[23vw] w-[30vw] h-[10vh] lg:h-[30vh] rounded-lg lg:rounded-xl py-3 lg:py-6 pl-3 lg:pl-5 flex flex-col gap-2 lg:gap-4'>
-                                        <img src={icon4} className="w-[4vw] h-[2vh] lg:w-[4vw] lg:h-[7vh]" />
-                                        <div className='flex flex-col gap-1 lg:gap-2'>
-                                            <p className='fontMon font-semibold text-[0.6rem] lg:text-[1.8rem]'>Safety Priority</p>
-                                            <p className='text-[#4D4D4D] text-[7px] lg:text-[1.3rem] popins-noweight'>Safety is our top priority  in every  project.</p>
-                                        </div>
-                                    </div>
-                                    <div className='border lg:border-2 border-[#FDC000] lg:w-[23vw] w-[30vw] h-[10vh] lg:h-[30vh] rounded-lg lg:rounded-xl py-3 lg:py-6 pl-3 lg:pl-5 flex flex-col gap-2 lg:gap-4'>
-                                        <img src={icon5} className="w-[4vw] h-[2vh] lg:w-[4vw] lg:h-[7vh]" />
-                                        <div className='flex flex-col gap-1 lg:gap-2'>
-                                            <p className='fontMon font-semibold text-[0.6rem] lg:text-[1.8rem]'>Reliable Results</p>
-                                            <p className='text-[#4D4D4D] text-[7px] lg:text-[1.3rem] popins-noweight'>Trusted since 2003, delivering  projects  across Karnataka</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className='h-fit absolute left-65 lg:left-auto lg:-right-20 -top-18 lg:-top-40 '>
-                            <img src={machineIMG} className=" w-[74vw] h-[40vh]  lg:w-[38vw] lg:h-[98vh] rotate-1 " />
-                        </div>
-                    </div>
-                </div> */}
       </div>
     </>
   );

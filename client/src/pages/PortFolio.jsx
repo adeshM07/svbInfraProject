@@ -1,9 +1,8 @@
 import React from "react";
 import "../App.css";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
 import "../CSS/Landing.css";
-import { Helmet } from "react-helmet";
+import Seo from "../component/common/Seo";
 import { useState, useEffect } from "react";
 import star from "../assets/star.png";
 import reviewsIMG from "../assets/potfolioReviewIMG.webp";
@@ -96,16 +95,11 @@ const PortFolio = () => {
   }, []);
   return (
     <>
-      <Helmet>
-        <title>Portfolio | SVB Infra Projects</title>
-        <meta
-          name="description"
-          content="Our project execution capabilities extend across Andhra Pradesh,
-delivering dependable earthwork, rock excavation, soil retention, and dewatering
-solutions"
-        />
-        <link rel="canonical" href="https://svbinfraprojects.com/portfolio" />
-      </Helmet>
+      <Seo
+        title="Portfolio | SVB Infra Projects"
+        description="Our project execution capabilities extend across Andhra Pradesh, delivering dependable earthwork, rock excavation, soil retention, and dewatering solutions"
+        path="/portfolio"
+      />
       <div className="flex  flex-col gap-10 lg:gap-[13vh] my-13 lg:my-30 ">
         <section className="flex  flex-col gap-8 lg:gap-8 
         px-3 sm:px-5 xl:px-30 ">
@@ -119,7 +113,7 @@ solutions"
               viewport={{ once: true, amount: 0.4 }}
             >
               <motion.p
-                className="fontMon text-[1.2rem] lg:text-[2rem]  font-semibold underline decoration-[#FDC000] underline-offset-8"
+                className="fontMon text-[1.2rem] lg:text-[2rem]  font-semibold underline decoration-primary underline-offset-8"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: "easeOut" }}
@@ -128,13 +122,13 @@ solutions"
                 Our Ongoing projects
               </motion.p>
               <div className="flex flex-col gap-4">
-                <p className="fontMon text-[#333333] font-bold text-[2rem] leading-10 md:text-[3rem] md:leading-16 lg:text-[2.5rem] lg:leading-14 xl:text-[3rem] xl:leading-14 2xl:text-[3.5rem] 2xl:leading-19">
+                <p className="fontMon text-ink font-bold text-[2rem] leading-10 md:text-[3rem] md:leading-16 lg:text-[2.5rem] lg:leading-14 xl:text-[3rem] xl:leading-14 2xl:text-[3.5rem] 2xl:leading-19">
                   Innovation That <br /> Strengthens{" "}
                   <br className="md:hidden lg:block" />{" "}
-                  <span className="text-[#FDC000]">Infrastructure</span>
+                  <span className="text-primary">Infrastructure</span>
                 </p>
 
-                <p className="text-[#333333] popins text-[1rem] md:text-[1.2rem] lg:text-[1.2rem] xl:text-[1rem] 2xl:text-[1.3rem]">
+                <p className="text-ink popins text-[1rem] md:text-[1.2rem] lg:text-[1.2rem] xl:text-[1rem] 2xl:text-[1.3rem]">
                   Experience our proven track record through our diverse
                   portfolio.
                 </p>
@@ -155,7 +149,6 @@ solutions"
                     key={index}
                     src={src}
                     alt={`Project ${index + 1}`}
-                    // className="lg:w-71 lg:h-86 object-cover"
                     className=" min-w-[30vw] h-[20vh] 
               sm:min-w-[170px] sm:h-fit
               md:min-w-[240px] md:h-fit
@@ -171,7 +164,7 @@ solutions"
         </section>
         <section className=" 
         px-3 sm:px-5 xl:px-30 flex flex-col gap-12 overflow-hidden ">
-          <p className="fontMon text-[1.2rem] lg:text-[2rem]  font-semibold underline decoration-[#FDC000] underline-offset-8">
+          <p className="fontMon text-[1.2rem] lg:text-[2rem]  font-semibold underline decoration-primary underline-offset-8">
             Our Latest Projects
           </p>
 
@@ -202,7 +195,6 @@ solutions"
                 key={index}
                 src={src}
                 alt={`Project ${index + 1}`}
-                // className="w-[30vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[60vh] [@media(min-width:2500px)]:w-[19vw]   h-[20vh] lg:w-[18vw] xl:w-[22vw] 2xl:w-[18vw] lg:h-[47vh] lg:object-cover rounded-lg animate-cardScroll"
                 className="animate-cardScroll  w-[33.5vw] h-[20vh] 
               sm:min-w-[170px] sm:h-fit
               md:min-w-[240px] md:h-fit
@@ -214,9 +206,8 @@ solutions"
             ))}
           </div>
         </section>
-        {/* <section className="  flex flex-col gap-12 overflow-hidden"></section> */}
         <p className="
-        px-3 sm:px-5 xl:px-30 fontMon text-[1.2rem] lg:text-[2rem]  font-semibold underline decoration-[#FDC000] underline-offset-8">
+        px-3 sm:px-5 xl:px-30 fontMon text-[1.2rem] lg:text-[2rem]  font-semibold underline decoration-primary underline-offset-8">
           Reviews and Ratings
         </p>
         <div className="flex  flex-col lg:flex-row w-full xl:h-100 2xl:h-110 gap-y-15 justify-between   mx-auto
@@ -229,9 +220,9 @@ solutions"
             transition={{ duration: 0.9, ease: "easeOut" }}
             viewport={{ once: true, amount: 0.4 }}
           >
-            <p className="fontMon text-[#333333] font-bold text-[2rem] leading-9 md:text-[3rem] md:leading-16 lg:text-[3rem] lg:leading-15  xl:text-[3rem] 2xl:text-[3.5rem] xl:leading-18">
+            <p className="fontMon text-ink font-bold text-[2rem] leading-9 md:text-[3rem] md:leading-16 lg:text-[3rem] lg:leading-15  xl:text-[3rem] 2xl:text-[3.5rem] xl:leading-18">
               Industry{" "}
-              <span className="text-[#FDC000]">
+              <span className="text-primary">
                 Trusted <br className="" /> Feedback
               </span>
             </p>
@@ -245,22 +236,27 @@ solutions"
             <div className="flex gap-4">
               <img
                 src={star}
+                alt=""
                 className="w-10 h-10 md:w-15 md:h-15 lg:w-17 lg:h-17 xl:w-20 xl:h-20"
               />
               <img
                 src={star}
+                alt=""
                 className="w-10 h-10 md:w-15 md:h-15 lg:w-17 lg:h-17 xl:w-20 xl:h-20"
               />
               <img
                 src={star}
+                alt=""
                 className="w-10 h-10 md:w-15 md:h-15 lg:w-17 lg:h-17 xl:w-20 xl:h-20"
               />
               <img
                 src={star}
+                alt=""
                 className="w-10 h-10 md:w-15 md:h-15 lg:w-17 lg:h-17 xl:w-20 xl:h-20"
               />
               <img
                 src={star}
+                alt=""
                 className="w-10 h-10 md:w-15 md:h-15 lg:w-17 lg:h-17 xl:w-20 xl:h-20"
               />
             </div>
@@ -270,12 +266,8 @@ solutions"
           {isMobile ? (
             <div
               className=""
-              // initial={{ opacity: 0, x: 60 }}
-              // whileInView={{ opacity: 1, x: 0 }}
-              // transition={{ duration: 1, ease: "easeOut", delay: 0.3 }}
-              // viewport={{ once: true, amount: 0.4 }}
             >
-              <img src={reviewsIMG} width={2320} height={1682} loading="lazy" decoding="async" className="h-full w-full" />
+              <img alt="Customer satisfaction rating" src={reviewsIMG} width={2320} height={1682} loading="lazy" decoding="async" className="h-full w-full" />
             </div>
           ) : (
             <motion.div
@@ -285,7 +277,7 @@ solutions"
               transition={{ duration: 1, ease: "easeOut", delay: 0.3 }}
               viewport={{ once: true, amount: 0.4 }}
             >
-              <img src={reviewsIMG} width={2320} height={1682} loading="lazy" decoding="async" className="lg:w-[40vw] h-full" />
+              <img alt="Customer satisfaction rating" src={reviewsIMG} width={2320} height={1682} loading="lazy" decoding="async" className="lg:w-[40vw] h-full" />
             </motion.div>
           )}
         </div>
@@ -296,7 +288,7 @@ solutions"
         >
           {/* ===== HEADING ===== */}
           <motion.p
-            className=" fontMon text-[1.2rem] lg:text-[2rem]  font-semibold underline decoration-[#FDC000] underline-offset-8"
+            className=" fontMon text-[1.2rem] lg:text-[2rem]  font-semibold underline decoration-primary underline-offset-8"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
@@ -316,11 +308,11 @@ solutions"
               transition={{ duration: 0.9, ease: "easeOut" }}
               viewport={{ once: true, amount: 0.4 }}
             >
-              <p className="fontMon text-[#333333] font-bold [@media(min-width:500px)_and_(max-width:639px)]:text-[1.5rem] text-[2rem] leading-9 md:text-[2rem] md:leading-12 lg:text-[2.2rem] lg:leading-13  xl:text-[3.5rem]  xl:leading-19">
-                Our <span className="text-[#FDC000]">Work,</span> <br />{" "}
+              <p className="fontMon text-ink font-bold [@media(min-width:500px)_and_(max-width:639px)]:text-[1.5rem] text-[2rem] leading-9 md:text-[2rem] md:leading-12 lg:text-[2.2rem] lg:leading-13  xl:text-[3.5rem]  xl:leading-19">
+                Our <span className="text-primary">Work,</span> <br />{" "}
                 Captured in Action
               </p>
-              <p className="[@media(min-width:500px)_and_(max-width:639px)]:text-[0.6rem] text-[1rem] md:text-[1.3rem]  lg:text-[1rem] text-[#333333] font-semibold">
+              <p className="[@media(min-width:500px)_and_(max-width:639px)]:text-[0.6rem] text-[1rem] md:text-[1.3rem]  lg:text-[1rem] text-ink font-semibold">
                 Explore our gallery to see SVB Infra Projects commitment to
                 quality, precision and trusted execution in every project we
                 deliver.
@@ -335,10 +327,10 @@ solutions"
               transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
               viewport={{ once: true, amount: 0.4 }}
             >
-              <p className="fontMon text-[#FDC000] font-bold [@media(min-width:500px)_and_(max-width:639px)]:text-[1.5rem] text-[1rem] leading-8 md:text-[3rem] md:leading-16 lg:text-[3.5rem] lg:leading-18  xl:text-[4rem] xl:leading-19">
+              <p className="fontMon text-primary font-bold [@media(min-width:500px)_and_(max-width:639px)]:text-[1.5rem] text-[1rem] leading-8 md:text-[3rem] md:leading-16 lg:text-[3.5rem] lg:leading-18  xl:text-[4rem] xl:leading-19">
                 45+
               </p>
-              <p className="popins-bold text-[#333333] [@media(min-width:500px)_and_(max-width:639px)]:text-[1rem] text-[0.6rem] md:text-[1.3rem] md:leading-7 lg:text-[1.5rem] lg:leading-8 xl:leading-11 xl:text-[2rem]">
+              <p className="popins-bold text-ink [@media(min-width:500px)_and_(max-width:639px)]:text-[1rem] text-[0.6rem] md:text-[1.3rem] md:leading-7 lg:text-[1.5rem] lg:leading-8 xl:leading-11 xl:text-[2rem]">
                 Total number <br /> of machinery
               </p>
             </motion.div>

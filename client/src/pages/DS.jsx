@@ -1,11 +1,10 @@
+import Seo from "../component/common/Seo";
 import React from "react";
 import "../CSS/HSE.css";
-import { useNavigate } from "react-router";
 import { motion } from "framer-motion";
 import ic1 from "../assets/DSCardIMG1.webp";
 import ic2 from "../assets/DSCardIMG2.webp";
 import ic3 from "../assets/DSCardIMG3.webp";
-import fb from "../assets/forwardButton.png";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 
@@ -25,9 +24,13 @@ const DS = () => {
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
-  let nav = useNavigate();
   return (
     <>
+      <Seo
+        title="Dewatering & Groundwater Control Services | SVB Infra Projects"
+        description="Well point, deep well and automated dewatering systems that keep excavation sites dry and safe, by SVB Infra Projects."
+        path="/ds"
+      />
       <div className=" px-2.5 md:px-8 lg:px-15 xl:px-30 my-15 md:my-20 flex flex-col gap-10">
         <div className="flex flex-col gap-7 lg:gap-10 ">
           <div className="flex  place-items-center gap-3">
@@ -38,11 +41,11 @@ const DS = () => {
             
           </div>
           <div className="flex flex-col gap-2 lg:gap-4">
-            <p className="text-[#333333] xl:text-6xl lg:text-6xl md:text-5xl sm:text-4xl text-3xl font-bold leading-tight">
-              <span className="text-[#FDC000]">Dewatering & Groundwater </span>{" "}
+            <p className="text-ink xl:text-6xl lg:text-6xl md:text-5xl sm:text-4xl text-3xl font-bold leading-tight">
+              <span className="text-primary">Dewatering & Groundwater </span>{" "}
               <br /> Control Services
             </p>
-            <p className="xl:text-xl lg:text-xl md:text-lg text-sm lg:max-w-[700px] md:max-w-[500px] leading-relaxed text-[#333333]">
+            <p className="xl:text-xl lg:text-xl md:text-lg text-sm lg:max-w-[700px] md:max-w-[500px] leading-relaxed text-ink">
               Dewatering involves controlled removal of groundwater to maintain
               dry and safe  excavation sites, protecting foundations and
               ensuring smooth construction operations.
@@ -62,33 +65,17 @@ const DS = () => {
             >
               <img
                 src={ic1}
-                // className="w-[85vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[60vh] h-[30vh] md:w-[85vw] md:h-[34vh] lg:w-[40vw] xl:w-[50vw] 2xl:w-[40vw] lg:h-[52vh] xl:h-[70vh] 2xl:h-[52vh] rounded-lg"
                 className="w-full h-full rounded-lg"
                 alt="Commitment to health & safety"
               />
             </motion.div>
             <div className=" h-full w-full  md:w-[50%] md:-ml-[8%]  flex ">
               {/* Title (Spring Entry From Right + Slight Down) */}
-              {/* <motion.p
-                                      className=" text-[#FDC000] text-[1.4rem] [@media(min-width:300px)_and_(max-width:410px)]:text-[1rem] md:text-[2rem] xl:text-[1.8rem] 2xl:text-[2rem]   lg:text-[2rem] fontMon font-semibold"
-                                      initial={{ opacity: 0, x: 120, y: -30 }}
-                                      whileInView={{ opacity: 1, x: 0, y: 0 }}
-                                      transition={{
-                                        type: "spring",
-                                        stiffness: 80,
-                                        damping: 15,
-                                        duration: 0.9,
-                                      }}
-                                      viewport={{ once: true, amount: 0.4 }}
-                                    >
-                                      Commitment to health & safety
-                                    </motion.p> */}
 
               {/* List (Spring Entry With Slight Delay, Same Direction) */}
               <motion.div
                 id="HSEUL"
-                // className="text-[#333333] popins text-[14px] bg-white  lg:-ml-20 lg:text-[18px] pl-7  lg:pl-12 font-semibold flex flex-col gap-[12px] py-2 rounded-xl md:text-[15px] lg:gap-[15px] shadow-[0_0_20px_rgba(0,0,0,0.5)]"
-                className="text-[#333333] popins md:h-[65%] lg:h-[70%] bg-white rounded-xl flex flex-col p-5 gap-3 lg:gap-5  shadow-[0_0_20px_rgba(0,0,0,0.4)] w-full"
+                className="text-ink popins md:h-[65%] lg:h-[70%] bg-white rounded-xl flex flex-col p-5 gap-3 lg:gap-5  shadow-[0_0_20px_rgba(0,0,0,0.4)] w-full"
                 initial={{ opacity: 0, x: 120, y: -30 }}
                 whileInView={{ opacity: 1, x: 0, y: 0 }}
                 transition={{
@@ -99,7 +86,7 @@ const DS = () => {
                 }}
                 viewport={{ once: true, amount: 0.4 }}
               >
-                <p className="text-[#FDC000] text-[1rem] md:text-[0.9rem] lg:text-[1.3rem] 2xl:text-[2rem] font-semibold fontMon">
+                <p className="text-primary text-[1rem] md:text-[0.9rem] lg:text-[1.3rem] 2xl:text-[2rem] font-semibold fontMon">
                   Well Point System
                 </p>
                 <div className="flex flex-col gap-2 pl-2 marker:text-xs popins text-[0.6rem] md:text-[0.6rem] lg:text-[0.9rem] 2xl:text-[1.4rem]">
@@ -126,33 +113,17 @@ const DS = () => {
                 height={963}
                 loading="lazy"
                 decoding="async"
-                // className="w-[85vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[60vh] h-[30vh] md:w-[85vw] md:h-[34vh] lg:w-[40vw] xl:w-[50vw] 2xl:w-[40vw] lg:h-[52vh] xl:h-[70vh] 2xl:h-[52vh] rounded-lg"
                 className="w-full h-full rounded-lg"
                 alt="Commitment to health & safety"
               />
             </motion.div>
             <div className=" h-full w-full  md:w-[50%] md:-mr-[8%]  flex ">
               {/* Title (Spring Entry From Right + Slight Down) */}
-              {/* <motion.p
-                                      className=" text-[#FDC000] text-[1.4rem] [@media(min-width:300px)_and_(max-width:410px)]:text-[1rem] md:text-[2rem] xl:text-[1.8rem] 2xl:text-[2rem]   lg:text-[2rem] fontMon font-semibold"
-                                      initial={{ opacity: 0, x: 120, y: -30 }}
-                                      whileInView={{ opacity: 1, x: 0, y: 0 }}
-                                      transition={{
-                                        type: "spring",
-                                        stiffness: 80,
-                                        damping: 15,
-                                        duration: 0.9,
-                                      }}
-                                      viewport={{ once: true, amount: 0.4 }}
-                                    >
-                                      Commitment to health & safety
-                                    </motion.p> */}
 
               {/* List (Spring Entry With Slight Delay, Same Direction) */}
               <motion.div
                 id="HSEUL"
-                // className="text-[#333333] popins text-[14px] bg-white  lg:-ml-20 lg:text-[18px] pl-7  lg:pl-12 font-semibold flex flex-col gap-[12px] py-2 rounded-xl md:text-[15px] lg:gap-[15px] shadow-[0_0_20px_rgba(0,0,0,0.5)]"
-                className="text-[#333333] z-300 popins md:h-[65%] lg:h-[70%] bg-white rounded-xl flex flex-col p-5 gap-3 lg:gap-5  shadow-[0_0_20px_rgba(0,0,0,0.4)] w-full"
+                className="text-ink z-300 popins md:h-[65%] lg:h-[70%] bg-white rounded-xl flex flex-col p-5 gap-3 lg:gap-5  shadow-[0_0_20px_rgba(0,0,0,0.4)] w-full"
                 initial={{ opacity: 0, x: -120, y: -30 }}
                 whileInView={{ opacity: 1, x: 0, y: 0 }}
                 transition={{
@@ -163,7 +134,7 @@ const DS = () => {
                 }}
                 viewport={{ once: true, amount: 0.4 }}
               >
-                <p className="text-[#FDC000] text-[1rem] md:text-[0.9rem] lg:text-[1.3rem] 2xl:text-[2rem] font-semibold fontMon">
+                <p className="text-primary text-[1rem] md:text-[0.9rem] lg:text-[1.3rem] 2xl:text-[2rem] font-semibold fontMon">
                   Deep Well System
                 </p>
                 <div className="flex flex-col gap-2 pl-2 marker:text-xs popins text-[0.6rem] md:text-[0.6rem] lg:text-[0.9rem] 2xl:text-[1.4rem]">
@@ -190,33 +161,17 @@ const DS = () => {
                 height={963}
                 loading="lazy"
                 decoding="async"
-                // className="w-[85vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[60vh] h-[30vh] md:w-[85vw] md:h-[34vh] lg:w-[40vw] xl:w-[50vw] 2xl:w-[40vw] lg:h-[52vh] xl:h-[70vh] 2xl:h-[52vh] rounded-lg"
                 className="w-full h-full rounded-lg"
                 alt="Commitment to health & safety"
               />
             </motion.div>
             <div className=" h-full w-full  md:w-[50%] md:-ml-[8%]  flex ">
               {/* Title (Spring Entry From Right + Slight Down) */}
-              {/* <motion.p
-                                      className=" text-[#FDC000] text-[1.4rem] [@media(min-width:300px)_and_(max-width:410px)]:text-[1rem] md:text-[2rem] xl:text-[1.8rem] 2xl:text-[2rem]   lg:text-[2rem] fontMon font-semibold"
-                                      initial={{ opacity: 0, x: 120, y: -30 }}
-                                      whileInView={{ opacity: 1, x: 0, y: 0 }}
-                                      transition={{
-                                        type: "spring",
-                                        stiffness: 80,
-                                        damping: 15,
-                                        duration: 0.9,
-                                      }}
-                                      viewport={{ once: true, amount: 0.4 }}
-                                    >
-                                      Commitment to health & safety
-                                    </motion.p> */}
 
               {/* List (Spring Entry With Slight Delay, Same Direction) */}
               <motion.div
                 id="HSEUL"
-                // className="text-[#333333] popins text-[14px] bg-white  lg:-ml-20 lg:text-[18px] pl-7  lg:pl-12 font-semibold flex flex-col gap-[12px] py-2 rounded-xl md:text-[15px] lg:gap-[15px] shadow-[0_0_20px_rgba(0,0,0,0.5)]"
-                className="text-[#333333] popins md:h-[65%] lg:h-[70%] bg-white rounded-xl flex flex-col p-5 gap-3 lg:gap-5  shadow-[0_0_20px_rgba(0,0,0,0.4)] w-full"
+                className="text-ink popins md:h-[65%] lg:h-[70%] bg-white rounded-xl flex flex-col p-5 gap-3 lg:gap-5  shadow-[0_0_20px_rgba(0,0,0,0.4)] w-full"
                 initial={{ opacity: 0, x: 120, y: -30 }}
                 whileInView={{ opacity: 1, x: 0, y: 0 }}
                 transition={{
@@ -227,7 +182,7 @@ const DS = () => {
                 }}
                 viewport={{ once: true, amount: 0.4 }}
               >
-                <p className="text-[#FDC000] text-[1rem] md:text-[0.9rem] lg:text-[1.3rem] 2xl:text-[2rem] font-semibold fontMon">
+                <p className="text-primary text-[1rem] md:text-[0.9rem] lg:text-[1.3rem] 2xl:text-[2rem] font-semibold fontMon">
                   Automated Dewatering System
                 </p>
                 <div className="flex flex-col gap-2 pl-2 marker:text-xs popins text-[0.6rem] md:text-[0.6rem] lg:text-[0.9rem] 2xl:text-[1.4rem]">
@@ -254,7 +209,7 @@ const DS = () => {
 
               <Link
                 to="/ds"
-                className="mx-8 md:text-[1.3rem] font-semibold text-[#FDC000]"
+                className="mx-8 md:text-[1.3rem] font-semibold text-primary"
               >
                 Reliable Dewatering Systems
               </Link>
@@ -274,7 +229,7 @@ const DS = () => {
 
               <Link
                 to="/ds"
-                className="mx-8 md:text-[1.3rem] font-semibold text-[#FDC000]"
+                className="mx-8 md:text-[1.3rem] font-semibold text-primary"
               >
                 Reliable Dewatering Systems
               </Link>
@@ -288,7 +243,7 @@ const DS = () => {
             </div>
           </div>
         ) : (
-          <div className="flex w-full     md:text-[1.3rem] font-semibold justify-between mx-2 md:justify-evenly  overfow-hidden">
+          <div className="flex w-full     md:text-[1.3rem] font-semibold justify-between mx-2 md:justify-evenly ">
             <Link to="/ese" className=" hover:underline">
               Excavation Soil / Earth
             </Link>
@@ -297,7 +252,7 @@ const DS = () => {
               Rock Excavation
             </Link>
 
-            <Link to="/ds" className=" text-[#FDC000] hover:underline">
+            <Link to="/ds" className=" text-primary hover:underline">
               Reliable Dewatering System
             </Link>
 
