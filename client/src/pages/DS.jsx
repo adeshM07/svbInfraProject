@@ -272,7 +272,7 @@ const DS = () => {
               </Link>
 
               <Link
-                to="/soil-retention"
+                to="/srp"
                 className="mx-8 md:text-[1.3rem] font-semibold"
               >
                 Soil Retention Systems

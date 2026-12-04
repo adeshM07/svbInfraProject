@@ -41,7 +41,7 @@ const AboutPage = () => {
     },
     {
       number: "185+",
-      label: "Successfull projects",
+      label: "Successful projects",
     },
     {
       number: "45+",
@@ -106,7 +106,7 @@ contractor specializing in soil excavation, rock excavation, and site developmen
             statewide since 2003
           </p>
           <div className="px-3 sm:px-5 xl:px-30 flex">
-            <NavLink href="/contact-us">
+            <NavLink to="/contact">
               <Button text="Contact Us" />
             </NavLink>
           </div>
@@ -208,7 +208,7 @@ contractor specializing in soil excavation, rock excavation, and site developmen
                       185+
                     </h4>
                     <p className=" 2xl:text-[16px] xl:text-[16px] lg:text-[14px] md:text-lg sm:text-[16px] text-[9px] text-center ">
-                      Successfull project
+                      Successful projects
                     </p>
                   </div>
                   <div className="lg:h-[70%] lg:w-0.5 md:min-h-18 md:w-1 w-0.5  h-12 bg-[#333333]"></div>

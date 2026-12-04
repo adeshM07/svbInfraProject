@@ -345,7 +345,7 @@ const ESE = () => {
               </Link>
 
               <Link
-                to="/soil-retention"
+                to="/srp"
                 className="mx-8 md:text-[1.3rem] font-semibold text-[#FDC000]"
               >
                 Soil Retention Systems

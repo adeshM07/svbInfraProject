@@ -58,7 +58,7 @@ const Footer = () => {
           <div className=" lg:h-fit flex flex-col gap-y-4  md:flex-row    justify-between">
             <div className="flex flex-col gap-7">
               <div className="relative w-24 h-9 sm:w-28 sm:h-11 md:w-32 md:h-12 lg:w-34.5 lg:h-13">
-                <Link href="/">
+                <Link to="/">
                   <img
                     src={logo}
                     alt="svb-logo"
@@ -259,7 +259,7 @@ const Footer = () => {
             <div className="flex gap-2 mt-1  place-items-center">
               <Copyright className="w-3 h-3 text-white" />
               <p className="text-white popins [@media(min-width:650px)_and_(max-width:1200px)]:text-[1rem] text-[0.5rem] md:text-[0.9rem] lg:text-[0.8rem] ">
-                Copyright 2025 SVB Infra Projects. All rights reserved.
+                Copyright {new Date().getFullYear()} SVB Infra Projects. All rights reserved.
               </p>
             </div>
           </div>

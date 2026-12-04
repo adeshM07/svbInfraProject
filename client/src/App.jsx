@@ -16,6 +16,7 @@ import ESE from "./pages/ESE";
 import REP from "./pages/REP";
 import DS from "./pages/DS";
 import SRP from "./pages/SRP";
+import NotFound from "./pages/NotFound";
 import "./CSS/Landing.css";
 import ScrollToHash from "./pages/ScrollToHash ";
 import WhatsAppFloat from "./pages/WhatsAppFloat ";
@@ -184,6 +185,7 @@ const App = () => {
             <Route path="/srp" element={<SRP />} />
             <Route path="/services/mass-earth-excavation-2" element={<ESE />} />
             <Route path="/services/mass-rock-excavation" element={<REP />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
 
           <Footer />
