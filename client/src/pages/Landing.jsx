@@ -1,9 +1,10 @@
+import VideoPlayer from "../component/common/VideoPlayer";
 import React from "react";
 // import LandingBanner from "./LandingBanner";
 // import ProjectVideoBanner from "./ProjectVideoBanner ";
-import constructionImg from "../assets/cap.png";
+import constructionImg from "../assets/cap.webp";
 
-import pillarImg from "../assets/pillarsOfTrustIMG.png";
+import pillarImg from "../assets/pillarsOfTrustIMG.webp";
 import { Link } from "react-router-dom";
 import { motion, useMotionValue, animate } from "framer-motion";
 import { useInView } from "react-intersection-observer";
@@ -12,33 +13,32 @@ import "../CSS/ProjectVideoBanner.css";
 import "../CSS/CustomShape.css";
 import "../CSS/Landing.css";
 import { Helmet } from "react-helmet";
-import boxvideo from "/public/boxVideoTrimmed.mov";
 import { useState, useEffect } from "react";
-import fleet1 from "../assets/fleet-img1.png";
-import fleet2 from "../assets/fleet-img2.png";
-import fleet3 from "../assets/fleet-img3.png";
-import fleet4 from "../assets/fleet-img4.png";
-import fleet5 from "../assets/fleet-img5.png";
-import fleet6 from "../assets/fleet-img6.png";
-import fleet7 from "../assets/fleet-img7.png";
-import fleet8 from "../assets/fleet-img8.png";
-import fleet9 from "../assets/fleet-img9.png";
-import fleet10 from "../assets/fleet-img10.png";
+import fleet1 from "../assets/fleet-img1.webp";
+import fleet2 from "../assets/fleet-img2.webp";
+import fleet3 from "../assets/fleet-img3.webp";
+import fleet4 from "../assets/fleet-img4.webp";
+import fleet5 from "../assets/fleet-img5.webp";
+import fleet6 from "../assets/fleet-img6.webp";
+import fleet7 from "../assets/fleet-img7.webp";
+import fleet8 from "../assets/fleet-img8.webp";
+import fleet9 from "../assets/fleet-img9.webp";
+import fleet10 from "../assets/fleet-img10.webp";
 import Cards from "./Cards";
-import c1 from "../assets/globalCard1.png";
-import c2 from "../assets/globalCard2.png";
-import c15 from "../assets/globalCard3.png";
-import c14 from "../assets/globalCard4.png";
+import c1 from "../assets/globalCard1.webp";
+import c2 from "../assets/globalCard2.webp";
+import c15 from "../assets/globalCard3.webp";
+import c14 from "../assets/globalCard4.webp";
 import c5 from "../assets/globalCard5.png";
 import c6 from "../assets/globalCard6.png";
 import c7 from "../assets/globalCard7.png";
-import c8 from "../assets/globalCard8.png";
+import c8 from "../assets/globalCard8.webp";
 import c9 from "../assets/globalCard9.png";
-import c10 from "../assets/globalCard10.png";
+import c10 from "../assets/globalCard10.webp";
 import c11 from "../assets/globalCard11.png";
-import c12 from "../assets/globalCard12.png";
-import c13 from "../assets/globalCard13.png";
-import c4 from "../assets/globalCard14.png";
+import c12 from "../assets/globalCard12.webp";
+import c13 from "../assets/globalCard13.webp";
+import c4 from "../assets/globalCard14.webp";
 import c3 from "../assets/globalCard7.png";
 
 import SectionWrapper from "../component/common/SectionWrapper";
@@ -238,16 +238,12 @@ const Landing = () => {
                         
                         "
               >
-                <video
+                <VideoPlayer
                   className="w-full h-full object-cover lg:scale-[1.16] rounded-xl
                                         lg:translate-y-[50px]
                                         lg:translate-x-[30px]
                                        
                                         "
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
                   src="https://res.cloudinary.com/dkuwwakct/video/upload/v1768290441/boxVideoTrimmed_nlhwd1.mov"
                 />
               </div>
@@ -342,6 +338,10 @@ const Landing = () => {
             <div className="w-full">
               <img
                 src={pillarImg}
+                width={2560}
+                height={1708}
+                loading="lazy"
+                decoding="async"
                 alt="Pillars of Trust"
                 className="w-full h-auto"
               />
@@ -413,12 +413,8 @@ const Landing = () => {
           </div>
           <div className=" ">
             <div className="custom-shape-container">
-              <video
+              <VideoPlayer
                 src={projectVideo}
-                autoPlay
-                muted
-                loop
-                playsInline
                 style={{
                   width: "100%",
                   height: "100%",

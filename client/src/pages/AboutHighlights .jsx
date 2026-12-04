@@ -6,7 +6,7 @@ import icon3 from "../assets/aboutIcon3.png";
 import icon4 from "../assets/aboutIcon4.png";
 import icon5 from "../assets/aboutIcon5.png";
 import "../CSS/About.css";
-import midIMG from "../assets/aboutMidIMG.png";
+import midIMG from "../assets/aboutMidIMG.webp";
 import { useState } from "react";
 
 // Animation variants
@@ -112,6 +112,10 @@ const AboutHighlights = () => {
           >
             <img
               src={midIMG}
+              width={984}
+              height={984}
+              loading="lazy"
+              decoding="async"
               alt="SVB Infra Projects"
               className="w-[65vw] sm:w-[45vw] md:w-[25vw] lg:w-[21vw] xl:w-[19vw] 2xl:w-[21vw] h-auto object-cover rounded-[2rem]"
             />

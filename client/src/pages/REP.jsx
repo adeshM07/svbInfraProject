@@ -2,12 +2,12 @@ import React from "react";
 import "../CSS/HSE.css";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router";
-import ic1 from "../assets/REPCardIMG1.png";
-import ic2 from "../assets/REPCardIMG2.png";
-import ic3 from "../assets/REPCardIMG3.png";
-import ic4 from "../assets/REPCardIMG4.png";
-import ic5 from "../assets/REPCardIMG5.png";
-import ic6 from "../assets/REPCardIMG6.png";
+import ic1 from "../assets/REPCardIMG1.webp";
+import ic2 from "../assets/REPCardIMG2.webp";
+import ic3 from "../assets/REPCardIMG3.webp";
+import ic4 from "../assets/REPCardIMG4.webp";
+import ic5 from "../assets/REPCardIMG5.webp";
+import ic6 from "../assets/REPCardIMG6.webp";
 import fb from "../assets/forwardButton.png";
 import "../CSS/Landing.css";
 import { Helmet } from "react-helmet";
@@ -139,6 +139,10 @@ const REP = () => {
             >
               <img
                 src={ic2}
+                width={1400}
+                height={963}
+                loading="lazy"
+                decoding="async"
                 // className="w-[85vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[60vh] h-[30vh] md:w-[85vw] md:h-[34vh] lg:w-[40vw] xl:w-[50vw] 2xl:w-[40vw] lg:h-[52vh] xl:h-[70vh] 2xl:h-[52vh] rounded-lg"
                 className="w-full h-full rounded-lg"
                 alt="Commitment to health & safety"
@@ -199,6 +203,10 @@ const REP = () => {
             >
               <img
                 src={ic3}
+                width={1400}
+                height={963}
+                loading="lazy"
+                decoding="async"
                 // className="w-[85vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[60vh] h-[30vh] md:w-[85vw] md:h-[34vh] lg:w-[40vw] xl:w-[50vw] 2xl:w-[40vw] lg:h-[52vh] xl:h-[70vh] 2xl:h-[52vh] rounded-lg"
                 className="w-full h-full rounded-lg"
                 alt="Commitment to health & safety"
@@ -259,6 +267,10 @@ const REP = () => {
             >
               <img
                 src={ic4}
+                width={1400}
+                height={963}
+                loading="lazy"
+                decoding="async"
                 // className="w-[85vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[60vh] h-[30vh] md:w-[85vw] md:h-[34vh] lg:w-[40vw] xl:w-[50vw] 2xl:w-[40vw] lg:h-[52vh] xl:h-[70vh] 2xl:h-[52vh] rounded-lg"
                 className="w-full h-full rounded-lg"
                 alt="Commitment to health & safety"
@@ -319,6 +331,10 @@ const REP = () => {
             >
               <img
                 src={ic5}
+                width={1400}
+                height={963}
+                loading="lazy"
+                decoding="async"
                 // className="w-[85vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[60vh] h-[30vh] md:w-[85vw] md:h-[34vh] lg:w-[40vw] xl:w-[50vw] 2xl:w-[40vw] lg:h-[52vh] xl:h-[70vh] 2xl:h-[52vh] rounded-lg"
                 className="w-full h-full rounded-lg"
                 alt="Commitment to health & safety"
@@ -380,6 +396,10 @@ const REP = () => {
             >
               <img
                 src={ic6}
+                width={1400}
+                height={963}
+                loading="lazy"
+                decoding="async"
                 // className="w-[85vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[60vh] h-[30vh] md:w-[85vw] md:h-[34vh] lg:w-[40vw] xl:w-[50vw] 2xl:w-[40vw] lg:h-[52vh] xl:h-[70vh] 2xl:h-[52vh] rounded-lg"
                 className="w-full h-full rounded-lg"
                 alt="Commitment to health & safety"

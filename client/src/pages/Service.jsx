@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import s1 from "../assets/serviceCardIMG1.png";
-import s2 from "../assets/serviceCardIMG2.png";
-import s3 from "../assets/serviceCardIMG3.png";
-import s4 from "../assets/serviceCardIMG4.png";
+import s1 from "../assets/serviceCardIMG1.webp";
+import s2 from "../assets/serviceCardIMG2.webp";
+import s3 from "../assets/serviceCardIMG3.webp";
+import s4 from "../assets/serviceCardIMG4.webp";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import "../CSS/Landing.css";

@@ -1,5 +1,5 @@
 import React from "react";
-import bg from "../assets/tempBG.png";
+import bg from "../assets/tempBG.webp";
 
 const LandingBanner = () => {
   let bannerList = [

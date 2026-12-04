@@ -1,5 +1,5 @@
 import React from "react";
-import bannerBG from "../assets/contactUSBannerBG.png";
+import bannerBG from "../assets/contactUSBannerBG.webp";
 import "../App.css";
 import "../CSS/ContactUS.css";
 import mail from "../assets/mail_marker_black.png";

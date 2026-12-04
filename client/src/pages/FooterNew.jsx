@@ -2,7 +2,7 @@ import React from "react";
 import SectionWrapper from "../component/common/SectionWrapper";
 import NavLink from "../component/common/nav-link";
 import logo from "../assets/svb_logo_footer.png";
-import footerBg from "../assets/footerBG.jpeg";
+import footerBg from "../assets/footerBG.webp";
 
 import {
   Phone,

@@ -1,22 +1,22 @@
+import VideoPlayer from "../component/common/VideoPlayer";
 import React, { useState, useEffect, useRef } from "react";
 import { motion, useAnimation, useInView } from "framer-motion";
 import "../CSS/Fleet.css";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
-import f1 from "../assets/f1.png";
-import f2 from "../assets/f2.png";
-import f3 from "../assets/f3.png";
-import f4 from "../assets/f4.png";
-import f5 from "../assets/f5.png";
-import f6 from "../assets/f6.png";
-import f7 from "../assets/f7.png";
-import f8 from "../assets/f8.png";
-import f9 from "../assets/f9.png";
-import f10 from "../assets/f10.png";
-import f11 from "../assets/f11.png";
-import f12 from "../assets/f12.png";
+import f1 from "../assets/f1.webp";
+import f2 from "../assets/f2.webp";
+import f3 from "../assets/f3.webp";
+import f4 from "../assets/f4.webp";
+import f5 from "../assets/f5.webp";
+import f6 from "../assets/f6.webp";
+import f7 from "../assets/f7.webp";
+import f8 from "../assets/f8.webp";
+import f9 from "../assets/f9.webp";
+import f10 from "../assets/f10.webp";
+import f11 from "../assets/f11.webp";
+import f12 from "../assets/f12.webp";
 import "../CSS/Landing.css";
-import fleetVideo from '../assets/fleetVideo.MOV'
 // kuiefbuib
 const Fleet = () => {
   const [isMobile, setIsMobile] = useState(false);
@@ -129,12 +129,8 @@ const Fleet = () => {
         {/* ===== Fleet Banner ===== */}
         <div className="relative w-full h-[45vh] md:h-[65vh] lg:h-[95vh] overflow-hidden flex place-items-center">
           {/* ===== VIDEO BACKGROUND ===== */}
-          <video
+          <VideoPlayer
             src="https://res.cloudinary.com/dkuwwakct/video/upload/v1768292134/ourFleetVideo_xhvgtx.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
             className="absolute inset-0 w-full h-full object-cover"
           />
 
@@ -261,6 +257,8 @@ const Fleet = () => {
               >
                 <motion.img
                   src={item.img}
+                  loading="lazy"
+                  decoding="async"
                   alt={item.title}
                   // className="h-[30vh] [@media(min-width:650px)_and_(max-width:1200px)]:h-[60vh] w-[80vw] lg:w-[22vw] lg:h-[30vh] xl:w-[24vw] xl:h-[33vh] 2xl:w-[22vw] 2xl:h-[30vh]"
                   className="w-full h-[70%] md:w-full md:h-[70%] lg:h-55 lg:w-90 xl:w-85 xl:h-56.5"

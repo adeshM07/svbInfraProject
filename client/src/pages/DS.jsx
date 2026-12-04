@@ -2,9 +2,9 @@ import React from "react";
 import "../CSS/HSE.css";
 import { useNavigate } from "react-router";
 import { motion } from "framer-motion";
-import ic1 from "../assets/DSCardIMG1.png";
-import ic2 from "../assets/DSCardIMG2.png";
-import ic3 from "../assets/DSCardIMG3.png";
+import ic1 from "../assets/DSCardIMG1.webp";
+import ic2 from "../assets/DSCardIMG2.webp";
+import ic3 from "../assets/DSCardIMG3.webp";
 import fb from "../assets/forwardButton.png";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
@@ -122,6 +122,10 @@ const DS = () => {
             >
               <img
                 src={ic2}
+                width={1400}
+                height={963}
+                loading="lazy"
+                decoding="async"
                 // className="w-[85vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[60vh] h-[30vh] md:w-[85vw] md:h-[34vh] lg:w-[40vw] xl:w-[50vw] 2xl:w-[40vw] lg:h-[52vh] xl:h-[70vh] 2xl:h-[52vh] rounded-lg"
                 className="w-full h-full rounded-lg"
                 alt="Commitment to health & safety"
@@ -182,6 +186,10 @@ const DS = () => {
             >
               <img
                 src={ic3}
+                width={1400}
+                height={963}
+                loading="lazy"
+                decoding="async"
                 // className="w-[85vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[60vh] h-[30vh] md:w-[85vw] md:h-[34vh] lg:w-[40vw] xl:w-[50vw] 2xl:w-[40vw] lg:h-[52vh] xl:h-[70vh] 2xl:h-[52vh] rounded-lg"
                 className="w-full h-full rounded-lg"
                 alt="Commitment to health & safety"

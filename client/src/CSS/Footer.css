@@ -10,7 +10,7 @@
   left: 0;
   height: 100%;
   width: 100%;
-  background: url("../assets/footerBG.jpeg") center/cover no-repeat;
+  background: url("../assets/footerBG.webp") center/cover no-repeat;
   z-index: -2;
 }
 

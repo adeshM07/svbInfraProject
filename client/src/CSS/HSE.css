@@ -1,6 +1,6 @@
 #hseBanner::before {
   content: "";
-  background: url("../assets/HSEBannerBG.png");
+  background: url("../assets/HSEBannerBG.webp");
    inset: 0;  
   position: absolute;
   background-size: cover;

@@ -2,7 +2,7 @@
   content: "";
   position: absolute;
   inset: 0;                  /* replaces width/height */
-  background: url("../assets/serviceBannerIMG.png") no-repeat center;
+  background: url("../assets/serviceBannerIMG.webp") no-repeat center;
   background-size: cover;
   z-index: -1;
 }

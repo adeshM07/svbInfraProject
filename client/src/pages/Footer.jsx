@@ -9,7 +9,7 @@ import yt from "../assets/youtube-marker.png";
 import fb from "../assets/facebook-marker.png";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import bg from "../assets/footerBG.jpeg";
+import bg from "../assets/footerBG.webp";
 import { useLocation } from "react-router-dom";
 import "../CSS/Footer.css";
 import { useState, useEffect } from "react";
@@ -61,6 +61,8 @@ const Footer = () => {
                 <Link to="/">
                   <img
                     src={logo}
+                    loading="lazy"
+                    decoding="async"
                     alt="svb-logo"
                     fill
                     className="object-contain"

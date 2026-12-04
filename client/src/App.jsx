@@ -1,3 +1,4 @@
+import VideoPlayer from "./component/common/VideoPlayer";
 import React from "react";
 import { Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { useState, useEffect } from "react";
@@ -26,7 +27,6 @@ import { ChevronDown } from "lucide-react";
 // import lvideo from "./assets/landingVideo.mov";
 // import lvideo from './videos/LandingVideoTrimmed.mp4'
 // import lvideo from "/LandingVideoTrimmed.mp4";
-import lvideo from "../src/videos/LandingVideoTrimmed.mp4";
 import "./App.css";
 import SectionWrapper from "./component/common/SectionWrapper";
 
@@ -92,14 +92,8 @@ const App = () => {
         <Menu />
         {isLandingPage && (
           <div className="hero-video-container  w-full ">
-            <video
-              // src="https://res.cloudinary.com/dsf0pohxi/video/upload/v1765171912/LandingVideoTrimmed_i8mru3.mp4"
+            <VideoPlayer
               src="https://res.cloudinary.com/dkuwwakct/video/upload/v1768290494/LandingVideoTrimmed_ovxi4q.mp4"
-              // src={lvideo}
-              autoPlay
-              loop
-              muted
-              playsInline
             />
             <div
               className="absolute inset-0 pointer-events-none transition-opacity duration-200"

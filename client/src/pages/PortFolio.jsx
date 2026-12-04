@@ -6,75 +6,75 @@ import "../CSS/Landing.css";
 import { Helmet } from "react-helmet";
 import { useState, useEffect } from "react";
 import star from "../assets/star.png";
-import reviewsIMG from "../assets/potfolioReviewIMG.png";
-import c1 from "../assets/globalCard1.png";
-import c2 from "../assets/globalCard2.png";
-import c3 from "../assets/globalCard3.png";
-import c4 from "../assets/globalCard4.png";
+import reviewsIMG from "../assets/potfolioReviewIMG.webp";
+import c1 from "../assets/globalCard1.webp";
+import c2 from "../assets/globalCard2.webp";
+import c3 from "../assets/globalCard3.webp";
+import c4 from "../assets/globalCard4.webp";
 import c5 from "../assets/globalCard5.png";
 import c6 from "../assets/globalCard6.png";
 import c7 from "../assets/globalCard7.png";
-import c8 from "../assets/globalCard8.png";
+import c8 from "../assets/globalCard8.webp";
 import c9 from "../assets/globalCard9.png";
-import c10 from "../assets/globalCard10.png";
-import g1 from "../assets/galleryIMG1.png";
-import g2 from "../assets/galleryIMG2.png";
-import g3 from "../assets/galleryIMG3.png";
-import g4 from "../assets/galleryIMG4.png";
-import g5 from "../assets/galleryIMG5.png";
-import g6 from "../assets/galleryIMG6.png";
-import g7 from "../assets/galleryIMG7.png";
-import g8 from "../assets/galleryIMG8.png";
-import g9 from "../assets/galleryIMG9.png";
-import g10 from "../assets/galleryIMG10.png";
-import g11 from "../assets/galleryIMG11.png";
-import g12 from "../assets/galleryIMG12.png";
-import g13 from "../assets/galleryIMG13.png";
-import g14 from "../assets/galleryIMG14.png";
-import g15 from "../assets/galleryIMG15.png";
-import g16 from "../assets/galleryIMG16.png";
-import g17 from "../assets/galleryIMG17.png";
-import g18 from "../assets/galleryIMG18.png";
-import g19 from "../assets/galleryIMG19.png";
-import g20 from "../assets/galleryIMG20.png";
-import g21 from "../assets/galleryIMG21.png";
-import g22 from "../assets/galleryIMG22.png";
-import g23 from "../assets/galleryIMG23.png";
-import g24 from "../assets/galleryIMG24.png";
-import g25 from "../assets/galleryIMG25.png";
-import g26 from "../assets/galleryIMG26.png";
-import g27 from "../assets/galleryIMG27.png";
-import onc1 from "../assets/ongoingCard.png";
+import c10 from "../assets/globalCard10.webp";
+import g1 from "../assets/galleryIMG1.webp";
+import g2 from "../assets/galleryIMG2.webp";
+import g3 from "../assets/galleryIMG3.webp";
+import g4 from "../assets/galleryIMG4.webp";
+import g5 from "../assets/galleryIMG5.webp";
+import g6 from "../assets/galleryIMG6.webp";
+import g7 from "../assets/galleryIMG7.webp";
+import g8 from "../assets/galleryIMG8.webp";
+import g9 from "../assets/galleryIMG9.webp";
+import g10 from "../assets/galleryIMG10.webp";
+import g11 from "../assets/galleryIMG11.webp";
+import g12 from "../assets/galleryIMG12.webp";
+import g13 from "../assets/galleryIMG13.webp";
+import g14 from "../assets/galleryIMG14.webp";
+import g15 from "../assets/galleryIMG15.webp";
+import g16 from "../assets/galleryIMG16.webp";
+import g17 from "../assets/galleryIMG17.webp";
+import g18 from "../assets/galleryIMG18.webp";
+import g19 from "../assets/galleryIMG19.webp";
+import g20 from "../assets/galleryIMG20.webp";
+import g21 from "../assets/galleryIMG21.webp";
+import g22 from "../assets/galleryIMG22.webp";
+import g23 from "../assets/galleryIMG23.webp";
+import g24 from "../assets/galleryIMG24.webp";
+import g25 from "../assets/galleryIMG25.webp";
+import g26 from "../assets/galleryIMG26.webp";
+import g27 from "../assets/galleryIMG27.webp";
+import onc1 from "../assets/ongoingCard.webp";
 
 const PortFolio = () => {
   const galleryImages = [
-    g1,
-    g2,
-    g3,
-    g4,
-    g5,
-    g6,
-    g7,
-    g8,
-    g9,
-    g10,
-    g11,
-    g12,
-    g13,
-    g14,
-    g15,
-    g16,
-    g17,
-    g18,
-    g19,
-    g20,
-    g21,
-    g22,
-    g23,
-    g24,
-    g25,
-    g26,
-    g27,
+    { src: g1, width: 1400, height: 903 },
+    { src: g2, width: 1400, height: 1050 },
+    { src: g3, width: 1040, height: 1440 },
+    { src: g4, width: 1400, height: 1768 },
+    { src: g5, width: 1280, height: 1460 },
+    { src: g6, width: 1400, height: 1217 },
+    { src: g7, width: 1400, height: 674 },
+    { src: g8, width: 1400, height: 820 },
+    { src: g9, width: 1400, height: 1066 },
+    { src: g10, width: 1400, height: 695 },
+    { src: g11, width: 1400, height: 903 },
+    { src: g12, width: 1400, height: 1050 },
+    { src: g13, width: 1040, height: 1440 },
+    { src: g14, width: 1400, height: 1768 },
+    { src: g15, width: 1280, height: 1460 },
+    { src: g16, width: 1400, height: 1217 },
+    { src: g17, width: 1400, height: 674 },
+    { src: g18, width: 1400, height: 820 },
+    { src: g19, width: 1400, height: 1066 },
+    { src: g20, width: 1400, height: 695 },
+    { src: g21, width: 1400, height: 903 },
+    { src: g22, width: 1400, height: 1050 },
+    { src: g23, width: 1040, height: 1440 },
+    { src: g24, width: 1400, height: 1768 },
+    { src: g25, width: 1280, height: 1460 },
+    { src: g26, width: 1400, height: 1217 },
+    { src: g27, width: 1400, height: 1217 },
   ];
   const [isMobile, setIsMobile] = useState(false);
 
@@ -275,7 +275,7 @@ solutions"
               // transition={{ duration: 1, ease: "easeOut", delay: 0.3 }}
               // viewport={{ once: true, amount: 0.4 }}
             >
-              <img src={reviewsIMG} className="h-full w-full" />
+              <img src={reviewsIMG} width={2320} height={1682} loading="lazy" decoding="async" className="h-full w-full" />
             </div>
           ) : (
             <motion.div
@@ -285,7 +285,7 @@ solutions"
               transition={{ duration: 1, ease: "easeOut", delay: 0.3 }}
               viewport={{ once: true, amount: 0.4 }}
             >
-              <img src={reviewsIMG} className="lg:w-[40vw] h-full" />
+              <img src={reviewsIMG} width={2320} height={1682} loading="lazy" decoding="async" className="lg:w-[40vw] h-full" />
             </motion.div>
           )}
         </div>
@@ -352,7 +352,11 @@ solutions"
                 className="break-inside-avoid overflow-hidden mb-4 rounded-lg"
               >
                 <motion.img
-                  src={img}
+                  src={img.src}
+                  width={img.width}
+                  height={img.height}
+                  loading="lazy"
+                  decoding="async"
                   alt={`Gallery ${i + 1}`}
                   className="w-full rounded-lg object-cover hover:scale-[1.03] transition-transform duration-300"
                 />

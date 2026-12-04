@@ -1,6 +1,6 @@
 import React from "react";
 import "../CSS/About.css";
-import bgIMG from "../assets/aboutCompanyIMG.png";
+import bgIMG from "../assets/aboutCompanyIMG.webp";
 import LandingBanner from "./LandingBanner";
 import { Helmet } from "react-helmet";
 import "../CSS/Landing.css";
@@ -13,12 +13,12 @@ import { motion, useMotionValue, useTransform, animate } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useInView } from "react-intersection-observer";
 import AboutHighlights from "./AboutHighlights ";
-import machineIMG from "../assets/aboutMachineImg.png";
+import machineIMG from "../assets/aboutMachineImg.webp";
 import { useState, useEffect } from "react";
 
 import Button from "../component/common/Button";
 import NavLink from "../component/common/nav-link";
-import aboutBanner from "../assets/aboutBannerIMG.png";
+import aboutBanner from "../assets/aboutBannerIMG.webp";
 import SectionWrapper from "../component/common/SectionWrapper";
 import AboutSectionCard from "../component/home/about-card";
 
@@ -121,7 +121,7 @@ contractor specializing in soil excavation, rock excavation, and site developmen
             </h3>
             <div className="flex flex-col lg:flex-row w-full gap-10">
               <div className="object-cover lg:min-w-[420px] lg:min-h-[420px] xl:min-w-[480px] xl:min-h-[480px]">
-                <img src={bgIMG} className="h-full w-full" alt="" />
+                <img src={bgIMG} width={1920} height={1920} loading="lazy" decoding="async" className="h-full w-full" alt="" />
               </div>
               <div className="flex flex-col gap-10">
                 <div className="w-full flex flex-col gap-4 justify-start">
