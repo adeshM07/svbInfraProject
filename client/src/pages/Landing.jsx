@@ -466,7 +466,7 @@ const Landing = () => {
                         {
                           src: c4,
                           video:
-                            "https://res.cloudinary.com/dtculdtll/video/upload/v1766573110/MarkSquareProjectVideo_nkguhx.mp4",
+                            "https://res.cloudinary.com/dkuwwakct/video/upload/v1768290561/MarkSquareProjectVideo_eiwy14.mp4",
                         },
                         {
                           src: c5,
@@ -501,7 +501,7 @@ const Landing = () => {
                         {
                           src: c11,
                           video:
-                            "https://res.cloudinary.com/dtculdtll/video/upload/v1766573110/MarkSquareProjectVideo_nkguhx.mp4",
+                            "https://res.cloudinary.com/dkuwwakct/video/upload/v1768290561/MarkSquareProjectVideo_eiwy14.mp4",
                         },
                         {
                           src: c12,
@@ -511,7 +511,7 @@ const Landing = () => {
                         {
                           src: c13,
                           video:
-                            "https://res.cloudinary.com/dtculdtll/video/upload/v1766573121/VellaraJunctionProjectVideo_uhiyic.mp4",
+                            "https://res.cloudinary.com/dkuwwakct/video/upload/v1768290587/VellaraJunctionProjectVideo_dxe59x.mp4",
                         },
                         {
                           src: c14,
