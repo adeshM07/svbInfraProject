@@ -25,7 +25,3 @@ export const maps = {
 };
 
 export const brochure = { href: "/SVB_Brochure.pdf", fileName: "SVB_Brochure.pdf" };
-
-// Google Apps Script that stores enquiries. Moves to a server variable in Phase 5.
-export const contactEndpoint =
-  "https://script.google.com/macros/s/AKfycbxP-roj2iur4-w4nHWJ8lqp8y7mWy9APEnllJ3_77_CnfaHVeOcPFpLCXFa9dT3Bm1qRg/exec";

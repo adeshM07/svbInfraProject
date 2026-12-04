@@ -1,3 +1,4 @@
+import { MotionConfig } from "framer-motion";
 import { lazy, Suspense } from "react";
 import { Routes, Route, useLocation, Navigate } from "react-router-dom";
 
@@ -24,7 +25,7 @@ const App = () => {
   const isLandingPage = location.pathname === "/";
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <div className="w-full">
         <ScrollManager />
         <Header />
@@ -65,7 +66,7 @@ const App = () => {
         </div>
         <WhatsAppButton />
       </div>
-    </>
+    </MotionConfig>
   );
 };
 

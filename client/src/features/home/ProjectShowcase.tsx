@@ -42,15 +42,24 @@ const ProjectShowcase = () => {
           className="absolute overflow-hidden -top-4 w-full left-[65%] md:left-[60%] md:-top-10 lg:left-[55%] lg:-top-24 xl:left-[55%] xl:-top-20"
         >
           <Marquee duration={30} groupClassName="gap-x-2 pr-2 lg:gap-x-6 lg:pr-6">
-            {projectCards.map((item, index) => (
-              <img
-                key={index} // the same picture appears more than once
-                src={item.src}
-                onClick={() => setProjectVideo(item.video)}
-                alt=""
-                className="[@media(min-width:650px)_and_(max-width:1200px)]:w-[30vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[20vh] w-[17vw] h-[10vh] lg:w-[20vw] lg:h-[47vh] xl:w-67 xl:h-80 object-cover transition-transform duration-300 hover:scale-95 cursor-pointer"
-              />
-            ))}
+            {(isRepeat) =>
+              projectCards.map((item, index) => (
+                <button
+                  type="button"
+                  key={index} // the same picture appears more than once
+                  onClick={() => setProjectVideo(item.video)}
+                  tabIndex={isRepeat ? -1 : undefined}
+                  aria-label={`Play the video for client project ${index + 1}`}
+                  className="shrink-0 cursor-pointer"
+                >
+                  <img
+                    src={item.src}
+                    alt=""
+                    className="[@media(min-width:650px)_and_(max-width:1200px)]:w-[30vw] [@media(min-width:650px)_and_(max-width:1200px)]:h-[20vh] w-[17vw] h-[10vh] lg:w-[20vw] lg:h-[47vh] xl:w-67 xl:h-80 object-cover transition-transform duration-300 hover:scale-95"
+                  />
+                </button>
+              ))
+            }
           </Marquee>
         </div>
       </div>

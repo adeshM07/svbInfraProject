@@ -14,10 +14,26 @@ const Header = () => {
   const isHome = location.pathname === "/";
   const { visible: showHeader, atTop: isAtTop } = useHeaderScroll(isHome);
 
-  // Close mobile menu on route change
+  // Close mobile menu on any navigation, including #section links
   useEffect(() => {
     setOpen(false);
-  }, [location.pathname]);
+  }, [location.key]);
+
+  // While the menu is open the page behind it does not scroll, and Escape closes it
+  useEffect(() => {
+    if (!open) return undefined;
+    const close = (event: KeyboardEvent | UIEvent) => {
+      if ("key" in event ? event.key === "Escape" : window.innerWidth >= 1024) setOpen(false);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", close);
+    window.addEventListener("resize", close);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", close);
+      window.removeEventListener("resize", close);
+    };
+  }, [open]);
 
   return (
     <div
@@ -64,6 +80,8 @@ const Header = () => {
             onClick={() => setOpen(!open)}
             className="lg:hidden text-white"
             aria-label="Toggle menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
           >
             {open ? <X size={28} /> : <Menu size={28} />}
           </button>
@@ -72,6 +90,8 @@ const Header = () => {
 
       {/* MOBILE MENU */}
       <div
+        id="mobile-menu"
+        inert={!open}
         className={`lg:hidden overflow-hidden transition-all duration-300 ${
           open ? "max-h-screen" : "max-h-0"
         } bg-ink`}

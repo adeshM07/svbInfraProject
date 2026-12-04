@@ -9,3 +9,9 @@
     transform: translateX(-50%);
   }
 }
+
+/* gives people time to look or to click */
+.marquee-track:hover,
+.marquee-track:focus-within {
+  animation-play-state: paused;
+}

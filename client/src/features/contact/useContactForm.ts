@@ -1,13 +1,20 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
+import { digitsOnly, emptyContact, findProblem, type ContactField } from "../../../shared/contact";
 import { submitContact } from "./contactApi";
-import { digitsOnly, emptyContact, validateContact } from "./validation";
+
+export type FormStatus =
+  | { state: "idle" | "submitting" | "success" }
+  | { state: "invalid"; field: ContactField; message: string }
+  | { state: "failed" };
 
 const useContactForm = () => {
   const [formData, setFormData] = useState(emptyContact);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [trap, setTrap] = useState("");
+  const [status, setStatus] = useState<FormStatus>({ state: "idle" });
 
   const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = event.target;
+    if (status.state !== "submitting") setStatus({ state: "idle" });
 
     if (name === "phone") {
       const numeric = digitsOnly(value);
@@ -21,26 +28,28 @@ const useContactForm = () => {
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
 
-    const problem = validateContact(formData);
+    const problem = findProblem(formData);
     if (problem) {
-      alert(problem);
+      setStatus({ state: "invalid", ...problem });
       return;
     }
 
-    setIsSubmitting(true);
+    setStatus({ state: "submitting" });
     try {
-      await submitContact(formData);
-      alert("Thank you! We’ll notify you soon.");
-      setFormData(emptyContact);
-    } catch (error) {
-      alert("Something went wrong. Try again.");
-      console.error(error);
-    } finally {
-      setIsSubmitting(false);
+      const result = await submitContact({ ...formData, website_url_hp: trap });
+      if (result.ok) {
+        setFormData(emptyContact);
+        setStatus({ state: "success" });
+      } else {
+        setStatus(result.problem ? { state: "invalid", ...result.problem } : { state: "failed" });
+      }
+    } catch {
+      // offline or timed out: the typed text stays in the form
+      setStatus({ state: "failed" });
     }
   };
 
-  return { formData, isSubmitting, handleChange, handleSubmit };
+  return { formData, status, trap, setTrap, handleChange, handleSubmit };
 };
 
 export default useContactForm;

@@ -10,8 +10,10 @@ class IntersectionObserverStub {
   }
 }
 
-globalThis.IntersectionObserver = IntersectionObserverStub;
-window.scrollTo = vi.fn();
-window.HTMLMediaElement.prototype.play = vi.fn(() => Promise.resolve());
-window.HTMLMediaElement.prototype.pause = vi.fn();
-
+// server tests run without a window
+if (typeof window !== "undefined") {
+  globalThis.IntersectionObserver = IntersectionObserverStub;
+  window.scrollTo = vi.fn();
+  window.HTMLMediaElement.prototype.play = vi.fn(() => Promise.resolve());
+  window.HTMLMediaElement.prototype.pause = vi.fn();
+}

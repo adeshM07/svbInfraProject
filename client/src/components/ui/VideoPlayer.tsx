@@ -14,6 +14,12 @@ const VideoPlayer = ({ src, ...props }: VideoPlayerProps) => {
     // React does not put `muted` in server HTML, and browsers only autoplay muted video
     video.muted = true;
 
+    // no automatic motion for people who ask for less of it; they get play controls instead
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      video.controls = true;
+      return undefined;
+    }
+
     // play() rejects if the browser blocks it; the poster stays visible then.
     const play = () => video.play()?.catch(() => {});
 

@@ -1,21 +1,20 @@
-import type { ContactData } from "./validation";
-import { contactEndpoint } from "../../config/site";
+import type { ContactData, ContactProblem } from "../../../shared/contact";
 
-// `no-cors` means the reply cannot be read: only network failures are detected.
-// A server endpoint that returns a real status is planned for Phase 5.
-export const submitContact = (data: ContactData) => {
-  const body = new URLSearchParams({
-    Email: data.email,
-    Name: data.name,
-    Phone: data.phone,
-    Address: data.address,
-    Message: data.message,
-  });
+export type SubmitResult = { ok: true } | { ok: false; problem?: ContactProblem };
 
-  return fetch(contactEndpoint, {
+// Note: `npm run dev` does not serve /api. Try the form on a Vercel preview.
+export const submitContact = async (data: ContactData & { website_url_hp: string }): Promise<SubmitResult> => {
+  const response = await fetch("/api/contact", {
     method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: body.toString(),
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+    signal: AbortSignal.timeout(15_000),
   });
+  const body = await response.json().catch(() => null);
+
+  if (response.ok && body?.ok === true) return { ok: true };
+  if (response.status === 400 && body?.field) {
+    return { ok: false, problem: { field: body.field, message: body.message } };
+  }
+  return { ok: false };
 };

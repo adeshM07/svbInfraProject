@@ -61,3 +61,19 @@
   width: fit-content;
   animation: scroll 20s linear infinite;
 }
+
+/* people who ask their device for less motion get still, scrollable strips */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .marquee,
+  .animate-scroll,
+  .animate-bounce {
+    animation: none !important;
+  }
+
+  *:has(> .marquee-track),
+  *:has(> .marquee),
+  *:has(> .animate-scroll) {
+    overflow-x: auto !important;
+  }
+}
