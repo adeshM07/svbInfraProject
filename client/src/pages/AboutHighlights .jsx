@@ -207,7 +207,7 @@ const AboutHighlights = () => {
               />
             </motion.div>
             <p className="font-semibold text-[1.4rem] sm:text-[1.8rem] md:text-[1.2rem] lg:text-[1.5rem] xl:text-[1.5rem] 2xl:text-[2rem] fontMon text-[#333333]">
-              Clientile
+              Clientele
             </p>
             <p
               className="text-[#4D4D4D] text-[0.9rem] sm:text-[1.1rem] md:text-[0.8rem] lg:text-[1rem] 

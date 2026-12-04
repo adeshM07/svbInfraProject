@@ -67,7 +67,7 @@ const Fleet = () => {
     {
       img: f4,
       title: "L&T Komatsu",
-      desc: "Eliable strength for consistent site performance.",
+      desc: "Reliable strength for consistent site performance.",
     },
     {
       img: f5,
@@ -81,12 +81,12 @@ const Fleet = () => {
     },
     {
       img: f7,
-      title: "Tata prima 23 cum",
+      title: "Tata Prima 23 CUM",
       desc: "Versatile and efficient for all construction operations.",
     },
     {
       img: f9,
-      title: "Man Dumpers 16 CUM",
+      title: "MAN Dumpers 16 CUM",
       desc: "Rugged and efficient for bulk material movement.",
     },
     {
@@ -217,7 +217,7 @@ const Fleet = () => {
             transition={{ duration: 1, ease: "easeOut" }}
           >
             <p className="text-[#333333] text-[1.4rem] md:text-[1.4rem] lg:text-[1.6rem] font-semibold underline decoration-[#FDC000] underline-offset-8 mb-6">
-              Our Powerfull Machines
+              Our Powerful Machines
             </p>
 
             <div>
@@ -228,12 +228,12 @@ const Fleet = () => {
               {isMobile ? (
                 <p className="text-[#333333] text-[0.8rem]">
                   A fleet engineered for strength, accuracy, and <br />{" "}
-                  unmatched efficiency.Fleet deployed as per project scale and execution requirement
+                  unmatched efficiency. Fleet deployed as per project scale and execution requirement
                 </p>
               ) : (
                 <p className="text-[#333333] md:text-[1.4rem] lg:text-[1rem]">
                   A fleet engineered for strength, accuracy, and unmatched
-                  efficiency.Fleet deployed as per project scale and execution requirement
+                  efficiency. Fleet deployed as per project scale and execution requirement
                 </p>
               )}
             </div>

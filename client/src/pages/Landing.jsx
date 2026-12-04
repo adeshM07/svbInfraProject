@@ -372,7 +372,7 @@ const Landing = () => {
                   At SVB Infra Projects, our modern fleet includes robust
                   earth-moving and material-handling machines such as JCB (3DX),
                   Tata Hitachi EX-70, L & T Komatsu, Volvo EX-210, JCB 380 Xtra,
-                  along with 16 cum Bharath Benz & Man dumpers, 18 cum AMW
+                  along with 16 cum Bharat Benz & MAN dumpers, 18 cum AMW
                   dumpers & 23 CUM TATA Prima Dumpers ensuring powerful
                   performance and reliable support for every excavation and
                   infrastructure task.
@@ -431,7 +431,7 @@ const Landing = () => {
                 <p className="text-[#4D4D4D]  w-[45vw] text-justify  popins  text-[8px] lg:text-[16px]  lg:mt-5 font-semibold ">
                   We have successfully completed a wide range of earthwork and
                   excavation projects for leading clients across Karnataka and
-                  Andhra Pardesh. Our portfolio includes residential,
+                  Andhra Pradesh. Our portfolio includes residential,
                   commercial, and infrastructure developments delivered with
                   quality and precision.
                 </p>
@@ -439,7 +439,7 @@ const Landing = () => {
                 <p className="text-[#4D4D4D] w-[48%] text-justify popins [@media(min-width:650px)_and_(max-width:1200px)]:text-[0.9rem]  text-[0.6rem]  lg:text-[1.5rem] xl:text-[1.2rem] lg:mt-3 font-semibold ">
                   We have successfully completed a wide range of earthwork and
                   excavation projects for leading clients across Karnataka and
-                  Andhra Pardesh. Our portfolio includes residential,
+                  Andhra Pradesh. Our portfolio includes residential,
                   commercial, and infrastructure developments delivered with
                   quality and precision.
                 </p>
