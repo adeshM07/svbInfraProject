@@ -82,11 +82,13 @@ const Contactus = () => {
           address: "",
           message: "",
         });
-        setIsSubmitting(false);
       })
       .catch((err) => {
         alert("Something went wrong. Try again.");
         console.error(err);
+      })
+      .finally(() => {
+        setIsSubmitting(false);
       });
   };
 
@@ -104,7 +106,7 @@ const Contactus = () => {
           id="contactUSBanner"
           className=" flex   flex-col gap-[51px] w-full [@media(min-width:650px)_and_(max-width:1200px)]:min-h-fit min-h-[45vh] md:min-h-[45vh] lg:min-h-[95vh] mb-[5rem] "
         >
-          <p className="contactUSbannertitle text-white text-[1.2rem] md:text-[2.5rem] md:leading-12 lg:text-[4rem] leading-7 lg:leading-19 ml-12 lg:ml-48 pt-[40px] lg:pt-[90px] ">
+          <p className="contactUSbannertitle text-white text-[1.2rem] md:text-[2.5rem] md:leading-12 lg:text-[4rem] leading-7 lg:leading-19 mx-6 md:ml-12 md:mr-0 lg:ml-48 pt-[40px] lg:pt-[90px] ">
             Contact SVB Infra Projects — Your
             <br className="[@media(min-width:300px)_and_(max-width:410px)]:hidden md:block xl:hidden 2xl:block" />{" "}
             Partner for Reliable{" "}
