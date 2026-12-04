@@ -1,0 +1,36 @@
+#hseBanner::before {
+  content: "";
+  background: url("../assets/hse/HSEBannerBG.webp");
+   inset: 0;  
+  position: absolute;
+  background-size: cover;
+  z-index: -1;
+}
+
+.hseBannerTitle {
+  font-family: "Montserrat";
+  font-weight: bold;
+  font-style: normal;
+}
+
+.hseBannerDesc {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.marquee {
+  display: inline-flex;
+  width: max-content;
+  white-space: nowrap;
+  animation: marquee 18s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

@@ -1,0 +1,11 @@
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-loop var(--marquee-duration) linear infinite;
+}
+
+@keyframes marquee-loop {
+  to {
+    transform: translateX(-50%);
+  }
+}

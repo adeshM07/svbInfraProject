@@ -1,5 +1,5 @@
 // Guards public business values against accidental edits.
-import * as site from "../src/config/site.js";
+import * as site from "../src/config/site.ts";
 
 const expected = {
   SITE_URL: "https://www.svbinfraprojects.com",
