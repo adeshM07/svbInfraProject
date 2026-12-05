@@ -89,7 +89,7 @@ const MobileHome = () => (
       </p>
     </section>
 
-    <section className="relative bg-primary-foreground text-white">
+    <section className="relative mx-3 mb-6 overflow-hidden rounded-xl bg-primary-foreground text-white">
       <img src={contactBg} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
       <div className="relative flex flex-col gap-3.5 bg-black/35 px-5 py-8">
         <p className="font-semibold">Let's Build Your Next Project Together</p>

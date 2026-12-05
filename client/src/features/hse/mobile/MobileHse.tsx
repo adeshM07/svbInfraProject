@@ -1,4 +1,5 @@
-import { Banner, Page, Rail } from "../../../components/mobile/parts";
+import { Banner, Page } from "../../../components/mobile/parts";
+import Marquee from "../../../components/ui/Marquee";
 import { hseBlocks } from "../../../content/hse";
 import banner from "../../../assets/hse/HSEBannerBG.webp";
 import signage from "../../../assets/hse/hseCard1.webp";
@@ -30,12 +31,13 @@ const MobileHse = () => (
       <p>Delivering infrastructure that’s safe, responsible and built for the future.</p>
     </Banner>
 
-    <div className="pt-6">
-      <Rail>
+    {/* moves by itself */}
+    <div className="no-scrollbar keep-moving w-full overflow-hidden pt-6">
+      <Marquee duration={20} groupClassName="gap-3 pr-3">
         {highlights.map(([image, text]) => (
-          <img key={image} src={image} alt={text} className="h-auto w-[230px]" />
+          <img key={image} src={image} alt={text} className="h-auto w-[230px] shrink-0" />
         ))}
-      </Rail>
+      </Marquee>
     </div>
 
     <section className="flex flex-col gap-3 px-5 pb-4 pt-8">

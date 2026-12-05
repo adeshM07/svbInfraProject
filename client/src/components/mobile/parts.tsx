@@ -4,7 +4,8 @@ import { Link } from "react-router-dom";
 // Building blocks of the phone layout.
 
 export const Page = ({ children }: { children: ReactNode }) => (
-  <div className="popins bg-background text-[15px] leading-[1.65] text-[#171717]">{children}</div>
+  // flow-root keeps the last margin inside the background, so nothing behind shows through
+  <div className="popins flow-root bg-background text-[15px] leading-[1.65] text-[#171717]">{children}</div>
 );
 
 export const SectionTitle = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
@@ -31,11 +32,11 @@ export const Notch = ({ at, color, className }: { at: "top-left" | "top-right" |
   return <span aria-hidden="true" className={`absolute h-4 w-4 ${className}`} style={style} />;
 };
 
-// Photo banner with the heading at the bottom, or in the middle.
-export const Banner = ({ image, height, position = "50% 50%", middle = false, children }: { image: string; height: number; position?: string; middle?: boolean; children: ReactNode }) => (
+// Photo banner with the heading in the middle.
+export const Banner = ({ image, height, position = "50% 50%", children }: { image: string; height: number; position?: string; children: ReactNode }) => (
   <section className="relative bg-ink" style={{ height }}>
     <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: position }} />
     <div className="absolute inset-0 bg-black/50" />
-    <div className={`absolute inset-x-5 flex flex-col gap-3 text-white ${middle ? "inset-y-0 justify-center" : "bottom-7"}`}>{children}</div>
+    <div className="absolute inset-x-5 inset-y-0 flex flex-col justify-center gap-3 text-white">{children}</div>
   </section>
 );

@@ -30,10 +30,11 @@ const MobileContact = () => {
 
   return (
     <Page>
+      {/* the form covers the lowest 56px, so the bottom space is that much larger than the top */}
       <section className="relative bg-ink">
         <img src={banner} alt="" className="absolute inset-0 h-full w-full object-cover object-[65%_50%]" />
         <div className="absolute inset-0 bg-black/50" />
-        <h1 className="fontMon relative px-5 pb-[88px] pt-12 text-[28px] font-extrabold leading-tight text-white">
+        <h1 className="fontMon relative px-5 pb-28 pt-14 text-[28px] font-extrabold leading-tight text-white">
           Contact SVB Infra Projects, Your Partner for Reliable <span className="text-primary">Construction Solutions</span>
         </h1>
       </section>

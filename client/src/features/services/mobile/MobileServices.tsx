@@ -37,7 +37,7 @@ const MobileServices = () => (
                 <span className="block text-sm text-[#4D4D4D]">{text}</span>
               </span>
               <span aria-hidden="true" className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                <ArrowUpRight size={22} strokeWidth={2.6} />
+                <ArrowUpRight size={22} strokeWidth={1.75} />
               </span>
             </span>
           </Link>

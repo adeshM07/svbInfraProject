@@ -33,7 +33,7 @@ const ReasonList = ({ reasons }: { reasons: string[][] }) => {
           <span
             aria-hidden="true"
             data-active={index === active}
-            className={`h-11 w-3 shrink-0 rounded-md transition duration-300 ${index === active ? "scale-y-125 bg-primary shadow-[0_0_14px_rgb(253_192_0/0.8)]" : "bg-[#FFF0B8]"}`}
+            className={`h-11 w-3 shrink-0 rounded-md transition duration-300 ${index === active ? "scale-y-125 bg-primary shadow-[0_0_6px_rgb(253_192_0/0.35)]" : "bg-[#FFF0B8]"}`}
           />
           <div>
             <h4 className="fontMon text-[17px] font-bold">{title}</h4>

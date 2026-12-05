@@ -1,30 +1,23 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { ContentBlock } from "../../types";
 
-// A card that opens by itself when it scrolls into the upper part of the screen.
+// A card that opens by itself once it has travelled 70% of the way up the screen.
 const ExpandCard = ({ title, image, points, heading: Heading = "h3" }: ContentBlock & { heading?: "h2" | "h3" }) => {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLElement>(null);
   const panelId = useId();
 
   useEffect(() => {
-    const card = ref.current;
-    if (!card) return undefined;
-    if (!("IntersectionObserver" in window)) {
+    // a scroll listener, not an observer: a fast flick can carry a card past a narrow band unnoticed
+    const check = () => {
+      const box = ref.current?.getBoundingClientRect();
+      if (!box || box.bottom <= 0 || box.top > window.innerHeight * 0.3) return;
       setOpen(true);
-      return undefined;
-    }
+      window.removeEventListener("scroll", check); // once opened, the visitor is in control
+    };
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setOpen(true);
-        observer.disconnect(); // once opened, the visitor is in control
-      },
-      { rootMargin: "0px 0px -30% 0px" },
-    );
-    observer.observe(card);
-    return () => observer.disconnect();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
   }, []);
 
   return (

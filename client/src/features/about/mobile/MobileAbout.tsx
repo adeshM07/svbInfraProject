@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Banner, Notch, Page, SectionTitle, YellowLink } from "../../../components/mobile/parts";
 import banner from "../../../assets/about/aboutBannerIMG.webp";
 import company from "../../../assets/about/aboutCompanyIMG.webp";
@@ -22,7 +23,7 @@ const PAGE_BG = "#f8f8f8";
 
 const MobileAbout = () => (
   <Page>
-    <Banner image={banner} height={480} position="75% 50%" middle>
+    <Banner image={banner} height={480} position="75% 50%">
       <h1 className="fontMon text-3xl font-extrabold leading-tight">
         <span className="text-primary">SVB Infra</span>
         <br />
@@ -57,12 +58,16 @@ const MobileAbout = () => (
         <strong className="text-[#171717]">SVB Infra Projects</strong> is a professionally managed infrastructure and earthwork contracting company with over two decades of execution experience. We
         specialize in large-scale excavation, land development, rock excavation, soil retention and dewatering works for industrial, commercial and infrastructure projects.
       </p>
-      <ul className="grid grid-cols-3 rounded-[10px] border border-[#E5E7EB] bg-white py-4 text-center">
+      {/* each column is only as wide as its text, so the space around both lines comes out equal */}
+      <ul className="flex items-center justify-evenly rounded-[10px] border border-[#E5E7EB] bg-white py-4 text-center">
         {stats.map((stat, index) => (
-          <li key={stat.label} className={`relative px-1 ${index > 0 ? "before:absolute before:left-0 before:top-1/2 before:h-8 before:w-0.5 before:-translate-y-1/2 before:bg-ink" : ""}`}>
-            <p className="fontMon text-[26px] font-semibold">{stat.number}</p>
-            <p className="text-xs leading-snug">{stat.label}</p>
-          </li>
+          <Fragment key={stat.label}>
+            {index > 0 && <li aria-hidden="true" className="h-8 w-0.5 shrink-0 bg-ink" />}
+            <li>
+              <p className="fontMon text-[26px] font-semibold">{stat.number}</p>
+              <p className="mx-auto max-w-[11ch] text-xs leading-snug">{stat.label}</p>
+            </li>
+          </Fragment>
         ))}
       </ul>
     </section>
