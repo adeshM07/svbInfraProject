@@ -17,6 +17,11 @@
       "source": "/services/mass-earth-excavation-2",
       "destination": "/ese",
       "permanent": true
+    },
+    {
+      "source": "/services/mass-rock-excavation",
+      "destination": "/rep",
+      "permanent": true
     }
   ],
   "headers": [
