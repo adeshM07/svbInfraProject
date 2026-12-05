@@ -7,28 +7,20 @@ import pillars from "../../../assets/home/pillarsOfTrustIMG.webp";
 import contactBg from "../../../assets/home/landingContactUSBG.webp";
 import ProjectSelector from "./ProjectSelector";
 
-const heroVideo = "https://res.cloudinary.com/dkuwwakct/video/upload/v1768290494/LandingVideoTrimmed_ovxi4q.mp4";
 const siteVideo = "https://res.cloudinary.com/dkuwwakct/video/upload/v1768290441/boxVideoTrimmed_nlhwd1.mov";
 
 const MobileHome = () => (
-  <Page>
-    <section className="relative h-[520px] bg-ink">
-      <VideoPlayer src={heroVideo} className="absolute inset-0 h-full w-full object-cover" />
-      <div className="absolute inset-0 bg-black/45" />
-      <h1 className="fontMon absolute inset-x-5 bottom-9 text-[44px] font-extrabold leading-[1.08] text-white">
-        Total
-        <br />
-        <span className="text-primary">Excavation Solutions</span>
-      </h1>
-    </section>
-
-    <section className="flex flex-col gap-3.5 bg-primary-foreground px-5 py-9 text-white">
+  <>
+    {/* no background: the hero video stays visible behind this part */}
+    <section className="popins flex min-h-[70svh] flex-col justify-center gap-4 px-5 pb-14 pt-20 text-[15px] leading-[1.65] text-white">
       <h2 className="fontMon text-[28px] font-bold leading-tight">
         Building with <span className="text-primary">Precision and Reliability</span>
       </h2>
       <p>Delivering reliable infrastructure solutions with modern machinery and expert execution.</p>
       <YellowLink to="/our-fleet-2" className="self-start">See Our Fleet</YellowLink>
     </section>
+
+    <Page>
 
     <section className="flex flex-col gap-[18px] bg-white px-5 py-10">
       {/* video with the title cut into its lower left corner */}
@@ -102,7 +94,8 @@ const MobileHome = () => (
         </Link>
       </div>
     </section>
-  </Page>
+    </Page>
+  </>
 );
 
 export default MobileHome;

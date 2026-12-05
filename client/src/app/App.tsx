@@ -5,6 +5,7 @@ import { Routes, Route, useLocation, Navigate } from "react-router-dom";
 import Responsive from "../components/mobile/Responsive";
 import ActionBar from "../components/layout/ActionBar";
 import MobileFooter from "../components/layout/MobileFooter";
+import MobileHero from "../features/home/mobile/MobileHero";
 import MobileHeader from "../components/layout/MobileHeader";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
@@ -33,10 +34,10 @@ const App = () => {
       <div className="w-full">
         <ScrollManager />
         <Responsive desktop={<Header />} mobile={<MobileHeader />} />
-        {isLandingPage && <Responsive desktop={<Hero />} mobile={null} />}
+        {isLandingPage && <Responsive desktop={<Hero />} mobile={<MobileHero />} />}
 
         <div
-          className={`w-full overflow-x-hidden mt-[68px] ${isLandingPage ? "md:mt-[100vh]" : "md:mt-[7vh]"}`}
+          className={`w-full overflow-x-hidden ${isLandingPage ? "mt-[100svh] md:mt-[100vh]" : "mt-[68px] md:mt-[7vh]"}`}
         >
           <Suspense fallback={<div className="min-h-screen" />}>
           <Routes>

@@ -8,7 +8,10 @@ import useHeaderScroll from "../../hooks/useHeaderScroll";
 const MobileHeader = () => {
   const [open, setOpen] = useState(false);
   const location = useLocation();
-  const { visible } = useHeaderScroll(false);
+  const isHome = location.pathname === "/";
+  const { visible, atTop } = useHeaderScroll(isHome);
+  // see-through over the home page video
+  const clear = isHome && atTop && !open;
 
   useEffect(() => setOpen(false), [location.key]);
 
@@ -25,7 +28,7 @@ const MobileHeader = () => {
   }, [open]);
 
   return (
-    <header className={`popins fixed inset-x-0 top-0 z-999 bg-ink text-white transition-transform duration-300 ${visible || open ? "" : "-translate-y-full"}`}>
+    <header className={`popins fixed inset-x-0 top-0 z-999 text-white transition-all duration-300 ${clear ? "bg-transparent" : "bg-ink"} ${visible || open ? "" : "-translate-y-full"}`}>
       <div className="flex h-[68px] items-center justify-between gap-3 px-4">
         <Link to="/">
           <img src={svbLogo} alt="SVB Infra Projects" className="h-10 w-auto" />
