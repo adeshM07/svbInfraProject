@@ -9,8 +9,8 @@ const About = () => {
   return (
     <>
       <Seo
-        title="About Us | Excavation , Land leveling Contractors"
-        description="SVB Infra Projects is a Bengaluru-based excavation and infrastructure contractor specializing in soil excavation, rock excavation, and site development works."
+        title="About SVB Infra Projects | Earthwork Contractors"
+        description="SVB Infra Projects is a Bengaluru-based earthwork and infrastructure contractor for soil excavation, rock excavation and site development."
         path="/about-us"
       />
       <Responsive

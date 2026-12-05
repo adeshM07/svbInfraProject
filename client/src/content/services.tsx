@@ -48,8 +48,8 @@ export const services: Service[] = [
     name: "Excavation Soil / Earth",
     card: serviceCardIMG1,
     seo: {
-      title: "Excavation & Infrastructure Services | SVB Infra Projects",
-      description: "SVB Infra Projects specializes in soil excavation, rock excavation, land development, soil retention systems, and dewatering works for infrastructure projects.",
+      title: "Soil & Earth Excavation Contractors in Bangalore | SVB",
+      description: "Deep excavation and transportation, land levelling, earth filling and building demolition by SVB Infra Projects in Bangalore and Andhra Pradesh.",
     },
     headline: (
       <>
@@ -114,8 +114,8 @@ export const services: Service[] = [
     name: "Rock Excavation",
     card: serviceCardIMG2,
     seo: {
-      title: "Rock Excavation Services in Penagunda Sathya Sai District | SVB Infra Projects",
-      description: "SVB Infra Projects provides soil excavation, rock excavation, and infrastructure support services across Andhra Pradesh for industrial, commercial, and large-scale development projects.",
+      title: "Rock Excavation in Penukonda & Bangalore | SVB Infra",
+      description: "Diamond rope cutting, controlled blasting, chemical rock cutting and hydraulic rock breakers for rock excavation in Bangalore and Andhra Pradesh.",
     },
     headline: (
       <>
@@ -199,8 +199,8 @@ export const services: Service[] = [
     name: "Reliable Dewatering System",
     card: serviceCardIMG4,
     seo: {
-      title: "Dewatering & Groundwater Control Services | SVB Infra Projects",
-      description: "Well point, deep well and automated dewatering systems that keep excavation sites dry and safe, by SVB Infra Projects.",
+      title: "Dewatering Contractors in Bangalore | SVB Infra",
+      description: "Well point, deep well and automated dewatering systems that keep excavation sites dry and safe. SVB Infra Projects, Bangalore and Andhra Pradesh.",
     },
     headline: (
       <>
@@ -254,8 +254,8 @@ export const services: Service[] = [
     name: "Soil Retention System",
     card: serviceCardIMG3,
     seo: {
-      title: "Soil Retention & Stabilization Services | SVB Infra Projects",
-      description: "Micro piling, sheet piling, RCC piling, soil nailing, shotcreting, grouting, weep holes and rock anchors by SVB Infra Projects.",
+      title: "Soil Nailing, Piling & Shotcrete in Bangalore | SVB",
+      description: "Micro, sheet and RCC piling, soil nailing, shotcreting, grouting and rock anchors to hold excavations safely. SVB Infra Projects, Bangalore.",
     },
     headline: (
       <>

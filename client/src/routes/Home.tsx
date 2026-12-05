@@ -19,8 +19,8 @@ const Home = () => {
   return (
     <>
       <Seo
-        title="Soil & Rock Excavation Contractors in Bengaluru & Andhra Pradesh | SVB Infra Projects"
-        description="SVB Infra Projects undertakes soil and rock excavation and infrastructure works in Bengaluru , Penagunda and across the Sri Sathya Sai district of Andhra Pradesh."
+        title="Excavation Contractors in Bangalore & Andhra Pradesh | SVB"
+        description="Soil and rock excavation, soil retention and dewatering contractors serving Bengaluru, Penukonda and Andhra Pradesh. Call SVB Infra Projects."
         path="/"
       />
       <Responsive

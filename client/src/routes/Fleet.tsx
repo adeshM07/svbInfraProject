@@ -29,8 +29,8 @@ const Fleet = () => {
   return (
     <>
       <Seo
-        title="Our Fleet | Excavation & Infrastructure Machinery | SVB Infra Projects"
-        description="SVB Infra Projects operates a modern fleet of excavation and infrastructure machinery supporting soil and rock excavation projects across Bengaluru and Andhra Pradesh."
+        title="Excavators & Dumpers Fleet | SVB Infra Projects"
+        description="The excavators, backhoe loaders and dumpers SVB Infra Projects uses for soil and rock excavation across Bengaluru and Andhra Pradesh."
         path="/our-fleet-2"
       />
       <Responsive

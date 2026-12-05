@@ -9,8 +9,8 @@ const Services = () => {
   return (
     <>
       <Seo
-        title="Services | SVB Infra Projects"
-        description="SVB Infra Projects specializes in soil excavation, rock excavation, land development, soil retention systems, and dewatering works for infrastructure projects"
+        title="Excavation, Rock Cutting & Dewatering Services | SVB"
+        description="See our four services: soil excavation, rock excavation, soil retention and dewatering for industrial, commercial and infrastructure projects."
         path="/services"
       />
       <Responsive

@@ -23,7 +23,7 @@ const FooterBrand = () => (
         earthmoving,
         <br /> land development, and project execution. <br /> Soil &
         Rock Excavation and Infrastructure <br /> Contractors serving
-        Bengaluru, Penagunda, <br /> Sri Sathya Sai District, and Andhra
+        Bengaluru, Penukonda, <br /> Sri Sathya Sai District, and Andhra
         Pradesh.
       </p>
       <motion.a

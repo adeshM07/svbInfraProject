@@ -12,8 +12,8 @@ const Hse = () => {
   return (
     <>
       <Seo
-        title="Health, Safety & Environmental Practices | SVB Infra Projects"
-        description="SVB Infra Projects follows disciplined health, safety, and environmental practices with strong focus on quality control, risk management, and safe site execution."
+        title="Site Safety & Environment (HSE) | SVB Infra"
+        description="How SVB Infra Projects manages health, safety, environment and quality on excavation and infrastructure sites."
         path="/hse"
       />
       <Responsive

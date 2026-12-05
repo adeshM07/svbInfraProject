@@ -10,8 +10,8 @@ const Contact = () => {
   return (
     <>
       <Seo
-        title="Contact Us | SVB Infra Projects"
-        description="Contact SVB Infra Projects in Bengaluru and Vijayawada for excavation and infrastructure work. Call, email or send an enquiry."
+        title="Contact SVB Infra Projects | Bangalore & Vijayawada"
+        description="Call, email or send an enquiry to SVB Infra Projects in Bengaluru and Vijayawada for excavation and infrastructure work."
         path="/contact"
       />
       <Responsive

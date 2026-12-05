@@ -12,8 +12,8 @@ const Portfolio = () => {
   return (
     <>
       <Seo
-        title="Portfolio | SVB Infra Projects"
-        description="Our project execution capabilities extend across Andhra Pradesh, delivering dependable earthwork, rock excavation, soil retention, and dewatering solutions"
+        title="Excavation Projects & Site Photos | SVB Infra"
+        description="Client projects and site photos of excavation, rock work, soil retention and dewatering by SVB Infra Projects."
         path="/portfolio"
       />
       <Responsive

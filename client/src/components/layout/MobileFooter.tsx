@@ -11,7 +11,7 @@ const MobileFooter = () => (
     <div className="flex flex-col gap-3.5">
       <img src={logo} alt="SVB Infra Projects" loading="lazy" className="h-11 w-auto self-start" />
       <p>At SVB Infra Projects, we are a trusted provider of comprehensive infrastructure solutions, specializing in earthmoving, land development and project execution.</p>
-      <p>Soil &amp; Rock Excavation and Infrastructure Contractors serving Bengaluru, Penagunda, Sri Sathya Sai District, and Andhra Pradesh.</p>
+      <p>Soil &amp; Rock Excavation and Infrastructure Contractors serving Bengaluru, Penukonda, Sri Sathya Sai District, and Andhra Pradesh.</p>
     </div>
     <div className="flex flex-col gap-3">
       <h2 className={heading}>Quick Links</h2>
