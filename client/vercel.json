@@ -6,7 +6,17 @@
     {
       "source": "/gallery",
       "destination": "/portfolio#gallery",
-      "permanent": false
+      "permanent": true
+    },
+    {
+      "source": "/fleet",
+      "destination": "/our-fleet-2",
+      "permanent": true
+    },
+    {
+      "source": "/services/mass-earth-excavation-2",
+      "destination": "/ese",
+      "permanent": true
     }
   ],
   "headers": [
