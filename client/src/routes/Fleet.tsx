@@ -1,3 +1,5 @@
+import Responsive from "../components/mobile/Responsive";
+import MobileFleet from "../features/fleet/mobile/MobileFleet";
 import FleetHero from "../features/fleet/FleetHero";
 import FleetList from "../features/fleet/FleetList";
 import { useEffect, useRef } from "react";
@@ -31,6 +33,10 @@ const Fleet = () => {
         description="SVB Infra Projects operates a modern fleet of excavation and infrastructure machinery supporting soil and rock excavation projects across Bengaluru and Andhra Pradesh."
         path="/our-fleet-2"
       />
+      <Responsive
+        mobile={<MobileFleet />}
+        desktop={
+          <>
       <div className="">
         {/* ===== Fleet Banner ===== */}
         <FleetHero />
@@ -38,6 +44,9 @@ const Fleet = () => {
         {/* ===== Section: Fleet Cards ===== */}
         <FleetList />
       </div>
+          </>
+        }
+      />
     </>
   );
 };

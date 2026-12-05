@@ -1,3 +1,5 @@
+import Responsive from "../components/mobile/Responsive";
+import MobileContact from "../features/contact/mobile/MobileContact";
 import ContactInfo from "../features/contact/ContactInfo";
 import ContactForm from "../features/contact/ContactForm";
 import Seo from "../components/layout/Seo";
@@ -12,6 +14,10 @@ const Contact = () => {
         description="Contact SVB Infra Projects in Bengaluru and Vijayawada for excavation and infrastructure work. Call, email or send an enquiry."
         path="/contact"
       />
+      <Responsive
+        mobile={<MobileContact />}
+        desktop={
+          <>
       <div className="w-screen">
         <div
           id="contactUSBanner"
@@ -44,6 +50,9 @@ const Contact = () => {
           </div>
         </div>
       </div>
+          </>
+        }
+      />
     </>
   );
 };

@@ -1,3 +1,5 @@
+import Responsive from "../components/mobile/Responsive";
+import MobileServiceDetail from "../features/services/mobile/MobileServiceDetail";
 import MediaBlock from "../components/ui/MediaBlock";
 import Seo from "../components/layout/Seo";
 import ServiceTabs from "../features/services/ServiceTabs";
@@ -9,6 +11,10 @@ const ServiceDetail = ({ id }: { id: ServiceId }) => {
   return (
     <>
       <Seo {...service.seo} path={service.path} />
+      <Responsive
+        mobile={<MobileServiceDetail service={service} />}
+        desktop={
+          <>
       <div className="px-2.5 md:px-8 lg:px-15 xl:px-30 my-15 md:my-20 flex flex-col gap-10">
         <div className="flex flex-col gap-7 lg:gap-10">
           <div className="flex place-items-center gap-3">
@@ -39,6 +45,9 @@ const ServiceDetail = ({ id }: { id: ServiceId }) => {
 
         <ServiceTabs activeId={service.id} />
       </div>
+          </>
+        }
+      />
     </>
   );
 };

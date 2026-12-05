@@ -1,0 +1,108 @@
+import { Link } from "react-router-dom";
+import VideoPlayer from "../../../components/ui/VideoPlayer";
+import { Notch, Page, Rail, SectionTitle, YellowLink } from "../../../components/mobile/parts";
+import { fleetData } from "../../../content/fleetStrip";
+import { cardData } from "../../../content/stats";
+import pillars from "../../../assets/home/pillarsOfTrustIMG.webp";
+import contactBg from "../../../assets/home/landingContactUSBG.webp";
+import ProjectSelector from "./ProjectSelector";
+
+const heroVideo = "https://res.cloudinary.com/dkuwwakct/video/upload/v1768290494/LandingVideoTrimmed_ovxi4q.mp4";
+const siteVideo = "https://res.cloudinary.com/dkuwwakct/video/upload/v1768290441/boxVideoTrimmed_nlhwd1.mov";
+
+const MobileHome = () => (
+  <Page>
+    <section className="relative h-[520px] bg-ink">
+      <VideoPlayer src={heroVideo} className="absolute inset-0 h-full w-full object-cover" />
+      <div className="absolute inset-0 bg-black/45" />
+      <h1 className="fontMon absolute inset-x-5 bottom-9 text-[44px] font-extrabold leading-[1.08] text-white">
+        Total
+        <br />
+        <span className="text-primary">Excavation Solutions</span>
+      </h1>
+    </section>
+
+    <section className="flex flex-col gap-3.5 bg-primary-foreground px-5 py-9 text-white">
+      <h2 className="fontMon text-[28px] font-bold leading-tight">
+        Building with <span className="text-primary">Precision and Reliability</span>
+      </h2>
+      <p>Delivering reliable infrastructure solutions with modern machinery and expert execution.</p>
+      <YellowLink to="/our-fleet-2" className="self-start">See Our Fleet</YellowLink>
+    </section>
+
+    <section className="flex flex-col gap-[18px] bg-white px-5 py-10">
+      {/* video with the title cut into its lower left corner */}
+      <div className="relative -mx-2">
+        <VideoPlayer src={siteVideo} className="block h-[400px] w-full rounded-[14px] object-cover" />
+        <div className="absolute bottom-0 left-0 rounded-tr-2xl bg-white pl-2 pr-[18px] pt-3.5">
+          <Notch at="bottom-left" color="#FFFFFF" className="bottom-full left-0" />
+          <Notch at="bottom-left" color="#FFFFFF" className="bottom-0 left-full" />
+          <h2 className="fontMon whitespace-nowrap text-[22px] font-bold leading-[1.3]">
+            Great Relationships,
+            <br />
+            Greater <span className="text-(--primary-hover)">Infrastructure</span>
+          </h2>
+        </div>
+      </div>
+      <p>
+        SVB Infra Projects is a professionally managed infrastructure and earthwork contracting company with over two decades of execution experience. We specialize in large-scale soil and rock excavation,
+        land development, soil retention and dewatering works across Bengaluru and Andhra Pradesh.
+      </p>
+      <ul className="-mx-2.5 grid grid-cols-[1fr_1fr_1.12fr] gap-1.5">
+        {cardData.map((card) => (
+          <li key={card.label} className="flex min-h-14 items-center justify-center gap-[5px] rounded-lg border-2 border-primary px-[3px] py-1.5">
+            <span className="fontMon text-xl font-extrabold leading-none max-[380px]:text-[17px]">{card.number}</span>
+            <span className="w-min text-[11px] font-semibold leading-[1.3] max-[380px]:text-[10px]">{card.label}</span>
+          </li>
+        ))}
+      </ul>
+      <YellowLink to="/about-us">Know More</YellowLink>
+    </section>
+
+    <section className="flex flex-col gap-[18px] px-5 py-10">
+      <SectionTitle>Pillars of Trust</SectionTitle>
+      <img src={pillars} alt="Pillars of trust: quality, safety, commitment, skilled team, innovation" loading="lazy" className="h-auto w-full" />
+    </section>
+
+    <section className="flex flex-col gap-[18px] bg-white py-10">
+      <div className="flex flex-col gap-3.5 px-5">
+        <SectionTitle>Our Fleet</SectionTitle>
+        <h3 className="fontMon text-[28px] font-bold leading-tight">
+          Force Behind Every <span className="text-(--primary-hover)">Foundation</span>
+        </h3>
+        <p>
+          Our modern fleet includes robust earth-moving and material-handling machines such as JCB (3DX), Tata Hitachi EX-70, L &amp; T Komatsu, Volvo EX-210 and JCB 380 Xtra, along with 16 cum Bharat Benz
+          &amp; MAN dumpers, 18 cum AMW dumpers and 23 CUM TATA Prima dumpers.
+        </p>
+      </div>
+      <Rail>
+        {fleetData.map((image, index) => (
+          <img key={image} src={image} alt={`Fleet ${index + 1}`} loading="lazy" className="h-[300px] w-[260px] rounded-[10px] object-cover" />
+        ))}
+      </Rail>
+      <YellowLink to="/our-fleet-2" className="mx-5">Explore All</YellowLink>
+    </section>
+
+    <section className="flex flex-col gap-[18px] py-10">
+      <SectionTitle className="mx-5">Our Projects</SectionTitle>
+      <ProjectSelector />
+      <p className="mx-5 text-[#4D4D4D]">
+        We have successfully completed a wide range of earthwork and excavation projects for leading clients across Karnataka and Andhra Pradesh. Our portfolio includes residential, commercial and
+        infrastructure developments delivered with quality and precision.
+      </p>
+    </section>
+
+    <section className="relative mx-3 mb-10 overflow-hidden rounded-xl bg-primary-foreground text-white">
+      <img src={contactBg} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+      <div className="relative flex flex-col gap-3.5 bg-black/35 px-5 py-8">
+        <p className="font-semibold">Let's Build Your Next Project Together</p>
+        <h2 className="fontMon text-4xl font-extrabold leading-tight">Contact Us!</h2>
+        <Link to="/contact" className="rounded-lg bg-primary py-3.5 text-center font-semibold text-primary-foreground">
+          Contact Now
+        </Link>
+      </div>
+    </section>
+  </Page>
+);
+
+export default MobileHome;

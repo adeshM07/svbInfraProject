@@ -1,3 +1,5 @@
+import Responsive from "../components/mobile/Responsive";
+import MobileHome from "../features/home/mobile/MobileHome";
 import HomeBanner from "../features/home/HomeBanner";
 import AboutIntro from "../features/home/AboutIntro";
 import Pillars from "../features/home/Pillars";
@@ -21,6 +23,10 @@ const Home = () => {
         description="SVB Infra Projects undertakes soil and rock excavation and infrastructure works in Bengaluru , Penagunda and across the Sri Sathya Sai district of Andhra Pradesh."
         path="/"
       />
+      <Responsive
+        mobile={<MobileHome />}
+        desktop={
+          <>
       <div className="bg-transparent w-full">
         <HomeBanner />
 
@@ -39,6 +45,9 @@ const Home = () => {
           <CtaBanner />
         </div>
       </div>
+          </>
+        }
+      />
     </>
   );
 };

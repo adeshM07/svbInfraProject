@@ -2,6 +2,10 @@ import { MotionConfig } from "framer-motion";
 import { lazy, Suspense } from "react";
 import { Routes, Route, useLocation, Navigate } from "react-router-dom";
 
+import Responsive from "../components/mobile/Responsive";
+import ActionBar from "../components/layout/ActionBar";
+import MobileFooter from "../components/layout/MobileFooter";
+import MobileHeader from "../components/layout/MobileHeader";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
 import { serviceAliases, services } from "../content/services";
@@ -28,12 +32,11 @@ const App = () => {
     <MotionConfig reducedMotion="user">
       <div className="w-full">
         <ScrollManager />
-        <Header />
-        {isLandingPage && <Hero />}
+        <Responsive desktop={<Header />} mobile={<MobileHeader />} />
+        {isLandingPage && <Responsive desktop={<Hero />} mobile={null} />}
 
         <div
-          className="w-full overflow-x-hidden"
-          style={{ marginTop: isLandingPage ? "100vh" : "7vh" }}
+          className={`w-full overflow-x-hidden mt-[68px] ${isLandingPage ? "md:mt-[100vh]" : "md:mt-[7vh]"}`}
         >
           <Suspense fallback={<div className="min-h-screen" />}>
           <Routes>
@@ -61,10 +64,14 @@ const App = () => {
             <Route path="*" element={<NotFound />} />
           </Routes>
 
-          <Footer />
+          <Responsive desktop={<Footer />} mobile={<MobileFooter />} />
           </Suspense>
         </div>
-        <WhatsAppButton />
+        {/* phones have the bar at the bottom instead of the floating button */}
+        <div className="max-md:hidden">
+          <WhatsAppButton />
+        </div>
+        {location.pathname !== "/contact" && <ActionBar />}
       </div>
     </MotionConfig>
   );

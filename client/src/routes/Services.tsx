@@ -1,3 +1,5 @@
+import Responsive from "../components/mobile/Responsive";
+import MobileServices from "../features/services/mobile/MobileServices";
 import { motion } from "framer-motion";
 import { serviceCards } from "../content/services";
 import Seo from "../components/layout/Seo";
@@ -11,6 +13,10 @@ const Services = () => {
         description="SVB Infra Projects specializes in soil excavation, rock excavation, land development, soil retention systems, and dewatering works for infrastructure projects"
         path="/services"
       />
+      <Responsive
+        mobile={<MobileServices />}
+        desktop={
+          <>
       <div className="w-full">
         {/* ===== BANNER SECTION ===== */}
         <div
@@ -69,6 +75,9 @@ const Services = () => {
           </div>
         </motion.div>
       </div>
+          </>
+        }
+      />
     </>
   );
 };

@@ -1,3 +1,5 @@
+import Responsive from "../components/mobile/Responsive";
+import MobileHse from "../features/hse/mobile/MobileHse";
 import HseHero from "../features/hse/HseHero";
 import HseCards from "../features/hse/HseCards";
 import HseCommitment from "../features/hse/HseCommitment";
@@ -14,6 +16,10 @@ const Hse = () => {
         description="SVB Infra Projects follows disciplined health, safety, and environmental practices with strong focus on quality control, risk management, and safe site execution."
         path="/hse"
       />
+      <Responsive
+        mobile={<MobileHse />}
+        desktop={
+          <>
       <div className="">
         <HseHero />
 
@@ -29,6 +35,9 @@ const Hse = () => {
         ))}
       </div>
       </div>
+          </>
+        }
+      />
     </>
   );
 };

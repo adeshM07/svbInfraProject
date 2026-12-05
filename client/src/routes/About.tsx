@@ -1,3 +1,5 @@
+import Responsive from "../components/mobile/Responsive";
+import MobileAbout from "../features/about/mobile/MobileAbout";
 import AboutBanner from "../features/about/AboutBanner";
 import AboutCompany from "../features/about/AboutCompany";
 import Seo from "../components/layout/Seo";
@@ -11,6 +13,10 @@ const About = () => {
         description="SVB Infra Projects is a Bengaluru-based excavation and infrastructure contractor specializing in soil excavation, rock excavation, and site development works."
         path="/about-us"
       />
+      <Responsive
+        mobile={<MobileAbout />}
+        desktop={
+          <>
       <div className="flex flex-col">
         <AboutBanner />
         <div className="flex flex-col my-[70px] lg:my-[100px] xl:my-[120px] gap-30">
@@ -22,6 +28,9 @@ const About = () => {
           </div>
         </div>
       </div>
+          </>
+        }
+      />
     </>
   );
 };

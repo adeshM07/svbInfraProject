@@ -95,3 +95,13 @@ export const projectCards = [
 
 export const defaultProjectVideo =
   "https://res.cloudinary.com/dkuwwakct/video/upload/v1768290528/BMCVellaraJunctionProjectVideo_liplwt.mp4";
+
+// Clients offered on the phone layout. `card` is the position in projectCards.
+// Names, places and years are the ones printed on the card pictures.
+export const clientProjects = [
+  { card: 0, name: "Purva Aerocity", place: "Airport Road", year: "2024" },
+  { card: 3, name: "BMRCL Metro", place: "L&T and Afcons, MG Road", year: "2023" },
+  { card: 1, name: "Mark Square", place: "St Marks Road", year: "2021" },
+  { card: 14, name: "BCM Panacha", place: "BCM Group", year: "2025" },
+  { card: 13, name: "Alfara Infra", place: "Rajajinagar", year: "2017" },
+];
