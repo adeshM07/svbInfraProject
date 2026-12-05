@@ -43,17 +43,14 @@ const MobileFleet = () => (
 
     <ul className="grid grid-cols-2 gap-3 px-4 pb-10 pt-3">
       {cardDetails.map((machine) => (
-        // the shadow sits on the outer element because clipping would cut it off
-        <li key={machine.title} className="[filter:drop-shadow(0_3px_8px_rgb(0_0_0/0.16))]">
-          {/* two opposite corners cut away, and a slanted yellow edge under the photo */}
-          <div className="h-full bg-white [clip-path:polygon(0_0,calc(100%-26px)_0,100%_26px,100%_100%,26px_100%,0_calc(100%-26px))]">
-            <div className="bg-primary [clip-path:polygon(0_0,100%_0,100%_100%,0_calc(100%-20px))]">
-              <img src={machine.img} alt={machine.title} loading="lazy" className="block h-[140px] w-full object-cover [clip-path:polygon(0_0,100%_0,100%_calc(100%-6px),0_calc(100%-26px))]" />
-            </div>
-            <div className="px-3 pb-7 pt-1.5">
-              <h4 className="fontMon text-[15px] font-bold leading-snug">{machine.title}</h4>
-              <p className="mt-1 text-[13px] leading-snug text-[#4D4D4D]">{machine.desc}</p>
-            </div>
+        // soft round corners, and a slanted yellow edge under the photo
+        <li key={machine.title} className="overflow-hidden rounded-[22px] bg-white shadow-[0_3px_12px_rgb(0_0_0/0.14)]">
+          <div className="bg-linear-to-t from-primary from-50% to-white to-50% [clip-path:polygon(0_0,100%_0,100%_100%,0_calc(100%-20px))]">
+            <img src={machine.img} alt={machine.title} loading="lazy" className="block h-[140px] w-full object-cover [clip-path:polygon(0_0,100%_0,100%_calc(100%-6px),0_calc(100%-26px))]" />
+          </div>
+          <div className="px-3 pb-5 pt-1.5">
+            <h4 className="fontMon text-[15px] font-bold leading-snug">{machine.title}</h4>
+            <p className="mt-1 text-[13px] leading-snug text-[#4D4D4D]">{machine.desc}</p>
           </div>
         </li>
       ))}

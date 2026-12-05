@@ -20,8 +20,8 @@ const MobileHero = () => {
       <div className="absolute inset-0 bg-black" style={{ opacity: Math.min(progress * 1.3, 0.65) }} />
 
       <div className="relative h-[100svh]">
-        <div className="absolute inset-x-5 inset-y-0 flex flex-col justify-center">
-          <h1 className="fontMon text-[44px] font-extrabold leading-[1.08] text-white" style={{ opacity: fade, transform: `translateY(${(fade - 1) * 64}px)` }}>
+        <div className="absolute inset-x-5 bottom-28">
+          <h1 className="fontMon text-[44px] font-extrabold leading-[1.08] text-white" style={{ opacity: fade, transform: `translateY(${(fade - 1) * 90}px)` }}>
             Total
             <br />
             <span className="text-primary">Excavation Solutions</span>
