@@ -22,9 +22,9 @@ const ProjectSelector = () => {
         </div>
       </div>
       <p className="mx-5 text-[13px] font-semibold text-[#4D4D4D]">Tap a client to watch their project</p>
-      {/* the cards move by themselves and hold still while a finger is on them */}
-      <div className="no-scrollbar pause-on-touch w-full overflow-hidden">
-        <Marquee duration={20} groupClassName="gap-2 pr-2">
+      {/* the cards keep moving; the chosen one is lifted above the others */}
+      <div className="no-scrollbar keep-moving w-full overflow-hidden">
+        <Marquee duration={20} groupClassName="gap-3 pr-3 pb-6 pt-3">
           {(isRepeat) =>
             cards.map((card, index) => (
               <button
@@ -34,7 +34,9 @@ const ProjectSelector = () => {
                 aria-pressed={index === selected}
                 aria-label={`${card.name}, ${card.year}`}
                 tabIndex={isRepeat ? -1 : undefined}
-                className={`w-[190px] shrink-0 rounded-xl border-2 p-0.5 ${index === selected ? "border-primary bg-[#FFF3CC]" : "border-transparent"}`}
+                className={`w-[190px] shrink-0 self-start transition duration-300 ${
+                  index === selected ? "-translate-y-2 scale-[1.03] [filter:drop-shadow(0_14px_12px_rgb(0_0_0/0.22))_drop-shadow(0_4px_4px_rgb(0_0_0/0.16))]" : ""
+                }`}
               >
                 <img src={card.src} alt="" className="block h-auto w-full" />
               </button>

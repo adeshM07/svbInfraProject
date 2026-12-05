@@ -9,7 +9,7 @@ import photo1 from "../../../assets/hse/infoCardIMG1.webp";
 import photo2 from "../../../assets/hse/infoCardIMG2.webp";
 import photo3 from "../../../assets/hse/infoCardIMG3.webp";
 import photo4 from "../../../assets/hse/infoCardIMG4.webp";
-import ExpandCard from "./ExpandCard";
+import ExpandCard from "../../../components/mobile/ExpandCard";
 
 const highlights = [
   [signage, "Safety signage: visual reminders for site safety compliance"],

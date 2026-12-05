@@ -16,7 +16,7 @@ const MobileFleet = () => (
     <section className="relative h-[340px] bg-ink">
       <VideoPlayer src={fleetVideo} className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-black/50" />
-      <div className="absolute inset-x-5 bottom-6 flex flex-col gap-2.5 text-white">
+      <div className="absolute inset-x-5 inset-y-0 flex flex-col justify-center gap-2.5 text-white">
         <h1 className="fontMon text-3xl font-extrabold leading-tight">
           Powering <span className="text-primary">Progress</span> with Modern Machinery
         </h1>
@@ -43,11 +43,17 @@ const MobileFleet = () => (
 
     <ul className="grid grid-cols-2 gap-3 px-4 pb-10 pt-3">
       {cardDetails.map((machine) => (
-        <li key={machine.title} className="overflow-hidden rounded-xl bg-white shadow-md">
-          <img src={machine.img} alt={machine.title} loading="lazy" className="block h-[130px] w-full object-cover" />
-          <div className="px-3 pb-3.5 pt-2.5">
-            <h4 className="fontMon text-[15px] font-bold leading-snug">{machine.title}</h4>
-            <p className="mt-1 text-[13px] leading-snug text-[#4D4D4D]">{machine.desc}</p>
+        // the shadow sits on the outer element because clipping would cut it off
+        <li key={machine.title} className="[filter:drop-shadow(0_3px_8px_rgb(0_0_0/0.16))]">
+          {/* two opposite corners cut away, and a slanted yellow edge under the photo */}
+          <div className="h-full bg-white [clip-path:polygon(0_0,calc(100%-26px)_0,100%_26px,100%_100%,26px_100%,0_calc(100%-26px))]">
+            <div className="bg-primary [clip-path:polygon(0_0,100%_0,100%_100%,0_calc(100%-20px))]">
+              <img src={machine.img} alt={machine.title} loading="lazy" className="block h-[140px] w-full object-cover [clip-path:polygon(0_0,100%_0,100%_calc(100%-6px),0_calc(100%-26px))]" />
+            </div>
+            <div className="px-3 pb-7 pt-1.5">
+              <h4 className="fontMon text-[15px] font-bold leading-snug">{machine.title}</h4>
+              <p className="mt-1 text-[13px] leading-snug text-[#4D4D4D]">{machine.desc}</p>
+            </div>
           </div>
         </li>
       ))}

@@ -87,7 +87,13 @@
   display: none;
 }
 
-.pause-on-touch .marquee-track:active,
-.pause-on-touch .marquee-track:has(:focus-visible) {
+/* phone strips: a tap leaves "hover" and focus stuck on the card, which must not stop the strip */
+.keep-moving .marquee-track:hover,
+.keep-moving .marquee-track:focus-within {
+  animation-play-state: running;
+}
+
+/* it still holds for someone moving through it with a keyboard */
+.keep-moving .marquee-track:has(:focus-visible) {
   animation-play-state: paused;
 }

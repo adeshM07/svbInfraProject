@@ -14,12 +14,12 @@ const MobileHome = () => (
   <>
     {/* no background: the hero video stays visible behind this part. The bottom space holds the
         next section back until this text has passed the middle of the screen. */}
-    <section className="popins flex flex-col gap-4 px-5 pb-[50svh] pt-20 text-[15px] leading-[1.65] text-white">
-      <h2 className="fontMon text-[28px] font-bold leading-tight">
+    <section className="popins flex flex-col gap-5 px-5 pb-[50svh] pt-20 text-lg leading-[1.6] text-white max-[380px]:text-base">
+      <h2 className="fontMon text-[38px] font-bold leading-[1.15] max-[380px]:text-[32px]">
         Building with <span className="text-primary">Precision and Reliability</span>
       </h2>
       <p>Delivering reliable infrastructure solutions with modern machinery and expert execution.</p>
-      <YellowLink to="/our-fleet-2" className="self-start">See Our Fleet</YellowLink>
+      <YellowLink to="/our-fleet-2" className="self-start px-7 py-4">See Our Fleet</YellowLink>
     </section>
 
     <Page>
@@ -45,7 +45,7 @@ const MobileHome = () => (
       <ul className="-mx-2.5 grid grid-cols-[1fr_1fr_1.12fr] gap-1.5">
         {cardData.map((card) => (
           <li key={card.label} className="flex min-h-14 items-center justify-center gap-[5px] rounded-lg border-2 border-primary px-[3px] py-1.5">
-            <span className="fontMon text-xl font-extrabold leading-none max-[380px]:text-[17px]">{card.number}</span>
+            <span className="fontMon text-xl font-semibold leading-none max-[380px]:text-[17px]">{card.number}</span>
             <span className="w-min text-[11px] font-semibold leading-[1.3] max-[380px]:text-[10px]">{card.label}</span>
           </li>
         ))}
@@ -70,7 +70,7 @@ const MobileHome = () => (
         </p>
       </div>
       {/* moves by itself; for people who ask for less motion it stays still and can be swiped */}
-      <div className="no-scrollbar w-full overflow-hidden">
+      <div className="no-scrollbar keep-moving w-full overflow-hidden">
         <Marquee duration={18} groupClassName="gap-3 pr-3">
           {fleetData.map((image, index) => (
             <img key={image} src={image} alt={`Fleet ${index + 1}`} className="h-[300px] w-[260px] shrink-0 rounded-[10px] object-cover" />
@@ -89,7 +89,7 @@ const MobileHome = () => (
       </p>
     </section>
 
-    <section className="relative mx-3 mb-10 overflow-hidden rounded-xl bg-primary-foreground text-white">
+    <section className="relative bg-primary-foreground text-white">
       <img src={contactBg} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
       <div className="relative flex flex-col gap-3.5 bg-black/35 px-5 py-8">
         <p className="font-semibold">Let's Build Your Next Project Together</p>

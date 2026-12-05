@@ -2,6 +2,7 @@ import { Banner, Notch, Page, SectionTitle, YellowLink } from "../../../componen
 import banner from "../../../assets/about/aboutBannerIMG.webp";
 import company from "../../../assets/about/aboutCompanyIMG.webp";
 import middle from "../../../assets/about/aboutMidIMG.webp";
+import ReasonList from "./ReasonList";
 
 const stats = [
   { number: "100+", label: "Clients" },
@@ -21,7 +22,7 @@ const PAGE_BG = "#f8f8f8";
 
 const MobileAbout = () => (
   <Page>
-    <Banner image={banner} height={480} position="75% 50%">
+    <Banner image={banner} height={480} position="75% 50%" middle>
       <h1 className="fontMon text-3xl font-extrabold leading-tight">
         <span className="text-primary">SVB Infra</span>
         <br />
@@ -33,20 +34,21 @@ const MobileAbout = () => (
 
     <section className="flex flex-col gap-[18px] px-5 py-10">
       <SectionTitle>About our company</SectionTitle>
-      {/* "Proven," runs up the top left cut, the other two words sit in the bottom right cut */}
+      {/* "Proven" runs up the top left cut, the other two words sit in the bottom right cut */}
       <div className="relative -mx-2">
         <img src={company} alt="Excavator clearing a site, 22+ years of experience" loading="lazy" className="block aspect-square w-full rounded-2xl object-cover" />
         <h3 className="fontMon font-extrabold">
-          <span className="absolute left-0 top-0 block rounded-br-2xl bg-background pb-4 pl-1.5 pr-3.5 pt-2">
+          {/* the cut has a set size (in em, so it grows with the text): browsers disagree on how wide sideways text is */}
+          <span className="absolute left-0 top-0 block h-[5.4em] w-[1.85em] rounded-br-2xl bg-background text-[28px]">
             <Notch at="top-left" color={PAGE_BG} className="left-full top-0" />
             <Notch at="top-left" color={PAGE_BG} className="left-0 top-full" />
-            <span className="block rotate-180 whitespace-nowrap text-[28px] leading-[1.1] [writing-mode:vertical-rl]">Proven,</span>
+            <span className="absolute left-[45%] top-1/2 block -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap leading-none">Proven</span>
           </span>
           <span className="absolute bottom-0 right-0 block rounded-tl-2xl bg-background pl-[18px] pr-1.5 pt-3">
             <Notch at="bottom-right" color={PAGE_BG} className="bottom-full right-0" />
             <Notch at="bottom-right" color={PAGE_BG} className="bottom-0 right-full" />
             <span className="block whitespace-nowrap text-2xl leading-[1.35]">
-              <span className="text-(--primary-hover)">Project,</span> Experience
+              <span className="text-(--primary-hover)">Project</span> Experience
             </span>
           </span>
         </h3>
@@ -57,8 +59,8 @@ const MobileAbout = () => (
       </p>
       <ul className="grid grid-cols-3 rounded-[10px] border border-[#E5E7EB] bg-white py-4 text-center">
         {stats.map((stat, index) => (
-          <li key={stat.label} className={`px-1 ${index === 1 ? "border-x-2 border-ink" : ""}`}>
-            <p className="fontMon text-[26px] font-extrabold">{stat.number}</p>
+          <li key={stat.label} className={`relative px-1 ${index > 0 ? "before:absolute before:left-0 before:top-1/2 before:h-8 before:w-0.5 before:-translate-y-1/2 before:bg-ink" : ""}`}>
+            <p className="fontMon text-[26px] font-semibold">{stat.number}</p>
             <p className="text-xs leading-snug">{stat.label}</p>
           </li>
         ))}
@@ -75,17 +77,7 @@ const MobileAbout = () => (
         timelines. Operating across Karnataka and Andhra Pradesh, we partner with developers, EPC contractors and industrial clients.
       </p>
       <img src={middle} alt="SVB Infra Projects" loading="lazy" className="h-auto w-[70%] self-center" />
-      <ul className="flex flex-col gap-4">
-        {reasons.map(([title, text]) => (
-          <li key={title} className="flex items-center gap-3.5 rounded-xl border border-[#E5E7EB] p-4">
-            <span aria-hidden="true" className="h-11 w-3 shrink-0 rounded-md bg-[#FFE26C]" />
-            <div>
-              <h4 className="fontMon text-[17px] font-bold">{title}</h4>
-              <p className="text-sm text-[#4D4D4D]">{text}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <ReasonList reasons={reasons} />
     </section>
   </Page>
 );

@@ -5,7 +5,9 @@ import useScrollProgress from "../../../hooks/useScrollProgress";
 // Full-screen video fixed behind the first screen of the phone home page.
 const MobileHero = () => {
   const progress = useScrollProgress();
-  const atStart = progress <= 0.04;
+  // 1 at the top, 0 after a short scroll. It follows the finger directly, so even a fast scroll
+  // cannot leave the title behind for the next text to run into.
+  const fade = Math.max(0, 1 - progress / 0.08);
 
   return (
     <div className="fixed inset-x-0 top-0 -z-10 h-[100lvh] overflow-hidden bg-black">
@@ -19,9 +21,8 @@ const MobileHero = () => {
 
       <div className="relative h-[100svh]">
         <h1
-          className={`fontMon absolute inset-x-5 bottom-28 text-[44px] font-extrabold leading-[1.08] text-white transition-all duration-500 ease-out ${
-            atStart ? "translate-y-0 opacity-100" : "-translate-y-16 opacity-0"
-          }`}
+          className="fontMon absolute inset-x-5 bottom-28 text-[44px] font-extrabold leading-[1.08] text-white"
+          style={{ opacity: fade, transform: `translateY(${(fade - 1) * 64}px)` }}
         >
           Total
           <br />
@@ -30,7 +31,8 @@ const MobileHero = () => {
 
         <div
           aria-hidden="true"
-          className={`popins absolute inset-x-0 bottom-5 flex flex-col items-center text-white transition-opacity duration-300 ${atStart ? "opacity-90" : "opacity-0"}`}
+          className="popins absolute inset-x-0 bottom-5 flex flex-col items-center text-white"
+          style={{ opacity: fade * 0.9 }}
         >
           <span className="flex animate-bounce flex-col items-center gap-1">
             <span className="text-[13px] font-semibold tracking-wide">Scroll Down</span>

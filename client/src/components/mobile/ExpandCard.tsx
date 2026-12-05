@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef, useState } from "react";
-import type { ContentBlock } from "../../../types";
+import type { ContentBlock } from "../../types";
 
 // A card that opens by itself when it scrolls into the upper part of the screen.
-const ExpandCard = ({ title, image, points }: ContentBlock) => {
+const ExpandCard = ({ title, image, points, heading: Heading = "h3" }: ContentBlock & { heading?: "h2" | "h3" }) => {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLElement>(null);
   const panelId = useId();
@@ -29,12 +29,12 @@ const ExpandCard = ({ title, image, points }: ContentBlock) => {
 
   return (
     <article ref={ref} className="overflow-hidden rounded-[14px] bg-white shadow-md">
-      <h3>
+      <Heading>
         <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={panelId} className="fontMon flex w-full items-center justify-between gap-3 p-[18px] text-left text-[17px] font-bold">
           <span>{title}</span>
           <span aria-hidden="true" className="text-2xl leading-none text-(--primary-hover)">{open ? "−" : "+"}</span>
         </button>
-      </h3>
+      </Heading>
       <div id={panelId} inert={!open} className={`grid transition-[grid-template-rows] duration-500 motion-reduce:transition-none ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
         <div className="min-h-0 overflow-hidden">
           <img src={image.src} alt={title} loading="lazy" className="block h-[200px] w-full object-cover" />

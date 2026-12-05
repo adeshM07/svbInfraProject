@@ -59,8 +59,8 @@ const MobilePortfolio = () => (
 
     <section className="flex flex-col gap-4 bg-white py-8">
       <SectionTitle className="mx-5">Our Latest Projects</SectionTitle>
-      {/* moves by itself and holds still while a finger is on it */}
-      <div className="no-scrollbar pause-on-touch w-full overflow-hidden">
+      {/* moves by itself */}
+      <div className="no-scrollbar keep-moving w-full overflow-hidden">
         <Marquee duration={30} groupClassName="gap-3 pr-3">
           {latest.map(([image, name]) => (
             <img key={name} src={image} alt={name} className="h-auto w-[240px] shrink-0" />

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import ExpandCard from "../../../components/mobile/ExpandCard";
 import { Page } from "../../../components/mobile/parts";
 import { services, type Service, type ServiceId } from "../../../content/services";
 
@@ -36,19 +37,11 @@ const MobileServiceDetail = ({ service }: { service: Service }) => (
       <p className="[&_br]:hidden">{service.intro}</p>
     </section>
 
-    <section className="flex flex-col gap-[18px] px-4 pb-10 pt-5">
+    <section className="flex flex-col gap-3.5 px-4 pb-10 pt-5">
+      {/* each card opens by itself as it scrolls into view, as on the HSE page */}
       {service.blocks.map((block) => (
-        <article key={block.title} className="overflow-hidden rounded-[14px] bg-white shadow-md">
-          <img src={block.image.src} alt={block.title} loading="lazy" className="block h-[210px] w-full object-cover" />
-          <div className="p-[18px]">
-            <h2 className="fontMon mb-2 text-[19px] font-bold text-(--primary-hover)">{block.title}</h2>
-            <ul className="list-disc pl-5 marker:text-(--primary-hover)">
-              {block.points.map((point) => (
-                <li key={point} className="py-[3px]">{point}</li>
-              ))}
-            </ul>
-          </div>
-        </article>
+        // the key includes the service, so changing tabs starts with fresh closed cards
+        <ExpandCard key={`${service.id}-${block.title}`} heading="h2" title={block.title} image={block.image} points={block.points} />
       ))}
     </section>
   </Page>
