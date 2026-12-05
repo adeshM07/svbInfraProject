@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import logo from "../../assets/brand/svb_logo_footer.png";
-import { mainLinks } from "../../config/navigation";
+import { mainLinks, serviceLinks } from "../../config/navigation";
 import { brochure, email, offices, phones, socials } from "../../config/site";
 
 const heading = "fontMon self-start border-b-2 border-primary text-lg font-bold";
@@ -17,6 +17,18 @@ const MobileFooter = () => (
       <h2 className={heading}>Quick Links</h2>
       <ul className="grid grid-cols-2 gap-x-3">
         {mainLinks.map((link) => (
+          <li key={link.to}>
+            <Link to={link.to} className="block py-2 text-white">
+              {link.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div className="flex flex-col gap-3">
+      <h2 className={heading}>Our Services</h2>
+      <ul className="grid grid-cols-2 gap-x-3">
+        {serviceLinks.map((link) => (
           <li key={link.to}>
             <Link to={link.to} className="block py-2 text-white">
               {link.label}

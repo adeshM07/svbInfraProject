@@ -1,4 +1,4 @@
-import { mainLinks } from "../../../config/navigation";
+import { mainLinks, serviceLinks } from "../../../config/navigation";
 import { Link } from "react-router-dom";
 
 const QuickLinks = () => (
@@ -15,6 +15,17 @@ const QuickLinks = () => (
           >
             {item.label}
           </Link>
+          {item.to === "/services" && (
+            <ul className="mt-2 flex flex-col gap-1.5 pl-4 text-[0.85rem]">
+              {serviceLinks.map((service) => (
+                <li key={service.to}>
+                  <Link to={service.to} className="text-white/75 transition-colors duration-300 hover:text-primary">
+                    {service.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
           </li>
         ))}
       </ul>
