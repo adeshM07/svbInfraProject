@@ -1,16 +1,11 @@
 import { Page } from "../../../components/mobile/parts";
-import { email, maps, phones, socials } from "../../../config/site";
+import { email, offices, phones, socials } from "../../../config/site";
 import banner from "../../../assets/contact/contactUSBannerBG.webp";
 import { maxLength, type ContactField } from "../../../../shared/contact";
 import FormStatusMessage from "../FormStatusMessage";
 import useContactForm from "../useContactForm";
 
 const input = "w-full rounded-lg border border-[#5F6368] bg-white p-3 text-base text-[#171717] focus-visible:outline-3 focus-visible:outline-(--primary-hover)";
-
-const offices = [
-  { name: "Karnataka Office", map: maps.karnataka, address: "UB Tower, UB City, 24, Vittal Mallya Road, Bengaluru, Karnataka - 560001" },
-  { name: "Andhra & Telangana Office", map: maps.andhra, address: "PCS Business Centre 40-6/3-3, Co-operative, State Bank Colony, Labbipet, Vijayawada, Andhra Pradesh - 520010" },
-];
 
 const MobileContact = () => {
   const { formData, status, trap, setTrap, handleChange, handleSubmit } = useContactForm();

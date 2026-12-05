@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import logo from "../../assets/brand/svb_logo_footer.png";
 import { mainLinks } from "../../config/navigation";
-import { brochure, email, maps, phones, socials } from "../../config/site";
+import { brochure, email, offices, phones, socials } from "../../config/site";
 
 const heading = "fontMon self-start border-b-2 border-primary text-lg font-bold";
 
@@ -11,6 +11,7 @@ const MobileFooter = () => (
     <div className="flex flex-col gap-3.5">
       <img src={logo} alt="SVB Infra Projects" loading="lazy" className="h-11 w-auto self-start" />
       <p>At SVB Infra Projects, we are a trusted provider of comprehensive infrastructure solutions, specializing in earthmoving, land development and project execution.</p>
+      <p>Soil &amp; Rock Excavation and Infrastructure Contractors serving Bengaluru, Penagunda, Sri Sathya Sai District, and Andhra Pradesh.</p>
     </div>
     <div className="flex flex-col gap-3">
       <h2 className={heading}>Quick Links</h2>
@@ -26,8 +27,13 @@ const MobileFooter = () => (
     </div>
     <div className="flex flex-col gap-1">
       <h2 className={`${heading} mb-2`}>Get in Touch</h2>
-      <a className="py-1.5" href={maps.karnataka}>Karnataka Office, open map</a>
-      <a className="py-1.5" href={maps.andhra}>Andhra Pradesh Office, open map</a>
+      {offices.map((office) => (
+        <a key={office.name} className="block py-1.5" href={office.map}>
+          <span className="font-semibold text-primary">{office.name}</span>
+          <br />
+          {office.address}
+        </a>
+      ))}
       {phones.map((phone) => (
         <a key={phone.tel} className="py-1.5" href={phone.tel}>+91 {phone.display}</a>
       ))}

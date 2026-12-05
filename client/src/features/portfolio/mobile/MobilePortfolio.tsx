@@ -74,7 +74,7 @@ const MobilePortfolio = () => (
       <h3 className="fontMon text-[28px] font-extrabold leading-tight">
         Industry <span className="text-(--primary-hover)">Trusted Feedback</span>
       </h3>
-      <p>Real feedback from clients who rely on our expertise for excavation, rock work, soil retention and dewatering services.</p>
+      <p>Real feedback from clients who rely on our expertise for excavation, rock work, soil retention and dewatering services. Every rating reflects our dedication to quality and reliability.</p>
       <img src={rating} alt="Customer satisfaction rating" loading="lazy" className="h-auto w-full" />
     </section>
 
@@ -83,6 +83,11 @@ const MobilePortfolio = () => (
       <h3 className="fontMon mx-1 text-[28px] font-extrabold leading-tight">
         Our <span className="text-(--primary-hover)">Work,</span> Captured in Action
       </h3>
+      <p className="mx-1">Explore our gallery to see SVB Infra Projects commitment to quality, precision and trusted execution in every project we deliver.</p>
+      <p className="mx-1 flex items-baseline gap-2">
+        <span className="fontMon text-2xl font-semibold text-(--primary-hover)">45+</span>
+        <span className="font-semibold">Total number of machinery</span>
+      </p>
       <div className="grid grid-cols-2 items-start gap-2">
         {columns.map((column, side) => (
           <ul key={side} className="flex flex-col gap-2">

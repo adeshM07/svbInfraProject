@@ -24,4 +24,13 @@ export const maps = {
   andhra: "https://maps.app.goo.gl/jQgCtc5rAtjt9jJ47",
 };
 
+export const offices = [
+  { name: "Karnataka Office", map: maps.karnataka, address: "UB Tower, UB City, 24, Vittal Mallya Road, Bengaluru, Karnataka - 560001" },
+  {
+    name: "Andhra & Telangana Office",
+    map: maps.andhra,
+    address: "PCS Business Centre 40-6/3-3, Co-operative, State Bank Colony, Labbipet, Vijayawada, Andhra Pradesh - 520010",
+  },
+];
+
 export const brochure = { href: "/SVB_Brochure.pdf", fileName: "SVB_Brochure.pdf" };

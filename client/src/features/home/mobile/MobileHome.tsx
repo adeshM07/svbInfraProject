@@ -40,7 +40,7 @@ const MobileHome = () => (
       </div>
       <p>
         SVB Infra Projects is a professionally managed infrastructure and earthwork contracting company with over two decades of execution experience. We specialize in large-scale soil and rock excavation,
-        land development, soil retention and dewatering works across Bengaluru and Andhra Pradesh.
+        land development, soil retention, and dewatering works, delivering reliable, safe, and efficient solutions for industrial, commercial, and infrastructure projects across Bengaluru and Andhra Pradesh.
       </p>
       <ul className="-mx-2.5 grid grid-cols-[1fr_1fr_1.12fr] gap-1.5">
         {cardData.map((card) => (
@@ -65,8 +65,8 @@ const MobileHome = () => (
           Force Behind Every <span className="text-(--primary-hover)">Foundation</span>
         </h3>
         <p>
-          Our modern fleet includes robust earth-moving and material-handling machines such as JCB (3DX), Tata Hitachi EX-70, L &amp; T Komatsu, Volvo EX-210 and JCB 380 Xtra, along with 16 cum Bharat Benz
-          &amp; MAN dumpers, 18 cum AMW dumpers and 23 CUM TATA Prima dumpers.
+          At SVB Infra Projects, our modern fleet includes robust earth-moving and material-handling machines such as JCB (3DX), Tata Hitachi EX-70, L &amp; T Komatsu, Volvo EX-210, JCB 380 Xtra, along with 16
+          cum Bharat Benz &amp; MAN dumpers, 18 cum AMW dumpers &amp; 23 CUM TATA Prima Dumpers ensuring powerful performance and reliable support for every excavation and infrastructure task.
         </p>
       </div>
       {/* moves by itself; for people who ask for less motion it stays still and can be swiped */}

@@ -79,7 +79,8 @@ const MobileAbout = () => (
       </h3>
       <p>
         Backed by strong technical expertise and hands-on site knowledge, SVB Infra Projects delivers dependable excavation and site development solutions under complex ground conditions and tight
-        timelines. Operating across Karnataka and Andhra Pradesh, we partner with developers, EPC contractors and industrial clients.
+        timelines. Our focus on safety, quality, and execution discipline enables us to support large-scale projects with confidence and consistency. Operating across Karnataka and Andhra Pradesh, we
+        partner with developers, EPC contractors and industrial clients to build strong foundations for future infrastructure.
       </p>
       <img src={middle} alt="SVB Infra Projects" loading="lazy" className="h-auto w-[70%] self-center" />
       <ReasonList reasons={reasons} />
