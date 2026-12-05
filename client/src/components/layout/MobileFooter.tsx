@@ -6,7 +6,7 @@ import { brochure, email, maps, phones, socials } from "../../config/site";
 const heading = "fontMon self-start border-b-2 border-primary text-lg font-bold";
 
 const MobileFooter = () => (
-  // extra space at the bottom so the call and WhatsApp bar never covers the last line
+  // extra space at the bottom so the floating WhatsApp icon never covers the last line
   <footer id="footer" className="popins flex flex-col gap-7 bg-[#101010] px-5 pb-24 pt-10 text-[15px] leading-[1.65] text-[#ECECEC]">
     <div className="flex flex-col gap-3.5">
       <img src={logo} alt="SVB Infra Projects" loading="lazy" className="h-11 w-auto self-start" />

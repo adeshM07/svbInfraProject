@@ -3,7 +3,6 @@ import { lazy, Suspense } from "react";
 import { Routes, Route, useLocation, Navigate } from "react-router-dom";
 
 import Responsive from "../components/mobile/Responsive";
-import ActionBar from "../components/layout/ActionBar";
 import MobileFooter from "../components/layout/MobileFooter";
 import MobileHero from "../features/home/mobile/MobileHero";
 import MobileHeader from "../components/layout/MobileHeader";
@@ -68,11 +67,7 @@ const App = () => {
           <Responsive desktop={<Footer />} mobile={<MobileFooter />} />
           </Suspense>
         </div>
-        {/* phones have the bar at the bottom instead of the floating button */}
-        <div className="max-md:hidden">
-          <WhatsAppButton />
-        </div>
-        {location.pathname !== "/contact" && <ActionBar />}
+        <WhatsAppButton />
       </div>
     </MotionConfig>
   );

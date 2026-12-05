@@ -19,7 +19,7 @@ export const YellowLink = ({ to, children, className = "" }: { to: string; child
 
 // Swipeable row.
 export const Rail = ({ children }: { children: ReactNode }) => (
-  <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [&>*]:shrink-0 [&>*]:snap-start">{children}</div>
+  <div className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [&>*]:shrink-0 [&>*]:snap-start">{children}</div>
 );
 
 // The rounded inner corner where a title tab meets a picture.

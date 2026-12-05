@@ -1,4 +1,5 @@
-import { Page, Rail, SectionTitle } from "../../../components/mobile/parts";
+import { Page, SectionTitle } from "../../../components/mobile/parts";
+import Marquee from "../../../components/ui/Marquee";
 import { galleryImages } from "../../../content/gallery";
 import ongoing from "../../../assets/portfolio/ongoingCard.webp";
 import rating from "../../../assets/portfolio/potfolioReviewIMG.webp";
@@ -19,6 +20,29 @@ const latest = [
   [underground, "Metro Rail underground"],
 ];
 
+// Staggered gallery: tiles of mixed heights (height for a width of 1), each one added to the
+// shorter of the two columns so neighbours do not line up and both columns end close together.
+const shapes = [
+  ["aspect-[2/3]", 1.5],
+  ["aspect-square", 1],
+  ["aspect-[4/5]", 1.25],
+  ["aspect-[4/3]", 0.75],
+  ["aspect-[9/16]", 1.78],
+  ["aspect-[3/4]", 1.33],
+  ["aspect-[5/4]", 0.8],
+] as const;
+
+const columns = galleryImages.reduce(
+  (result, image, index) => {
+    const [shape, height] = shapes[index % shapes.length]!;
+    const column = result[0]!.height <= result[1]!.height ? result[0]! : result[1]!;
+    column.tiles.push({ src: image.src, number: index + 1, shape });
+    column.height += height;
+    return result;
+  },
+  [0, 1].map(() => ({ height: 0, tiles: [] as { src: string; number: number; shape: string }[] })),
+);
+
 const MobilePortfolio = () => (
   <Page>
     <section className="flex flex-col gap-3.5 px-5 py-8">
@@ -35,11 +59,14 @@ const MobilePortfolio = () => (
 
     <section className="flex flex-col gap-4 bg-white py-8">
       <SectionTitle className="mx-5">Our Latest Projects</SectionTitle>
-      <Rail>
-        {latest.map(([image, name]) => (
-          <img key={name} src={image} alt={name} loading="lazy" className="h-auto w-[240px]" />
-        ))}
-      </Rail>
+      {/* moves by itself and holds still while a finger is on it */}
+      <div className="no-scrollbar pause-on-touch w-full overflow-hidden">
+        <Marquee duration={30} groupClassName="gap-3 pr-3">
+          {latest.map(([image, name]) => (
+            <img key={name} src={image} alt={name} className="h-auto w-[240px] shrink-0" />
+          ))}
+        </Marquee>
+      </div>
     </section>
 
     <section className="flex flex-col gap-3.5 px-5 py-8">
@@ -56,13 +83,17 @@ const MobilePortfolio = () => (
       <h3 className="fontMon mx-1 text-[28px] font-extrabold leading-tight">
         Our <span className="text-(--primary-hover)">Work,</span> Captured in Action
       </h3>
-      <ul className="grid grid-cols-2 gap-2">
-        {galleryImages.map((image, index) => (
-          <li key={index}>
-            <img src={image.src} alt={`Gallery ${index + 1}`} loading="lazy" decoding="async" className="h-[170px] w-full rounded-lg object-cover" />
-          </li>
+      <div className="grid grid-cols-2 items-start gap-2">
+        {columns.map((column, side) => (
+          <ul key={side} className="flex flex-col gap-2">
+            {column.tiles.map((tile) => (
+              <li key={tile.number}>
+                <img src={tile.src} alt={`Gallery ${tile.number}`} loading="lazy" decoding="async" className={`block w-full rounded-xl object-cover ${tile.shape}`} />
+              </li>
+            ))}
+          </ul>
         ))}
-      </ul>
+      </div>
     </section>
   </Page>
 );

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
+import Marquee from "../../../components/ui/Marquee";
 import VideoPlayer from "../../../components/ui/VideoPlayer";
-import { Notch, Page, Rail, SectionTitle, YellowLink } from "../../../components/mobile/parts";
+import { Notch, Page, SectionTitle, YellowLink } from "../../../components/mobile/parts";
 import { fleetData } from "../../../content/fleetStrip";
 import { cardData } from "../../../content/stats";
 import pillars from "../../../assets/home/pillarsOfTrustIMG.webp";
@@ -11,8 +12,9 @@ const siteVideo = "https://res.cloudinary.com/dkuwwakct/video/upload/v1768290441
 
 const MobileHome = () => (
   <>
-    {/* no background: the hero video stays visible behind this part */}
-    <section className="popins flex min-h-[70svh] flex-col justify-center gap-4 px-5 pb-14 pt-20 text-[15px] leading-[1.65] text-white">
+    {/* no background: the hero video stays visible behind this part. The bottom space holds the
+        next section back until this text has passed the middle of the screen. */}
+    <section className="popins flex flex-col gap-4 px-5 pb-[50svh] pt-20 text-[15px] leading-[1.65] text-white">
       <h2 className="fontMon text-[28px] font-bold leading-tight">
         Building with <span className="text-primary">Precision and Reliability</span>
       </h2>
@@ -67,11 +69,14 @@ const MobileHome = () => (
           &amp; MAN dumpers, 18 cum AMW dumpers and 23 CUM TATA Prima dumpers.
         </p>
       </div>
-      <Rail>
-        {fleetData.map((image, index) => (
-          <img key={image} src={image} alt={`Fleet ${index + 1}`} loading="lazy" className="h-[300px] w-[260px] rounded-[10px] object-cover" />
-        ))}
-      </Rail>
+      {/* moves by itself; for people who ask for less motion it stays still and can be swiped */}
+      <div className="no-scrollbar w-full overflow-hidden">
+        <Marquee duration={18} groupClassName="gap-3 pr-3">
+          {fleetData.map((image, index) => (
+            <img key={image} src={image} alt={`Fleet ${index + 1}`} className="h-[300px] w-[260px] shrink-0 rounded-[10px] object-cover" />
+          ))}
+        </Marquee>
+      </div>
       <YellowLink to="/our-fleet-2" className="mx-5">Explore All</YellowLink>
     </section>
 

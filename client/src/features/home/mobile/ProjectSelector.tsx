@@ -1,6 +1,6 @@
 import { useState } from "react";
+import Marquee from "../../../components/ui/Marquee";
 import VideoPlayer from "../../../components/ui/VideoPlayer";
-import { Rail } from "../../../components/mobile/parts";
 import { clientProjects, projectCards } from "../../../content/projects";
 
 // Tapping a client changes the video in the box above.
@@ -22,26 +22,26 @@ const ProjectSelector = () => {
         </div>
       </div>
       <p className="mx-5 text-[13px] font-semibold text-[#4D4D4D]">Tap a client to watch their project</p>
-      <Rail>
-        {cards.map((card, index) => (
-          <button
-            key={card.name}
-            type="button"
-            onClick={() => setSelected(index)}
-            aria-pressed={index === selected}
-            className={`w-[150px] overflow-hidden rounded-xl border-2 text-left ${index === selected ? "border-primary bg-[#FFF3CC]" : "border-[#E5E7EB] bg-white"}`}
-          >
-            {/* the top part of the card picture is the client's logo */}
-            <span className="block aspect-[1232/760] overflow-hidden">
-              <img src={card.src} alt="" loading="lazy" className="block w-full" />
-            </span>
-            <span className="block px-2.5 pb-2.5 pt-2">
-              <span className="block text-[13px] font-semibold leading-snug">{card.name}</span>
-              <span className="block text-xs text-[#4D4D4D]">{card.year}</span>
-            </span>
-          </button>
-        ))}
-      </Rail>
+      {/* the cards move by themselves and hold still while a finger is on them */}
+      <div className="no-scrollbar pause-on-touch w-full overflow-hidden">
+        <Marquee duration={20} groupClassName="gap-2 pr-2">
+          {(isRepeat) =>
+            cards.map((card, index) => (
+              <button
+                key={card.name}
+                type="button"
+                onClick={() => setSelected(index)}
+                aria-pressed={index === selected}
+                aria-label={`${card.name}, ${card.year}`}
+                tabIndex={isRepeat ? -1 : undefined}
+                className={`w-[190px] shrink-0 rounded-xl border-2 p-0.5 ${index === selected ? "border-primary bg-[#FFF3CC]" : "border-transparent"}`}
+              >
+                <img src={card.src} alt="" className="block h-auto w-full" />
+              </button>
+            ))
+          }
+        </Marquee>
+      </div>
     </>
   );
 };

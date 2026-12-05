@@ -77,3 +77,17 @@
     overflow-x: auto !important;
   }
 }
+
+/* swipeable rows without a visible scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.pause-on-touch .marquee-track:active,
+.pause-on-touch .marquee-track:has(:focus-visible) {
+  animation-play-state: paused;
+}
